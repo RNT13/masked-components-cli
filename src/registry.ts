@@ -466,6 +466,14 @@ export const registry: ComponentEntry[] = [
     dependencies: [STYLED]
   },
   {
+    id: 'masked-description-list',
+    label: 'Masked Description List',
+    description: 'dl/dt/dd tipado para detalhes de entidade e metadados',
+    templates: [{ dir: 'masked-app/MaskedDescriptionList', to: 'components', subdir: 'MaskedDescriptionList' }],
+    requires: ['masked-themes'],
+    dependencies: [STYLED]
+  },
+  {
     id: 'masked-modal',
     label: 'Masked Modal',
     description:
@@ -611,7 +619,8 @@ export const registry: ComponentEntry[] = [
       'masked-popover',
       'masked-accordion',
       'masked-user-menu',
-      'masked-notification-center'
+      'masked-notification-center',
+      'masked-description-list'
     ]
   },
   {
