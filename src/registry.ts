@@ -600,7 +600,13 @@ export const registry: ComponentEntry[] = [
     templates: [
       { dir: 'masked-forms/MaskedDatePicker', to: 'components', subdir: 'MaskedDatePicker' }
     ],
-    requires: ['masked-themes', 'masked-config', 'masked-utils', 'masked-primitives', 'masked-hooks'],
+    requires: [
+      'masked-themes',
+      'masked-config',
+      'masked-utils',
+      'masked-primitives',
+      'masked-hooks'
+    ],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
   },
@@ -673,9 +679,7 @@ export const registry: ComponentEntry[] = [
     id: 'masked-popup',
     label: 'Masked Popup',
     description: 'Popup/diálogo acessível (role dialog, portal, overlay) — tokens --mc-popup-*',
-    templates: [
-      { dir: 'masked-popup/MaskedPopup', to: 'components', subdir: 'MaskedPopup' }
-    ],
+    templates: [{ dir: 'masked-popup/MaskedPopup', to: 'components', subdir: 'MaskedPopup' }],
     requires: ['masked-themes', 'masked-config', 'masked-primitives'],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
@@ -685,7 +689,13 @@ export const registry: ComponentEntry[] = [
     label: 'Masked Input',
     description: 'texto, textarea, senha, máscara, moeda, select, hora, arquivo, busca',
     templates: [{ dir: 'masked-input', to: 'components' }],
-    requires: ['masked-animations', 'masked-themes', 'masked-config', 'masked-utils', 'masked-hooks'],
+    requires: [
+      'masked-animations',
+      'masked-themes',
+      'masked-config',
+      'masked-utils',
+      'masked-hooks'
+    ],
     dependencies: [STYLED]
     // sem next/image e sem react-hot-toast: upload/imagem/erros são injetáveis
   },
@@ -700,9 +710,9 @@ export const registry: ComponentEntry[] = [
   {
     id: 'masked-hooks',
     label: 'Masked Hooks',
-    description: 'useDebounce, useLocalStorage, useMediaQuery, useScrollToTop',
-    templates: [{ dir: 'masked-hooks', to: 'hooks' }],
-    requires: ['masked-themes']
+    description:
+      'useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination',
+    templates: [{ dir: 'masked-hooks', to: 'hooks' }]
     // useInView sai com masked-animations; useSmartSearch sai com masked-input
   },
   {
