@@ -47,6 +47,7 @@ type ContainerProps = {
   $isOn?: boolean
   $isControlled?: boolean
   $width?: string
+  $respectReducedMotion?: boolean
 }
 
 const Container = styled.div<ContainerProps>`
@@ -64,25 +65,43 @@ const Container = styled.div<ContainerProps>`
     css`
       opacity: 0;
       pointer-events: none;
-    `}
-
-  ${({ $position }) => $position && positionStyles[$position]}
-
+    `}  
+  
+  ${({ $position }) => $position && positionStyles[$position]}  
+  
   ${({ $hover }) =>
     $hover &&
     css`
       &:hover > * {
         ${$hover}
       }
-    `}
-
-  ${({ $animationCSS }) => $animationCSS}
-
+    `}  
+  
+  ${({ $animationCSS }) => $animationCSS}  
+  
   ${({ $delay }) =>
     $delay !== undefined &&
     css`
       animation-delay: ${$delay}s;
       animation-fill-mode: backwards;
+    `}  
+  
+  /* Guard global: cobre TODAS as variantes (reveal, continuous, one-shot  
+     e controlled/transitions) num único ponto. Quem prefere menos  
+     movimento recebe o estado final quase instantâneo, sem loops. */  
+  ${({ $respectReducedMotion }) =>
+    $respectReducedMotion &&
+    css`
+      @media (prefers-reduced-motion: reduce) {
+        &,
+        &::before,
+        &::after,
+        & > * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     `}
 `
 
@@ -96,7 +115,8 @@ export function MaskedAnimation({
   threshold,
   once,
   width,
-  as
+  as,
+  respectReducedMotion = true
 }: MAnimationProps) {
   const scroll = useScrollTrigger(threshold, once)
   const animationCSS = animationRegistry[animation]
@@ -138,6 +158,7 @@ export function MaskedAnimation({
       $hover={hoverCSS}
       $isOn={active}
       $isControlled={isStateAnimation}
+      $respectReducedMotion={respectReducedMotion}
     >
       {children}
     </Container>

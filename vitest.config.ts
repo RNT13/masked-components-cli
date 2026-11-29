@@ -13,6 +13,10 @@ export default defineConfig({
         replacement: path.resolve(__dirname, 'templates/masked-primitives')
       },
       {
+        find: /^@\/hooks\/useInView$/,
+        replacement: path.resolve(__dirname, 'templates/hooks/useInView.ts')
+      },
+      {
         find: /^@\/hooks\//,
         replacement: path.resolve(__dirname, 'templates/masked-hooks') + '/'
       },
@@ -29,8 +33,8 @@ export default defineConfig({
         replacement: path.resolve(__dirname, 'templates/masked-themes') + '/'
       },
       {
-        find: /^@\/components\/ui\/MaskedConfigProvider/,
-        replacement: path.resolve(__dirname, 'templates/masked-config/MaskedConfigProvider')
+        find: /^@\/components\/ui\/MaskedConfigProvider$/,
+        replacement: path.resolve(__dirname, 'templates/masked-config/MaskedConfigProvider.tsx')
       },
       {
         find: /^@\/components\/ui\/MaskedSection\//,
