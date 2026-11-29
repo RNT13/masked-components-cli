@@ -2,7 +2,6 @@ import { buildTokenStyle, resolveSurface } from '@/styles/surfaceTokens'
 import { resolveSemanticColors } from '@/styles/semanticColors'
 import type { DefaultTheme } from 'styled-components'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
-import type { CommandItem } from './MaskedCommandPalette.types'
 import { normalizeText } from '@/utils/masked-utils'
 
 export { normalizeText }

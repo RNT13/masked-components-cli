@@ -1,10 +1,11 @@
 'use client'
 
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useMaskedTheme } from '@/styles/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
+import { useRovingTabIndex } from '@/hooks/masked-primitives/useRovingTabIndex'
 import { MaskedTabsRoot, TabButton, TabList, TabPanel } from './MaskedTabs.styles'
-import { edgeEnabledIndex, nextEnabledIndex, resolveTabsTokens } from './tabsTokens'
+import { resolveTabsTokens } from './tabsTokens'
 import type { MaskedTabsProps } from './MaskedTabs.types'
 
 const DICT = {
@@ -16,17 +17,15 @@ const DICT = {
  * Abas acessíveis (padrão WAI-ARIA tabs).  
  *
  * Semântica: `role="tablist"` > `role="tab"` (aria-selected, aria-controls)  
- * e `role="tabpanel"` (aria-labelledby). Só a aba ativa entra na ordem de Tab  
- * (roving tabindex); setas ←/→ (↑/↓ no 'vertical'), Home e End movem entre  
- * abas habilitadas. `activation="manual"` separa foco de seleção. Os painéis  
+ * e `role="tabpanel"` (aria-labelledby). Roving tabindex via  
+ * `useRovingTabIndex` (masked-primitives): só a aba ativa entra na ordem de  
+ * Tab; setas ←/→ (↑/↓ no 'vertical'), Home e End movem entre abas  
+ * habilitadas. `activation="manual"` separa foco de seleção. Os painéis  
  * inativos ficam `hidden`; use `lazy` para não renderizar o conteúdo deles.  
  *
  * `label` nomeia a tablist para leitores de tela; quando omitido, usa o  
  * padrão localizado do MaskedConfigProvider ('Navegação por abas'/'Tab  
  * navigation').  
- *
- * Nota: o estado de seleção é próprio do componente (ponto de unificação  
- * futura com `useSelectable`).  
  *
  * @example  
  * <MaskedTabs label="Cliente" items={[{ id: 'dados', label: 'Dados', content: <Dados /> }, { id: 'agenda', label: 'Agenda', content: <Agenda /> }]} />  
@@ -36,7 +35,6 @@ export function MaskedTabs(props: MaskedTabsProps) {
   const config = useMaskedConfig()
   const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
   const baseId = useId()
-  const refs = useRef(new Map<string, HTMLButtonElement>())
   const {
     variant = 'line',
     items,
@@ -58,39 +56,43 @@ export function MaskedTabs(props: MaskedTabsProps) {
   const selected = value ?? inner
   const vertical = variant === 'vertical'
   const tokenStyle = resolveTabsTokens({ colorTheme, tokens }, theme)
-  const disabled = items.map((item) => Boolean(item.disabled))
 
   function select(id: string) {
     setInner(id)
     onChange?.(id)
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const current = items.findIndex(
-      (item) => item.id === document.activeElement?.getAttribute('data-tab-id')
-    )
-    const from =
-      current === -1
-        ? Math.max(
-            0,
-            items.findIndex((item) => item.id === selected)
-          )
-        : current
-    const prev = vertical ? 'ArrowUp' : 'ArrowLeft'
-    const next = vertical ? 'ArrowDown' : 'ArrowRight'
-    let target: number | undefined
+  /*
+   * Suprime o próximo onIndexChange: usado quando o índice ativo é
+   * sincronizado por clique ou por `value` externo, casos em que a
+   * seleção já é tratada fora do roving (evita onChange duplo).
+   */
+  const suppressIndexChange = useRef(false)
 
-    if (event.key === next) target = nextEnabledIndex(disabled, from, 1)
-    else if (event.key === prev) target = nextEnabledIndex(disabled, from, -1)
-    else if (event.key === 'Home') target = edgeEnabledIndex(disabled, 'first')
-    else if (event.key === 'End') target = edgeEnabledIndex(disabled, 'last')
-    if (target === undefined) return
+  const roving = useRovingTabIndex({
+    orientation: vertical ? 'vertical' : 'horizontal',
+    defaultIndex: Math.max(
+      0,
+      items.findIndex((item) => item.id === (defaultValue ?? firstEnabled))
+    ),
+    onIndexChange: (i) => {
+      if (suppressIndexChange.current) {
+        suppressIndexChange.current = false
+        return
+      }
+      /* 'automatic': a seta já seleciona; 'manual': só move o foco. */
+      if (activation === 'automatic') select(items[i].id)
+    }
+  })
 
-    event.preventDefault()
-    const item = items[target]
-    refs.current.get(item.id)?.focus()
-    if (activation === 'automatic') select(item.id)
-  }
+  /* `value` controlado mudou fora do teclado: alinha o item ativo do roving. */
+  useEffect(() => {
+    const i = items.findIndex((item) => item.id === selected)
+    if (i >= 0 && i !== roving.activeIndex) {
+      suppressIndexChange.current = true
+      roving.setActiveIndex(i, false)
+    }
+  }, [selected])
 
   const tabId = (id: string) => `${baseId}-tab-${id}`
   const panelId = (id: string) => `${baseId}-panel-${id}`
@@ -107,28 +109,28 @@ export function MaskedTabs(props: MaskedTabsProps) {
         aria-label={label ?? dict.nav}
         aria-orientation={vertical ? 'vertical' : 'horizontal'}
         $variant={variant}
-        onKeyDown={onKeyDown}
+        onKeyDown={roving.onKeyDown}
       >
-        {items.map((item) => {
+        {items.map((item, index) => {
           const active = item.id === selected
           return (
             <TabButton
               key={item.id}
-              ref={(node) => {
-                if (node) refs.current.set(item.id, node)
-                else refs.current.delete(item.id)
-              }}
+              ref={roving.registerItem(index, item.disabled)}
               type="button"
               role="tab"
               id={tabId(item.id)}
-              data-tab-id={item.id}
               aria-selected={active}
               aria-controls={panelId(item.id)}
-              tabIndex={active ? 0 : -1}
+              tabIndex={roving.tabIndexFor(index)}
               disabled={item.disabled}
               $variant={variant}
               $active={active}
-              onClick={() => select(item.id)}
+              onClick={() => {
+                suppressIndexChange.current = true
+                roving.setActiveIndex(index, false)
+                select(item.id)
+              }}
             >
               {item.icon && <span aria-hidden="true">{item.icon}</span>}
               {item.label}

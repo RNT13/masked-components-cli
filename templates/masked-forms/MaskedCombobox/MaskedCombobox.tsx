@@ -29,7 +29,8 @@ import {
   ComboboxOption as OptionRow,
   ComboboxOptionIcon,
   ComboboxOptionText,
-  ComboboxRoot
+  ComboboxRoot,
+  ComboboxSrOnly
 } from './MaskedCombobox.styles'
 
 export function MaskedCombobox({
@@ -85,6 +86,13 @@ export function MaskedCombobox({
   )
 
   const filtered = useMemo(() => filterCommands(items, query), [items, query])
+
+  /* defaultEmpty: texto da região viva (sempre o padrão do dict).  
+     emptyText: texto visível na lista (respeita emptyMessage). */
+  const defaultEmpty = isPt ? 'Nenhum resultado' : 'No results'
+  const emptyText = emptyMessage ?? defaultEmpty
+  const countText = (n: number) =>
+    isPt ? (n === 1 ? '1 resultado' : `${n} resultados`) : n === 1 ? '1 result' : `${n} results`
 
   const openList = useCallback(() => {
     if (disabled) return
@@ -192,9 +200,7 @@ export function MaskedCombobox({
       {open ? (
         <ComboboxListbox role="listbox" id={listboxId}>
           {filtered.length === 0 ? (
-            <ComboboxEmpty>
-              {emptyMessage ?? (isPt ? 'Nenhum resultado' : 'No results')}
-            </ComboboxEmpty>
+            <ComboboxEmpty>{emptyText}</ComboboxEmpty>
           ) : (
             filtered.map((item, i) => {
               const original = options.find((o) => o.value === item.id)
@@ -228,6 +234,9 @@ export function MaskedCombobox({
           )}
         </ComboboxListbox>
       ) : null}
+      <ComboboxSrOnly role="status" aria-live="polite" aria-atomic="true">
+        {open ? (filtered.length === 0 ? defaultEmpty : countText(filtered.length)) : ''}
+      </ComboboxSrOnly>
     </ComboboxRoot>
   )
 }

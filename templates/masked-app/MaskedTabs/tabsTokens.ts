@@ -40,22 +40,3 @@ export function resolveTabsTokens(
   )
 }
 
-/**
- * Próxima aba habilitada a partir de `from`, andando `step` (1 ou -1) com
- * volta circular. Devolve `from` se não houver outra habilitada.
- */
-export function nextEnabledIndex(disabled: boolean[], from: number, step: 1 | -1): number {
-  const count = disabled.length
-  for (let i = 1; i <= count; i++) {
-    const index = (from + step * i + count * i) % count
-    if (!disabled[index]) return index
-  }
-  return from
-}
-
-/** Primeira ou última aba habilitada (Home/End). */
-export function edgeEnabledIndex(disabled: boolean[], edge: 'first' | 'last'): number {
-  const order = disabled.map((_, i) => i)
-  const list = edge === 'first' ? order : order.reverse()
-  return list.find((i) => !disabled[i]) ?? 0
-}

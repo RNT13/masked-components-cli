@@ -55,11 +55,8 @@ const DICT = {
  * item ativo é anunciado por `aria-activedescendant`. ↑/↓ (com volta),  
  * Home/End movem entre itens habilitados, Enter executa, o mouse também  
  * ativa/clica. A contagem de resultados e o "nenhum resultado" são  
- * anunciados em região viva. A busca ignora acentos e caixa, aceita vários  
- * termos e ordena por relevância (rótulo, sinônimos, grupo, descrição).  
- *
- * @example  
- * <MaskedCommandPalette items={[{ id: 'novo', label: 'Novo cliente', group: 'Clientes', onSelect: criarCliente }]} />  
+ * anunciados em região viva (useAnnouncer). A busca ignora acentos e  
+ * caixa, aceita vários termos e ordena por relevância.  
  */
 export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
   const theme = useMaskedTheme()
@@ -224,7 +221,7 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
           </div>
           {flat.length === 0 && <Empty>{emptyMessage ?? dict.empty}</Empty>}
         </Results>
-        <SrOnly role="status" aria-live="polite">
+        <SrOnly role="status" aria-live="polite" aria-atomic="true">
           {flat.length === 0 ? (emptyMessage ?? dict.empty) : dict.count(flat.length)}
         </SrOnly>
       </PaletteBody>

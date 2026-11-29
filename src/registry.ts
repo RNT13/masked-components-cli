@@ -520,7 +520,7 @@ export const registry: ComponentEntry[] = [
     description:
       'Abas WAI-ARIA com roving tabindex: line, pills, enclosed, vertical — tokens --mc-tabs-*',
     templates: [{ dir: 'masked-app/MaskedTabs', to: 'components', subdir: 'MaskedTabs' }],
-    requires: ['masked-themes', 'masked-config'],
+    requires: ['masked-themes', 'masked-config', 'masked-primitives'],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
   },

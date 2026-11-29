@@ -8,10 +8,6 @@ import {
 } from '../../templates/masked-app/MaskedPagination/paginationTokens'
 import { nextSort, sortRows } from '../../templates/masked-app/MaskedTable/tableTokens'
 import { toggleOpen } from '../../templates/masked-app/MaskedAccordion/accordionTokens'
-import {
-  edgeEnabledIndex,
-  nextEnabledIndex
-} from '../../templates/masked-app/MaskedTabs/tabsTokens'
 import { collapseBreadcrumb } from '../../templates/masked-app/MaskedBreadcrumb/breadcrumbTokens'
 import {
   getStepProgress,
@@ -128,23 +124,6 @@ describe('toggleOpen (accordion)', () => {
     expect(toggleOpen(['a'], 'b', { multiple: false, collapsible: true })).toEqual(['b'])
     expect(toggleOpen(['a'], 'a', { multiple: false, collapsible: true })).toEqual([])
     expect(toggleOpen(['a'], 'a', { multiple: false, collapsible: false })).toEqual(['a'])
-  })
-})
-
-describe('navegação das abas', () => {
-  const disabled = [false, true, false, false]
-
-  it('pula abas desabilitadas e dá a volta', () => {
-    expect(nextEnabledIndex(disabled, 0, 1)).toBe(2)
-    expect(nextEnabledIndex(disabled, 3, 1)).toBe(0)
-    expect(nextEnabledIndex(disabled, 0, -1)).toBe(3)
-    expect(nextEnabledIndex(disabled, 2, -1)).toBe(0)
-  })
-
-  it('Home/End vão para a primeira/última habilitada; tudo desabilitado fica onde está', () => {
-    expect(edgeEnabledIndex([true, false, false, true], 'first')).toBe(1)
-    expect(edgeEnabledIndex([true, false, false, true], 'last')).toBe(2)
-    expect(nextEnabledIndex([true, true], 0, 1)).toBe(0)
   })
 })
 

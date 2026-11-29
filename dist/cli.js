@@ -47,6 +47,12 @@ var registry = [
     templates: [{ dir: "masked-config", to: "components" }]
   },
   {
+    id: "masked-primitives",
+    label: "Masked Primitives",
+    description: "Portal, focus-trap, scroll-lock, click-outside, escape, mounted, composeRefs",
+    templates: [{ dir: "masked-primitives", to: "hooks", subdir: "masked-primitives" }]
+  },
+  {
     id: "masked-skeleton",
     label: "Masked Skeleton",
     description: "Placeholder de carregamento (autossuficiente, tokens --mc-skeleton-*)",
@@ -58,7 +64,7 @@ var registry = [
     label: "Masked Div",
     description: "Container base polim\xF3rfico (as): plain, card, outlined, glass \u2014 tokens --mc-div-*",
     templates: [{ dir: "masked-layout/MaskedDiv", to: "components", subdir: "MaskedDiv" }],
-    requires: ["masked-themes"],
+    requires: ["masked-themes", "masked-config"],
     dependencies: [STYLED]
   },
   {
@@ -116,8 +122,17 @@ var registry = [
       "masked-grid",
       "masked-container",
       "masked-section",
-      "masked-divider"
+      "masked-divider",
+      "masked-form"
     ]
+  },
+  {
+    id: "masked-form",
+    label: "Masked Form",
+    description: "Formul\xE1rio n\xE3o-controlado: FormData + valida\xE7\xE3o nativa + validators, injeta error/touched nos campos",
+    templates: [{ dir: "masked-forms/MaskedForm", to: "components", subdir: "MaskedForm" }],
+    requires: ["masked-input", "masked-buttons"],
+    dependencies: [STYLED]
   },
   {
     id: "masked-footer",
@@ -267,6 +282,26 @@ var registry = [
     notes: [CONFIG_PROVIDER_NOTE]
   },
   {
+    id: "masked-team",
+    label: "Masked Team",
+    description: "Equipe em se\xE7\xE3o (avatar com fallback, cargo, links acess\xEDveis): grid, list, cards \u2014 tokens --mc-team-*",
+    templates: [{ dir: "masked-marketing/MaskedTeam", to: "components", subdir: "MaskedTeam" }],
+    requires: ["masked-themes", "masked-config", "masked-section", "masked-avatar"],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
+    id: "masked-contact",
+    label: "Masked Contact",
+    description: "Contato em se\xE7\xE3o (labels reais, estados de envio, regi\xE3o viva): split, card, minimal \u2014 tokens --mc-contact-*",
+    templates: [
+      { dir: "masked-marketing/MaskedContact", to: "components", subdir: "MaskedContact" }
+    ],
+    requires: ["masked-themes", "masked-config", "masked-section"],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
     id: "masked-marketing",
     label: "Masked Marketing (preset)",
     description: "Preset de se\xE7\xF5es de marketing: instala o conjunto de uma vez",
@@ -282,7 +317,9 @@ var registry = [
       "masked-testimonials",
       "masked-faq",
       "masked-pricing",
-      "masked-newsletter"
+      "masked-newsletter",
+      "masked-team",
+      "masked-contact"
     ]
   },
   {
@@ -311,6 +348,16 @@ var registry = [
     dependencies: [STYLED]
   },
   {
+    id: "masked-popover",
+    label: "Masked Popover",
+    description: "Conte\xFAdo interativo ancorado ao gatilho (click ou hover/hover-card): top/bottom/left/right \u2014 tokens --mc-popover-*",
+    templates: [
+      { dir: "masked-app/MaskedPopover", to: "components", subdir: "MaskedPopover" }
+    ],
+    requires: ["masked-themes", "masked-primitives", "masked-hooks"],
+    dependencies: [STYLED]
+  },
+  {
     id: "masked-breadcrumb",
     label: "Masked Breadcrumb",
     description: "Trilha de navega\xE7\xE3o com colapso: default, compact \u2014 tokens --mc-breadcrumb-*",
@@ -328,16 +375,48 @@ var registry = [
     templates: [
       { dir: "masked-app/MaskedDropdownMenu", to: "components", subdir: "MaskedDropdownMenu" }
     ],
-    requires: ["masked-themes", "masked-config"],
+    requires: ["masked-themes", "masked-config", "masked-primitives", "masked-hooks"],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
+    id: "masked-user-menu",
+    label: "Masked User Menu",
+    description: "Menu de usu\xE1rio: avatar como gatilho + cabe\xE7alho com nome/e-mail \u2014 composi\xE7\xE3o sobre DropdownMenu e Avatar",
+    templates: [
+      { dir: "masked-app/MaskedUserMenu", to: "components", subdir: "MaskedUserMenu" }
+    ],
+    requires: ["masked-dropdown-menu", "masked-avatar"],
+    dependencies: [STYLED]
+  },
+  {
+    id: "masked-notification-center",
+    label: "Masked NotificationCenter",
+    description: "Sino com badge + painel de notifica\xE7\xF5es \u2014 composi\xE7\xE3o sobre MaskedPopover",
+    templates: [
+      {
+        dir: "masked-app/MaskedNotificationCenter",
+        to: "components",
+        subdir: "MaskedNotificationCenter"
+      }
+    ],
+    requires: ["masked-popover"],
+    dependencies: [STYLED]
+  },
+  {
+    id: "masked-description-list",
+    label: "Masked Description List",
+    description: "dl/dt/dd tipado para detalhes de entidade e metadados",
+    templates: [{ dir: "masked-app/MaskedDescriptionList", to: "components", subdir: "MaskedDescriptionList" }],
+    requires: ["masked-themes"],
+    dependencies: [STYLED]
   },
   {
     id: "masked-modal",
     label: "Masked Modal",
     description: "Di\xE1logo modal WAI-ARIA (focus trap, scroll lock, Escape/overlay): sm, md, lg, full \u2014 tokens --mc-modal-*",
     templates: [{ dir: "masked-app/MaskedModal", to: "components", subdir: "MaskedModal" }],
-    requires: ["masked-themes", "masked-config"],
+    requires: ["masked-themes", "masked-config", "masked-primitives"],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
   },
@@ -346,7 +425,7 @@ var registry = [
     label: "Masked Select",
     description: "Select WAI-ARIA (combobox + listbox): teclado completo, typeahead, placeholder \u2014 tokens --mc-select-*",
     templates: [{ dir: "masked-app/MaskedSelect", to: "components", subdir: "MaskedSelect" }],
-    requires: ["masked-themes", "masked-config", "masked-utils"],
+    requires: ["masked-themes", "masked-config", "masked-utils", "masked-primitives"],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
   },
@@ -374,7 +453,7 @@ var registry = [
     label: "Masked Tabs",
     description: "Abas WAI-ARIA com roving tabindex: line, pills, enclosed, vertical \u2014 tokens --mc-tabs-*",
     templates: [{ dir: "masked-app/MaskedTabs", to: "components", subdir: "MaskedTabs" }],
-    requires: ["masked-themes", "masked-config"],
+    requires: ["masked-themes", "masked-config", "masked-primitives"],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
   },
@@ -423,10 +502,10 @@ var registry = [
     requires: [
       "masked-themes",
       "masked-config",
-      "masked-skeleton",
       "masked-utils",
       "masked-pagination",
-      "masked-empty-state"
+      "masked-empty-state",
+      "masked-skeleton"
     ],
     dependencies: [STYLED],
     notes: [CONFIG_PROVIDER_NOTE]
@@ -464,7 +543,95 @@ var registry = [
       "masked-avatar",
       "masked-badge",
       "masked-tooltip",
-      "masked-accordion"
+      "masked-popover",
+      "masked-accordion",
+      "masked-user-menu",
+      "masked-notification-center",
+      "masked-description-list"
+    ]
+  },
+  {
+    id: "masked-slider",
+    label: "Masked Slider",
+    description: "Slider acess\xEDvel (role slider) com variantes \u2014 tokens --mc-slider-*",
+    templates: [{ dir: "masked-forms/MaskedSlider", to: "components", subdir: "MaskedSlider" }],
+    requires: ["masked-utils", "masked-themes", "masked-hooks"],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
+    id: "masked-rating",
+    label: "Masked Rating",
+    description: "Avalia\xE7\xE3o por estrelas/cora\xE7\xF5es/n\xFAmeros \u2014 tokens --mc-rating-*",
+    templates: [{ dir: "masked-forms/MaskedRating", to: "components", subdir: "MaskedRating" }],
+    requires: ["masked-themes", "masked-config", "masked-hooks"],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
+    id: "masked-otp-input",
+    label: "Masked OTP Input",
+    description: "C\xF3digo OTP/PIN em c\xE9lulas: auto-avan\xE7o, paste distribu\xEDdo, modo num\xE9rico/masked \u2014 tokens --mc-otp-*",
+    templates: [
+      { dir: "masked-forms/MaskedOtpInput", to: "components", subdir: "MaskedOtpInput" }
+    ],
+    requires: ["masked-themes", "masked-config", "masked-hooks"],
+    dependencies: [STYLED]
+  },
+  {
+    id: "masked-combobox",
+    label: "Masked Combobox",
+    description: "Select pesquis\xE1vel (combobox + listbox): busca por relev\xE2ncia, teclado, clearable \u2014 tokens --mc-combobox-*",
+    templates: [
+      { dir: "masked-forms/MaskedCombobox", to: "components", subdir: "MaskedCombobox" }
+    ],
+    requires: ["masked-themes", "masked-config", "masked-hooks", "masked-primitives"],
+    dependencies: [STYLED]
+  },
+  {
+    id: "masked-date-picker",
+    label: "Masked DatePicker",
+    description: "Sele\xE7\xE3o de data com calend\xE1rio acess\xEDvel \u2014 tokens --mc-datepicker-*",
+    templates: [
+      { dir: "masked-forms/MaskedDatePicker", to: "components", subdir: "MaskedDatePicker" }
+    ],
+    requires: [
+      "masked-themes",
+      "masked-config",
+      "masked-utils",
+      "masked-primitives",
+      "masked-hooks"
+    ],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
+    id: "masked-command-palette",
+    label: "Masked CommandPalette",
+    description: "Paleta de comandos (\u2318K) com busca e hotkey \u2014 tokens --mc-palette-*",
+    templates: [
+      { dir: "masked-forms/MaskedCommandPalette", to: "components", subdir: "MaskedCommandPalette" }
+    ],
+    requires: ["masked-themes", "masked-config", "masked-utils", "masked-popup", "masked-hooks"],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
+  },
+  {
+    id: "masked-forms",
+    label: "Masked Forms (preset)",
+    description: "Preset de campos e atalhos (slider, rating, data, paleta): instala o conjunto de uma vez",
+    // preset não copia arquivos próprios: só agrega os ids em `requires`
+    templates: [],
+    preset: true,
+    requires: [
+      "masked-slider",
+      "masked-rating",
+      "masked-otp-input",
+      "masked-combobox",
+      "masked-date-picker",
+      "masked-command-palette",
+      "masked-utils",
+      "masked-hooks"
     ]
   },
   {
@@ -482,7 +649,7 @@ var registry = [
     label: "Masked Buttons",
     description: "default, outline, ghost, soft, link, gradient, neon, split, toggle, switch, checkbox, radio, group",
     templates: [{ dir: "masked-buttons", to: "components" }],
-    requires: ["masked-animations", "masked-themes", "masked-config"],
+    requires: ["masked-animations", "masked-themes", "masked-config", "masked-hooks"],
     dependencies: [STYLED],
     notes: [THEME_PROVIDER_NOTE, CONFIG_PROVIDER_NOTE]
   },
@@ -499,23 +666,30 @@ var registry = [
     label: "Masked Drawer",
     description: "Painel lateral/superior/inferior com overlay, portal SSR-safe e focus-trap",
     templates: [{ dir: "masked-drawer", to: "components" }],
-    requires: ["masked-themes"],
+    requires: ["masked-themes", "masked-primitives"],
     dependencies: [STYLED]
   },
   {
     id: "masked-popup",
     label: "Masked Popup",
-    description: "Modal centralizado com overlay, portal SSR-safe e focus-trap",
-    templates: [{ dir: "masked-popup", to: "components" }],
-    requires: ["masked-themes"],
-    dependencies: [STYLED]
+    description: "Popup/di\xE1logo acess\xEDvel (role dialog, portal, overlay) \u2014 tokens --mc-popup-*",
+    templates: [{ dir: "masked-popup/MaskedPopup", to: "components", subdir: "MaskedPopup" }],
+    requires: ["masked-themes", "masked-config", "masked-primitives"],
+    dependencies: [STYLED],
+    notes: [CONFIG_PROVIDER_NOTE]
   },
   {
     id: "masked-input",
     label: "Masked Input",
     description: "texto, textarea, senha, m\xE1scara, moeda, select, hora, arquivo, busca",
     templates: [{ dir: "masked-input", to: "components" }],
-    requires: ["masked-animations", "masked-themes", "masked-config", "masked-utils", "masked-hooks"],
+    requires: [
+      "masked-animations",
+      "masked-themes",
+      "masked-config",
+      "masked-utils",
+      "masked-hooks"
+    ],
     dependencies: [STYLED]
     // sem next/image e sem react-hot-toast: upload/imagem/erros são injetáveis
   },
@@ -524,13 +698,13 @@ var registry = [
     label: "Masked Input \u2014 camada Formik",
     description: "Vers\xF5es ligadas ao Formik (useField) de cada variante do Masked Input",
     templates: [{ dir: "masked-input-formik", to: "components" }],
-    requires: ["masked-input"],
+    requires: ["masked-input", "masked-config"],
     dependencies: [FORMIK]
   },
   {
     id: "masked-hooks",
     label: "Masked Hooks",
-    description: "useDebounce, useLocalStorage, useMediaQuery, useScrollToTop",
+    description: "useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination",
     templates: [{ dir: "masked-hooks", to: "hooks" }]
     // useInView sai com masked-animations; useSmartSearch sai com masked-input
   },

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
 import type { MenuEntry } from '../MaskedDropdownMenu/MaskedDropdownMenu.types'
 
