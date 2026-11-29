@@ -7,8 +7,16 @@ export type FormValues = Record<string, unknown>
  * Validador de campo: recebe o valor cru do FormData e todos os valores  
  * (para validação cruzada, ex.: confirmar senha). Retorna mensagem de erro  
  * ou null/undefined se válido.  
+ *
+ * Pode ser **async** (ex.: checar e-mail disponível na API): validators  
+ * assíncronos rodam apenas no submit — a revalidação onChange ignora  
+ * promises para não disparar requests a cada tecla. Durante a validação  
+ * assíncrona, `validating` no contexto fica true.  
  */
-export type FieldValidator = (value: unknown, values: FormValues) => string | null | undefined
+export type FieldValidator = (
+  value: unknown,
+  values: FormValues
+) => string | null | undefined | Promise<string | null | undefined>
 
 export type FormValidators = Record<string, FieldValidator>
 
@@ -24,6 +32,7 @@ export type MaskedFormProps = {
   /**
    * Validadores por `name` de campo. Rodam depois da validação nativa  
    * do browser (checkValidity). Erros são injetados nos MaskedField.  
+   * Validators que retornam Promise rodam só no submit.  
    */
   validators?: FormValidators
   /**
@@ -57,5 +66,7 @@ export type FormContextValue = {
   touched: Record<string, boolean>
   submitting: boolean
   submitted: boolean
+  /** true enquanto validators assíncronos rodam no submit. */
+  validating: boolean
   markTouched: (name: string) => void
 }

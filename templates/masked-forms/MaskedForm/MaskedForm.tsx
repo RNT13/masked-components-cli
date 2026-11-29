@@ -47,6 +47,10 @@ export function formDataToValues(fd: FormData): FormValues {
  * Formulário não-controlado: lê FormData no submit, valida nativamente  
  * (checkValidity) + `validators` por campo, injeta error/touched nos  
  * MaskedField. Sem dependências externas.  
+ *
+ * Validators podem ser async (retornam Promise): rodam só no submit —  
+ * a revalidação onChange ignora promises para não disparar requests  
+ * a cada tecla. `validating` no contexto indica a validação assíncrona.  
  */
 export function MaskedForm({
   onSubmit,
@@ -61,8 +65,11 @@ export function MaskedForm({
   const [errors, setErrors] = useState<FormErrors>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [submitting, setSubmitting] = useState(false)
+  const [validating, setValidating] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
+  /** names cujo validator já retornou Promise — pulados na revalidação sync. */
+  const asyncFields = useRef(new Set<string>())
 
   const mergedErrors = useMemo(() => ({ ...errors, ...externalErrors }), [errors, externalErrors])
   const mergedTouched = useMemo(() => {
@@ -75,14 +82,43 @@ export function MaskedForm({
     setTouched((t) => (t[name] ? t : { ...t, [name]: true }))
   }, [])
 
-  const runValidators = useCallback(
+  /**
+   * Passada síncrona: roda todos os validators e coleta erros imediatos.  
+   * Se um validator retorna Promise, o campo é marcado como async e  
+   * ignorado nas passadas síncronas seguintes (submit resolve via  
+   * runAsyncValidators).  
+   */
+  const runSyncValidators = useCallback(
     (values: FormValues): FormErrors => {
       if (!validators) return {}
       const out: FormErrors = {}
       for (const [name, validate] of Object.entries(validators)) {
+        if (asyncFields.current.has(name)) continue
         const msg = validate(values[name], values)
+        if (msg instanceof Promise) {
+          asyncFields.current.add(name)
+          continue
+        }
         if (msg) out[name] = msg
       }
+      return out
+    },
+    [validators]
+  )
+
+  /** Passada assíncrona (só submit): resolve os validators marcados como async. */
+  const runAsyncValidators = useCallback(
+    async (values: FormValues): Promise<FormErrors> => {
+      if (!validators || asyncFields.current.size === 0) return {}
+      const out: FormErrors = {}
+      await Promise.all(
+        [...asyncFields.current].map(async (name) => {
+          const validate = validators[name]
+          if (!validate) return
+          const msg = await validate(values[name], values)
+          if (msg) out[name] = msg
+        })
+      )
       return out
     },
     [validators]
@@ -99,21 +135,36 @@ export function MaskedForm({
     }
 
     const values = formDataToValues(new FormData(form))
-    const fieldErrors = runValidators(values)
+    const syncErrors = runSyncValidators(values)
 
     setSubmitted(true)
     setTouched(
-      Object.keys({ ...values, ...fieldErrors }).reduce((acc, k) => ({ ...acc, [k]: true }), {})
+      Object.keys({ ...values, ...syncErrors }).reduce((acc, k) => ({ ...acc, [k]: true }), {})
     )
-    setErrors(fieldErrors)
+    setErrors(syncErrors)
 
-    if (Object.keys(fieldErrors).length > 0) {
-      // foca o primeiro campo com erro
-      const first = form.querySelector<HTMLElement>(
-        '[aria-invalid="true"], .error input, input.error'
-      )
-      first?.focus()
+    if (Object.keys(syncErrors).length > 0) {
+      focusFirstError(form)
       return
+    }
+
+    // validators assíncronos (ex.: checar disponibilidade na API)
+    if (asyncFields.current.size > 0) {
+      setValidating(true)
+      try {
+        const asyncErrors = await runAsyncValidators(values)
+        if (Object.keys(asyncErrors).length > 0) {
+          setErrors(asyncErrors)
+          setTouched((t) => ({
+            ...t,
+            ...Object.keys(asyncErrors).reduce((a, k) => ({ ...a, [k]: true }), {})
+          }))
+          focusFirstError(form)
+          return
+        }
+      } finally {
+        setValidating(false)
+      }
     }
 
     setSubmitting(true)
@@ -124,16 +175,30 @@ export function MaskedForm({
     }
   }
 
-  // revalidação onChange após primeiro submit
+  function focusFirstError(form: HTMLFormElement) {
+    const first = form.querySelector<HTMLElement>(
+      '[aria-invalid="true"], .error input, input.error'
+    )
+    first?.focus()
+  }
+
+  // revalidação onChange após primeiro submit (somente validators síncronos)
   function handleChange() {
     if (!submitted || !revalidateOnChange || !formRef.current) return
     const values = formDataToValues(new FormData(formRef.current))
-    setErrors(runValidators(values))
+    setErrors(runSyncValidators(values))
   }
 
   const ctx = useMemo<FormContextValue>(
-    () => ({ errors: mergedErrors, touched: mergedTouched, submitting, submitted, markTouched }),
-    [mergedErrors, mergedTouched, submitting, submitted, markTouched]
+    () => ({
+      errors: mergedErrors,
+      touched: mergedTouched,
+      submitting,
+      submitted,
+      validating,
+      markTouched
+    }),
+    [mergedErrors, mergedTouched, submitting, submitted, validating, markTouched]
   )
 
   return (
@@ -143,7 +208,7 @@ export function MaskedForm({
         onSubmit={handleSubmit}
         onChange={handleChange}
         noValidate={noValidate}
-        aria-busy={submitting || undefined}
+        aria-busy={submitting || validating || undefined}
         className={className}
         style={style}
       >

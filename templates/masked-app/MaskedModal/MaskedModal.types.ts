@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
+import type { CSSProperties, HTMLAttributes, ReactNode, RefObject } from 'react'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
 
 /** Overrides granulares de tokens --mc-modal-*. */
@@ -19,6 +19,9 @@ export interface ModalTokenOverrides {
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'full'
 
+/** 'dialog' padrão; 'alert' = alertdialog (confirmação destrutiva/importante). */
+export type ModalVariant = 'dialog' | 'alert'
+
 /** Props próprias do MaskedModal (API pública). */
 export type MaskedModalBaseProps = {
   /** Controla a visibilidade. */
@@ -35,11 +38,21 @@ export type MaskedModalBaseProps = {
   footer?: ReactNode
   /** Tamanho do painel. Default: 'md'. */
   size?: ModalSize
-  /** Fecha ao clicar no overlay. Default: true. */
+  /**
+   * 'alert' → role="alertdialog" e defaults restritivos  
+   * (closeOnOverlay/closeOnEscape/showClose = false). Default: 'dialog'.  
+   */
+  variant?: ModalVariant
+  /**
+   * Elemento que recebe o foco ao abrir (ex.: botão "Cancelar" de um  
+   * alertdialog). Sem ele, o foco vai ao primeiro focável do painel.  
+   */
+  initialFocusRef?: RefObject<HTMLElement | null>
+  /** Fecha ao clicar no overlay. Default: true ('alert': false). */
   closeOnOverlay?: boolean
-  /** Fecha com Escape. Default: true. */
+  /** Fecha com Escape. Default: true ('alert': false). */
   closeOnEscape?: boolean
-  /** Mostra o botão de fechar (×). Default: true. */
+  /** Mostra o botão de fechar (×). Default: true ('alert': false). */
   showClose?: boolean
   /** Paleta registrada ou chave da paleta. */
   colorTheme?: ColorThemeName

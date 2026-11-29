@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { useMaskedTheme } from '@/styles/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { useControllable } from '@/hooks/useControllable'
@@ -25,17 +25,21 @@ const DICT = {
 /**
  * Menu de ações suspenso (padrão WAI-ARIA menu/menuitem).  
  *
- * O trigger tem `aria-haspopup="menu"` e `aria-expanded`; o popup é  
- * `role="menu"` com itens `role="menuitem"`. Setas ↑/↓ navegam (wrap),  
- * Home/End vão às bordas, Enter/Espaço selecionam, Escape fecha e devolve o  
- * foco ao trigger, clique fora fecha. Separadores e itens desabilitados são  
- * pulados na navegação.  
+ * Modo 'dropdown' (padrão): `trigger` é o botão que abre o menu.  
+ * Modo 'context': `children` é a área sensível e o botão direito  
+ * (onContextMenu) abre o menu nas coordenadas do cursor.  
+ *
+ * Setas ↑/↓ navegam (wrap), Home/End vão às bordas, Enter/Espaço selecionam,  
+ * Escape fecha e devolve o foco ao trigger (modo dropdown), clique fora fecha.  
+ * Separadores e itens desabilitados são pulados na navegação.  
  *
  * `label` nomeia o menu para leitores de tela; quando omitido, usa o padrão  
  * localizado do MaskedConfigProvider.  
  */
 export function MaskedDropdownMenu({
+  mode = 'dropdown',
   trigger,
+  children,
   items,
   open,
   defaultOpen = false,
@@ -64,6 +68,8 @@ export function MaskedDropdownMenu({
     onChange: onOpenChange
   })
   const [highlighted, setHighlighted] = useState(-1)
+  /* Âncora do modo context: coordenadas do cursor no onContextMenu. */
+  const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null)
 
   /* Modelo plano para navegação: separadores contam como posição. */
   const navModel = items.map((entry) => ({
@@ -101,6 +107,13 @@ export function MaskedDropdownMenu({
     }
   }
 
+  const onContextMenu = (event: MouseEvent<HTMLDivElement>) => {
+    if (disabled) return
+    event.preventDefault()
+    setAnchor({ x: event.clientX, y: event.clientY })
+    openMenu('first')
+  }
+
   const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     switch (event.key) {
       case 'ArrowDown':
@@ -135,19 +148,29 @@ export function MaskedDropdownMenu({
   let itemIndex = -1
 
   return (
-    <MenuRoot ref={rootRef} className={className} style={{ ...tokenStyle, ...style }} {...rest}>
-      <MenuTrigger
-        ref={triggerRef}
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? menuId : undefined}
-        disabled={disabled}
-        onClick={() => (isOpen ? setOpen(false) : openMenu('first'))}
-        onKeyDown={onTriggerKeyDown}
-      >
-        {trigger}
-      </MenuTrigger>
+    <MenuRoot
+      ref={rootRef}
+      className={className}
+      style={{ ...tokenStyle, ...style }}
+      onContextMenu={mode === 'context' ? onContextMenu : undefined}
+      {...rest}
+    >
+      {mode === 'context' ? (
+        children
+      ) : (
+        <MenuTrigger
+          ref={triggerRef}
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? menuId : undefined}
+          disabled={disabled}
+          onClick={() => (isOpen ? setOpen(false) : openMenu('first'))}
+          onKeyDown={onTriggerKeyDown}
+        >
+          {trigger}
+        </MenuTrigger>
+      )}
 
       {isOpen && (
         <MenuPopup
@@ -156,6 +179,11 @@ export function MaskedDropdownMenu({
           aria-label={label ?? dict.menu}
           $placement={placement}
           onKeyDown={onMenuKeyDown}
+          style={
+            mode === 'context' && anchor
+              ? { position: 'fixed', left: anchor.x, top: anchor.y }
+              : undefined
+          }
         >
           {items.map((entry, i) => {
             if (isSeparator(entry)) {

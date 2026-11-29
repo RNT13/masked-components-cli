@@ -40,19 +40,27 @@ export function isSeparator(entry: MenuEntry): entry is MenuSeparator {
 
 /** Props próprias do MaskedDropdownMenu (API pública). */
 export type MaskedDropdownMenuBaseProps = {
-  /** Conteúdo do botão que abre o menu. */
-  trigger: ReactNode
+  /**
+   * 'dropdown': botão `trigger` abre o menu (padrão).  
+   * 'context': `children` é a área sensível; botão direito (onContextMenu)  
+   * abre o menu nas coordenadas do cursor — padrão context menu.  
+   */
+  mode?: 'dropdown' | 'context'
+  /** Conteúdo do botão que abre o menu. Obrigatório no modo 'dropdown'. */
+  trigger?: ReactNode
+  /** Área sensível ao botão direito. Usado no modo 'context'. */
+  children?: ReactNode
   items: MenuEntry[]
   /** Aberto (controlado). */
   open?: boolean
   /** Aberto inicial (não controlado). */
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Lado do trigger onde o menu ancora. Default 'bottom-start'. */
+  /** Lado do trigger onde o menu ancora (modo 'dropdown'). Default 'bottom-start'. */
   placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
   /** Rótulo acessível do menu. Default: localizado via MaskedConfigProvider. */
   label?: string
-  /** Desabilita o trigger. */
+  /** Desabilita o gatilho (clique ou botão direito). */
   disabled?: boolean
   colorTheme?: ColorThemeName
   tokens?: MenuTokenOverrides

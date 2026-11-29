@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useRef, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
 import { useMaskedTheme } from '@/styles/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { useFocusTrap } from '@/hooks/masked-primitives/useFocusTrap'
@@ -35,6 +35,11 @@ const visibleOnly = (el: HTMLElement) => el.offsetParent !== null || el === docu
  * anterior ao fechar. Escape e clique no overlay pedem fechamento via  
  * `onClose` (desligáveis). O scroll do body é bloqueado enquanto aberto.  
  *
+ * `variant="alert"` → `role="alertdialog"` (confirmações destrutivas):  
+ * por padrão não fecha no overlay nem no Escape e esconde o × — o usuário  
+ * precisa escolher uma ação do `footer`. Combine com `initialFocusRef`  
+ * apontando para a ação menos destrutiva (ex.: "Cancelar").  
+ *
  * Renderiza `null` quando `open` é falso — sem portal, o overlay é `fixed`.  
  */
 export function MaskedModal({
@@ -45,9 +50,11 @@ export function MaskedModal({
   children,
   footer,
   size = 'md',
-  closeOnOverlay = true,
-  closeOnEscape = true,
-  showClose = true,
+  variant = 'dialog',
+  initialFocusRef,
+  closeOnOverlay,
+  closeOnEscape,
+  showClose,
   colorTheme,
   tokens,
   className,
@@ -58,12 +65,23 @@ export function MaskedModal({
   const config = useMaskedConfig()
   const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
 
+  const isAlert = variant === 'alert'
+  const resolvedCloseOnOverlay = closeOnOverlay ?? !isAlert
+  const resolvedCloseOnEscape = closeOnEscape ?? !isAlert
+  const resolvedShowClose = showClose ?? !isAlert
+
   const panelRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const descId = useId()
 
   /* foco: entra no painel ao abrir, trap em Tab, retorna ao fechar */
   useFocusTrap(panelRef, open, { filter: visibleOnly })
+
+  /* foco inicial explícito (ex.: ação menos destrutiva do alertdialog) —  
+     roda depois do useFocusTrap e sobrescreve o foco padrão */
+  useEffect(() => {
+    if (open && initialFocusRef?.current) initialFocusRef.current.focus()
+  }, [open, initialFocusRef])
 
   /* scroll lock */
   useLockBodyScroll(open)
@@ -74,7 +92,7 @@ export function MaskedModal({
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     /* Escape fica no painel: stopPropagation impede overlays pais de fechar junto */
-    if (event.key === 'Escape' && closeOnEscape) {
+    if (event.key === 'Escape' && resolvedCloseOnEscape) {
       event.stopPropagation()
       onClose()
     }
@@ -84,12 +102,12 @@ export function MaskedModal({
     <ModalOverlay
       data-masked-modal-overlay=""
       onMouseDown={(event) => {
-        if (closeOnOverlay && event.target === event.currentTarget) onClose()
+        if (resolvedCloseOnOverlay && event.target === event.currentTarget) onClose()
       }}
     >
       <ModalPanel
         ref={panelRef}
-        role="dialog"
+        role={isAlert ? 'alertdialog' : 'dialog'}
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : dict.dialog}
@@ -101,13 +119,13 @@ export function MaskedModal({
         onKeyDown={onKeyDown}
         {...rest}
       >
-        {(title || showClose) && (
+        {(title || resolvedShowClose) && (
           <ModalHeader>
             <div>
               {title && <ModalTitle id={titleId}>{title}</ModalTitle>}
               {description && <ModalDescription id={descId}>{description}</ModalDescription>}
             </div>
-            {showClose && (
+            {resolvedShowClose && (
               <ModalCloseButton type="button" aria-label={dict.close} onClick={onClose}>
                 ×
               </ModalCloseButton>
