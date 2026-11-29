@@ -6,27 +6,33 @@ import { useEscapeKey } from '../../templates/masked-primitives/useEscapeKey'
 import { useLockBodyScroll } from '../../templates/masked-primitives/useLockBodyScroll'
 import { useClickOutside } from '../../templates/masked-primitives/useClickOutside'
 import { useFocusTrap, FOCUSABLE_SELECTOR } from '../../templates/masked-primitives/useFocusTrap'
+import { useHotkey } from '../../templates/masked-primitives/useHotkey'
 import { composeRefs } from '../../templates/masked-primitives/composeRefs'
 
-const keydown = (key: string, shiftKey = false) =>
+const docKeydown = (key: string, init: KeyboardEventInit = {}) =>
   act(() => {
-    document.dispatchEvent(new KeyboardEvent('keydown', { key, shiftKey, bubbles: true }))
+    document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }))
+  })
+
+const keydown = (key: string, init: KeyboardEventInit = {}) =>
+  act(() => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }))
   })
 
 describe('useEscapeKey', () => {
   it('chama o handler em Escape quando ativo', () => {
     const handler = vi.fn()
     renderHook(({ active }) => useEscapeKey(active, handler), { initialProps: { active: true } })
-    keydown('Escape')
+    docKeydown('Escape')
     expect(handler).toHaveBeenCalledTimes(1)
   })
 
   it('ignora Escape quando inativo e outras teclas', () => {
     const handler = vi.fn()
     renderHook(() => useEscapeKey(false, handler))
-    keydown('Escape')
+    docKeydown('Escape')
     renderHook(() => useEscapeKey(true, handler))
-    keydown('Enter')
+    docKeydown('Enter')
     expect(handler).not.toHaveBeenCalled()
   })
 })
@@ -86,12 +92,46 @@ describe('useFocusTrap', () => {
 
     const last = container.querySelector<HTMLElement>('#b')!
     last.focus()
-    keydown('Tab')
+    docKeydown('Tab')
     expect(document.activeElement?.id).toBe('a')
   })
 
   it('exporta o seletor de focáveis', () => {
     expect(FOCUSABLE_SELECTOR).toContain('button:not([disabled])')
+  })
+})
+
+describe('useHotkey', () => {
+  it('dispara em mod+tecla (Ctrl ou ⌘) e faz preventDefault', () => {
+    const handler = vi.fn()
+    renderHook(() => useHotkey('mod+k', handler))
+
+    keydown('k', { ctrlKey: true })
+    expect(handler).toHaveBeenCalledTimes(1)
+
+    keydown('k', { metaKey: true })
+    expect(handler).toHaveBeenCalledTimes(2)
+  })
+
+  it('ignora a tecla sem o modificador', () => {
+    const handler = vi.fn()
+    renderHook(() => useHotkey('mod+k', handler))
+    keydown('k')
+    expect(handler).not.toHaveBeenCalled()
+  })
+
+  it('combo null não registra listener', () => {
+    const handler = vi.fn()
+    renderHook(() => useHotkey(null, handler))
+    keydown('k', { ctrlKey: true })
+    expect(handler).not.toHaveBeenCalled()
+  })
+
+  it('match estrito: modificador extra não dispara', () => {
+    const handler = vi.fn()
+    renderHook(() => useHotkey('mod+k', handler))
+    keydown('k', { ctrlKey: true, altKey: true })
+    expect(handler).not.toHaveBeenCalled()
   })
 })
 

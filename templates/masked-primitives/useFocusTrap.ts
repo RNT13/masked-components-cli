@@ -71,6 +71,5 @@ export function useFocusTrap(
       if (restoreFocus) previousActive?.focus?.()
     }
     // initialFocus/restoreFocus/filter são opções de montagem do trap
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [containerRef, active])
 }

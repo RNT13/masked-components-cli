@@ -32,6 +32,5 @@ export function useClickOutside(
     document.addEventListener('pointerdown', onPointerDown)
     return () => document.removeEventListener('pointerdown', onPointerDown)
     // refs são estáveis por identidade; listar `active` basta
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
 }

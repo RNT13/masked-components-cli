@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react'
 import { useControllable } from '@/hooks/useControllable'
+import { useHotkey } from '@/hooks/masked-primitives/useHotkey'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { MaskedPopup } from '@/components/ui/MaskedPopup/MaskedPopup'
 import { useMaskedTheme } from '@/styles/useMaskedTheme'
@@ -47,18 +48,18 @@ const DICT = {
 } as const
 
 /**
- * Paleta de comandos (busca rápida de ações), aberta por Ctrl/⌘ + K.
+ * Paleta de comandos (busca rápida de ações), aberta por Ctrl/⌘ + K.  
  *
- * Acessibilidade: diálogo modal nomeado (MaskedPopup: portal, foco preso,
- * Escape fecha) com o padrão combobox + listbox — o foco fica no campo e o
- * item ativo é anunciado por `aria-activedescendant`. ↑/↓ (com volta),
- * Home/End movem entre itens habilitados, Enter executa, o mouse também
- * ativa/clica. A contagem de resultados e o "nenhum resultado" são
- * anunciados em região viva. A busca ignora acentos e caixa, aceita vários
- * termos e ordena por relevância (rótulo, sinônimos, grupo, descrição).
+ * Acessibilidade: diálogo modal nomeado (MaskedPopup: portal, foco preso,  
+ * Escape fecha) com o padrão combobox + listbox — o foco fica no campo e o  
+ * item ativo é anunciado por `aria-activedescendant`. ↑/↓ (com volta),  
+ * Home/End movem entre itens habilitados, Enter executa, o mouse também  
+ * ativa/clica. A contagem de resultados e o "nenhum resultado" são  
+ * anunciados em região viva. A busca ignora acentos e caixa, aceita vários  
+ * termos e ordena por relevância (rótulo, sinônimos, grupo, descrição).  
  *
- * @example
- * <MaskedCommandPalette items={[{ id: 'novo', label: 'Novo cliente', group: 'Clientes', onSelect: criarCliente }]} />
+ * @example  
+ * <MaskedCommandPalette items={[{ id: 'novo', label: 'Novo cliente', group: 'Clientes', onSelect: criarCliente }]} />  
  */
 export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
   const theme = useMaskedTheme()
@@ -105,17 +106,7 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
   }, [open])
 
   /* atalho global Ctrl/⌘ + tecla */
-  useEffect(() => {
-    if (hotkey === false) return
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === hotkey.toLowerCase()) {
-        event.preventDefault()
-        setOpen(!open)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [hotkey, open])
+  useHotkey(hotkey === false ? null : `mod+${hotkey}`, () => setOpen(!open))
 
   /* manter o item ativo visível na lista com rolagem */
   useEffect(() => {
