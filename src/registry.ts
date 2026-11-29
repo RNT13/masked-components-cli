@@ -606,6 +606,17 @@ export const registry: ComponentEntry[] = [
     notes: [CONFIG_PROVIDER_NOTE]
   },
   {
+    id: 'masked-otp-input',
+    label: 'Masked OTP Input',
+    description:
+      'Código OTP/PIN em células: auto-avanço, paste distribuído, modo numérico/masked — tokens --mc-otp-*',
+    templates: [
+      { dir: 'masked-forms/MaskedOtpInput', to: 'components', subdir: 'MaskedOtpInput' }
+    ],
+    requires: ['masked-themes', 'masked-config', 'masked-hooks'],
+    dependencies: [STYLED]
+  },
+  {
     id: 'masked-date-picker',
     label: 'Masked DatePicker',
     description: 'Seleção de data com calendário acessível — tokens --mc-datepicker-*',
@@ -644,6 +655,7 @@ export const registry: ComponentEntry[] = [
     requires: [
       'masked-slider',
       'masked-rating',
+      'masked-otp-input',
       'masked-date-picker',
       'masked-command-palette',
       'masked-utils',
