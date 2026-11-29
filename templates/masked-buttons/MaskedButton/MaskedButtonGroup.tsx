@@ -1,18 +1,11 @@
 'use client'
 
-import {
-  createContext,
-  useContext,
-  useId,
-  useRef,
-  type CSSProperties,
-  type KeyboardEvent,
-  type ReactNode
-} from 'react'
+import { createContext, useContext, useId, type CSSProperties, type ReactNode } from 'react'
 import { styled, type DefaultTheme } from 'styled-components'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
 import { readableTextOn } from '@/utils/masked-utils'
 import { useControllable } from '@/hooks/useControllable'
+import { useRovingTabIndex } from '@/hooks/masked-primitives/useRovingTabIndex'
 import { useMaskedTheme } from '@/styles/useMaskedTheme'
 import { MaskedButton } from './MaskedButton'
 import { resolveButtonTokens } from './buttonTokens'
@@ -179,42 +172,20 @@ interface SegmentedProps {
 
 function Segmented(props: SegmentedProps) {
   const { options, current, select, tokenStyle, fullWidth, className, ariaLabel } = props
-  const refs = useRef<Array<HTMLButtonElement | null>>([])
 
   const count = options.length
   const found = options.findIndex((o) => o.value === current)
   const hasSelection = found >= 0
   const index = hasSelection ? found : 0
 
-  const isDisabled = (i: number): boolean => Boolean(options[i]?.buttonProps?.disabled)
-
-  function nextEnabled(from: number, step: 1 | -1): number {
-    for (let n = 1; n <= count; n++) {
-      const i = (((from + step * n) % count) + count) % count
-      if (!isDisabled(i)) return i
-    }
-    return from
-  }
-
-  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (count === 0) return
-
-    let next: number | null = null
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      next = nextEnabled(hasSelection ? index : -1, 1)
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      next = nextEnabled(hasSelection ? index : 0, -1)
-    } else if (e.key === 'Home') {
-      next = nextEnabled(-1, 1)
-    } else if (e.key === 'End') {
-      next = nextEnabled(count, -1)
-    }
-
-    if (next === null) return
-    e.preventDefault()
-    select(options[next].value)
-    refs.current[next]?.focus()
-  }
+  /* roving tabindex controlado pela seleção (padrão radiogroup: a seta    
+     já seleciona). Sem seleção, index -1 reproduz o nextEnabled(-1, ±1)    
+     original: a primeira seta vai à primeira/última habilitada. */
+  const roving = useRovingTabIndex({
+    index: hasSelection ? index : -1,
+    orientation: 'both',
+    onIndexChange: (i) => select(options[i].value)
+  })
 
   return (
     <SegmentedRoot
@@ -222,7 +193,7 @@ function Segmented(props: SegmentedProps) {
       aria-label={ariaLabel}
       $fullWidth={fullWidth}
       className={className}
-      onKeyDown={onKeyDown}
+      onKeyDown={roving.onKeyDown}
       style={
         {
           ...tokenStyle,
@@ -238,9 +209,7 @@ function Segmented(props: SegmentedProps) {
         return (
           <Segment
             key={opt.value}
-            ref={(el) => {
-              refs.current[i] = el
-            }}
+            ref={roving.registerItem(i, Boolean(opt.buttonProps?.disabled))}
             type="button"
             role="radio"
             aria-checked={selected}

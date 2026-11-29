@@ -10,7 +10,7 @@ describe('registry', () => {
     }
   })
 
-  it('botões puxam animations, utils, themes e config antes de si', () => {
+  it('botões puxam animations, utils, themes, config, hooks e primitives antes de si', () => {
     const { ordered, addedByDependency } = resolveComponents(['masked-buttons'], 'next')
     expect(ordered.map((entry) => entry.id)).toEqual([
       'masked-animations',
@@ -18,6 +18,7 @@ describe('registry', () => {
       'masked-themes',
       'masked-config',
       'masked-hooks',
+      'masked-primitives',
       'masked-buttons'
     ])
     expect(addedByDependency).toEqual([
@@ -25,7 +26,8 @@ describe('registry', () => {
       'masked-utils',
       'masked-themes',
       'masked-config',
-      'masked-hooks'
+      'masked-hooks',
+      'masked-primitives'
     ])
   })
 

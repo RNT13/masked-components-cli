@@ -649,7 +649,7 @@ var registry = [
     label: "Masked Buttons",
     description: "default, outline, ghost, soft, link, gradient, neon, split, toggle, switch, checkbox, radio, group",
     templates: [{ dir: "masked-buttons", to: "components" }],
-    requires: ["masked-animations", "masked-themes", "masked-config", "masked-hooks"],
+    requires: ["masked-animations", "masked-themes", "masked-config", "masked-hooks", "masked-primitives"],
     dependencies: [STYLED],
     notes: [THEME_PROVIDER_NOTE, CONFIG_PROVIDER_NOTE]
   },

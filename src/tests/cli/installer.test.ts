@@ -33,10 +33,17 @@ function makeTemplates(root: string): string {
     "import '../animations/nao-existe'\n"
   )
   fs.ensureDirSync(path.join(t, 'masked-hooks'))
-  fs.writeFileSync(path.join(t, 'masked-hooks/useControllable.ts'), 'export const useControllable = 1\n')
+  fs.writeFileSync(
+    path.join(t, 'masked-hooks/useControllable.ts'),
+    'export const useControllable = 1\n'
+  )
   fs.outputFileSync(
     path.join(t, 'masked-config/MaskedConfigProvider.tsx'),
     'export const MaskedConfigProvider = () => null\n'
+  )
+  fs.outputFileSync(
+    path.join(t, 'masked-primitives/useClickOutside.ts'),
+    'export const useClickOutside = 1\n'
   )
   fs.outputFileSync(
     path.join(t, 'masked-buttons/MaskedButton/Base/BaseButton.styles.ts'),
@@ -95,6 +102,7 @@ describe('instalação ponta a ponta', () => {
       'masked-themes',
       'masked-config',
       'masked-hooks',
+      'masked-primitives',
       'masked-buttons'
     ])
     expect(plan.toInstall.map((dep) => dep.name)).toEqual(['styled-components'])

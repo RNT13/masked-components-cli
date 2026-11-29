@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { createPortal } from 'react-dom'
+import { Portal } from '@/hooks/masked-primitives/Portal'
+import { useClickOutside } from '@/hooks/masked-primitives/useClickOutside'
+import { useEscapeKey } from '@/hooks/masked-primitives/useEscapeKey'
 import { resolveButtonTokens } from '../../buttonTokens'
 import { ButtonVariantMap } from '../../MaskedButton.types'
 import {
@@ -17,7 +19,7 @@ import {
   SplitMenuItemLabel,
   SplitMenuText
 } from './SplitButton.styles'
-import { useTheme } from 'styled-components'  
+import { useTheme } from 'styled-components'
 
 type Props = { $variant: 'split' } & ButtonVariantMap['split']
 
@@ -67,7 +69,7 @@ export default function SplitButton(props: Props) {
   const hasSelection = selectedValue !== undefined
   const itemRole = hasSelection ? 'menuitemradio' : 'menuitem'
 
-  /* posição do menu: ancorado na seta, via portal (escapa de stacking  
+  /* posição do menu: ancorado na seta, via portal (escapa de stacking    
      contexts criados por transform/animation nos ancestrais) */
   useEffect(() => {
     if (!open) return
@@ -103,30 +105,13 @@ export default function SplitButton(props: Props) {
     }
   }, [open])
 
-  /* fecha ao clicar fora / Escape (e devolve o foco ao botão da seta) */
-  useEffect(() => {
-    if (!open) return
-
-    const onPointerDown = (e: PointerEvent) => {
-      const target = e.target as Node
-      const insideRoot = rootRef.current?.contains(target)
-      const insideMenu = menuRef.current?.contains(target)
-      if (!insideRoot && !insideMenu) setOpen(false)
-    }
-    const onKeyDown = (e: globalThis.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        triggerRef.current?.focus()
-      }
-    }
-
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open])
+  /* fecha ao clicar fora (root + menu em portal contam como "dentro")    
+     e com Escape, devolvendo o foco ao botão da seta */
+  useClickOutside([rootRef, menuRef], open, () => setOpen(false))
+  useEscapeKey(open, () => {
+    setOpen(false)
+    triggerRef.current?.focus()
+  })
 
   /* ao abrir, foca o item marcado (ou o primeiro) */
   useEffect(() => {
@@ -229,7 +214,7 @@ export default function SplitButton(props: Props) {
         </SplitMenuButton>
       </SplitGroup>
 
-      {menu && typeof document !== 'undefined' ? createPortal(menu, document.body) : menu}
+      {menu && <Portal>{menu}</Portal>}
     </SplitButtonWrapper>
   )
 }
