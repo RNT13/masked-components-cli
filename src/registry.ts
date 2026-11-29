@@ -441,6 +441,17 @@ export const registry: ComponentEntry[] = [
     notes: [CONFIG_PROVIDER_NOTE]
   },
   {
+    id: 'masked-user-menu',
+    label: 'Masked User Menu',
+    description:
+      'Menu de usuário: avatar como gatilho + cabeçalho com nome/e-mail — composição sobre DropdownMenu e Avatar',
+    templates: [
+      { dir: 'masked-app/MaskedUserMenu', to: 'components', subdir: 'MaskedUserMenu' }
+    ],
+    requires: ['masked-dropdown-menu', 'masked-avatar'],
+    dependencies: [STYLED]
+  },
+  {
     id: 'masked-modal',
     label: 'Masked Modal',
     description:
@@ -584,7 +595,8 @@ export const registry: ComponentEntry[] = [
       'masked-badge',
       'masked-tooltip',
       'masked-popover',
-      'masked-accordion'
+      'masked-accordion',
+      'masked-user-menu'
     ]
   },
   {
