@@ -617,6 +617,17 @@ export const registry: ComponentEntry[] = [
     dependencies: [STYLED]
   },
   {
+    id: 'masked-combobox',
+    label: 'Masked Combobox',
+    description:
+      'Select pesquisável (combobox + listbox): busca por relevância, teclado, clearable — tokens --mc-combobox-*',
+    templates: [
+      { dir: 'masked-forms/MaskedCombobox', to: 'components', subdir: 'MaskedCombobox' }
+    ],
+    requires: ['masked-themes', 'masked-config', 'masked-hooks', 'masked-primitives'],
+    dependencies: [STYLED]
+  },
+  {
     id: 'masked-date-picker',
     label: 'Masked DatePicker',
     description: 'Seleção de data com calendário acessível — tokens --mc-datepicker-*',
@@ -656,6 +667,7 @@ export const registry: ComponentEntry[] = [
       'masked-slider',
       'masked-rating',
       'masked-otp-input',
+      'masked-combobox',
       'masked-date-picker',
       'masked-command-palette',
       'masked-utils',
