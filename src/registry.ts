@@ -74,6 +74,7 @@ export const registry: ComponentEntry[] = [
       { dir: 'masked-animations', to: 'styles' },
       { dir: 'hooks', to: 'hooks', exclude: ['useAnimationEngine.ts'] }
     ],
+    requires: ['masked-primitives'],
     dependencies: [STYLED]
   },
   {

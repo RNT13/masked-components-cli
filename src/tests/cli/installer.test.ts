@@ -97,12 +97,12 @@ describe('instalação ponta a ponta', () => {
 
     const plan = planInstall(info, ['masked-buttons'])
     expect(plan.entries.map((entry) => entry.id)).toEqual([
+      'masked-primitives',
       'masked-animations',
       'masked-utils',
       'masked-themes',
       'masked-config',
       'masked-hooks',
-      'masked-primitives',
       'masked-buttons'
     ])
     expect(plan.toInstall.map((dep) => dep.name)).toEqual(['styled-components'])

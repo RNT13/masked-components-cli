@@ -1,31 +1,16 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useIntersectionObserver } from '@/hooks/masked-primitives/useIntersectionObserver'
 
+/**
+ * useInView — visibilidade simplificada de um elemento.
+ * Wrapper sobre useIntersectionObserver (masked-primitives).
+ *
+ * @example
+ * const { ref, isVisible } = useInView<HTMLDivElement>(0.2, true)
+ */
 export function useInView<T extends HTMLElement>(threshold = 0.1, once = false) {
-  const ref = useRef<T | null>(null)
-  const [isVisible, setIsVisible] = useState(false)
+  const { ref, isIntersecting } = useIntersectionObserver<T>({ threshold, once })
 
-  useEffect(() => {
-    const element = ref.current
-    if (!element) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          if (once) observer.disconnect()
-        } else {
-          if (!once) setIsVisible(false)
-        }
-      },
-      { threshold }
-    )
-
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [threshold, once])
-
-  return { ref, isVisible }
+  return { ref, isVisible: isIntersecting }
 }

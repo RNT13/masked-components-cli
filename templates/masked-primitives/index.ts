@@ -18,3 +18,8 @@ export {
 } from './useRovingTabIndex'
 export { composeRefs } from './composeRefs'
 export { Portal, type PortalProps } from './Portal'
+export {
+  useIntersectionObserver,
+  type UseIntersectionObserverOptions,
+  type UseIntersectionObserverReturn
+} from './useIntersectionObserver'
