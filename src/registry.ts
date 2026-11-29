@@ -407,6 +407,17 @@ export const registry: ComponentEntry[] = [
     dependencies: [STYLED]
   },
   {
+    id: 'masked-popover',
+    label: 'Masked Popover',
+    description:
+      'Conteúdo interativo ancorado ao gatilho (click ou hover/hover-card): top/bottom/left/right — tokens --mc-popover-*',
+    templates: [
+      { dir: 'masked-app/MaskedPopover', to: 'components', subdir: 'MaskedPopover' }
+    ],
+    requires: ['masked-themes', 'masked-primitives', 'masked-hooks'],
+    dependencies: [STYLED]
+  },
+  {
     id: 'masked-breadcrumb',
     label: 'Masked Breadcrumb',
     description: 'Trilha de navegação com colapso: default, compact — tokens --mc-breadcrumb-*',
@@ -572,6 +583,7 @@ export const registry: ComponentEntry[] = [
       'masked-avatar',
       'masked-badge',
       'masked-tooltip',
+      'masked-popover',
       'masked-accordion'
     ]
   },
