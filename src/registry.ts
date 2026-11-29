@@ -452,6 +452,20 @@ export const registry: ComponentEntry[] = [
     dependencies: [STYLED]
   },
   {
+    id: 'masked-notification-center',
+    label: 'Masked NotificationCenter',
+    description: 'Sino com badge + painel de notificações — composição sobre MaskedPopover',
+    templates: [
+      {
+        dir: 'masked-app/MaskedNotificationCenter',
+        to: 'components',
+        subdir: 'MaskedNotificationCenter'
+      }
+    ],
+    requires: ['masked-popover'],
+    dependencies: [STYLED]
+  },
+  {
     id: 'masked-modal',
     label: 'Masked Modal',
     description:
@@ -596,7 +610,8 @@ export const registry: ComponentEntry[] = [
       'masked-tooltip',
       'masked-popover',
       'masked-accordion',
-      'masked-user-menu'
+      'masked-user-menu',
+      'masked-notification-center'
     ]
   },
   {
