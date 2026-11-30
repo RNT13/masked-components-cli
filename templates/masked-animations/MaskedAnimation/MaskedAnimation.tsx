@@ -3,10 +3,10 @@
 import React from 'react'
 import { css, styled, type RuleSet } from 'styled-components'
 
-import { animationRegistry } from './AnimationRegistry'
-import { useScrollTrigger } from './animations/triggers/useScrollTrigger'
-import { MAnimationProps } from './MaskedAnimation.types'
-import './registerAnimationProperties'
+import { animationRegistry } from '../registry/AnimationRegistry'  
+import { useScrollTrigger } from '../animations/triggers/useScrollTrigger'  
+import { MAnimationProps } from './MaskedAnimation.types'  
+import '../registry/registerAnimationProperties'  
 
 export type MaskedAnimationPosition = 'left' | 'center' | 'right' | 'top' | 'bottom'
 
@@ -119,7 +119,7 @@ export function MaskedAnimation({
   respectReducedMotion = true
 }: MAnimationProps) {
   const scroll = useScrollTrigger(threshold, once)
-  const animationCSS = animationRegistry[animation]
+  const animationCSS = animationRegistry[animation as keyof typeof animationRegistry]
 
   let active = false
   let ref: React.Ref<HTMLDivElement> | undefined

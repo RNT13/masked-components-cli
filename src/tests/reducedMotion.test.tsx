@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach } from 'vitest'
-import { MaskedAnimation } from '../../templates/masked-animations/MaskedAnimations/MaskedAnimation'
+import { MaskedAnimation } from '../../templates/masked-animations/MaskedAnimation/MaskedAnimation'  
 
 // jsdom não implementa matchMedia — stub mínimo
 if (typeof window !== 'undefined' && !window.matchMedia) {

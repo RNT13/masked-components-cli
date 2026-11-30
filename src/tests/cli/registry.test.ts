@@ -14,20 +14,20 @@ describe('registry', () => {
     const { ordered, addedByDependency } = resolveComponents(['masked-buttons'], 'next')
     expect(ordered.map((entry) => entry.id)).toEqual([
       'masked-primitives',
+      'masked-hooks',
       'masked-animations',
       'masked-utils',
       'masked-themes',
       'masked-config',
-      'masked-hooks',
       'masked-buttons'
     ])
     expect(addedByDependency).toEqual([
       'masked-primitives',
+      'masked-hooks',
       'masked-animations',
       'masked-utils',
       'masked-themes',
-      'masked-config',
-      'masked-hooks'
+      'masked-config'
     ])
   })
 

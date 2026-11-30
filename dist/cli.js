@@ -38,7 +38,7 @@ var registry = [
       { dir: "masked-animations", to: "styles" },
       { dir: "hooks", to: "hooks", exclude: ["useAnimationEngine.ts"] }
     ],
-    requires: ["masked-primitives"],
+    requires: ["masked-primitives", "masked-hooks"],
     dependencies: [STYLED]
   },
   {
@@ -352,9 +352,7 @@ var registry = [
     id: "masked-popover",
     label: "Masked Popover",
     description: "Conte\xFAdo interativo ancorado ao gatilho (click ou hover/hover-card): top/bottom/left/right \u2014 tokens --mc-popover-*",
-    templates: [
-      { dir: "masked-app/MaskedPopover", to: "components", subdir: "MaskedPopover" }
-    ],
+    templates: [{ dir: "masked-app/MaskedPopover", to: "components", subdir: "MaskedPopover" }],
     requires: ["masked-themes", "masked-primitives", "masked-hooks"],
     dependencies: [STYLED]
   },
@@ -384,9 +382,7 @@ var registry = [
     id: "masked-user-menu",
     label: "Masked User Menu",
     description: "Menu de usu\xE1rio: avatar como gatilho + cabe\xE7alho com nome/e-mail \u2014 composi\xE7\xE3o sobre DropdownMenu e Avatar",
-    templates: [
-      { dir: "masked-app/MaskedUserMenu", to: "components", subdir: "MaskedUserMenu" }
-    ],
+    templates: [{ dir: "masked-app/MaskedUserMenu", to: "components", subdir: "MaskedUserMenu" }],
     requires: ["masked-dropdown-menu", "masked-avatar"],
     dependencies: [STYLED]
   },
@@ -408,7 +404,9 @@ var registry = [
     id: "masked-description-list",
     label: "Masked Description List",
     description: "dl/dt/dd tipado para detalhes de entidade e metadados",
-    templates: [{ dir: "masked-app/MaskedDescriptionList", to: "components", subdir: "MaskedDescriptionList" }],
+    templates: [
+      { dir: "masked-app/MaskedDescriptionList", to: "components", subdir: "MaskedDescriptionList" }
+    ],
     requires: ["masked-themes"],
     dependencies: [STYLED]
   },
@@ -573,9 +571,7 @@ var registry = [
     id: "masked-otp-input",
     label: "Masked OTP Input",
     description: "C\xF3digo OTP/PIN em c\xE9lulas: auto-avan\xE7o, paste distribu\xEDdo, modo num\xE9rico/masked \u2014 tokens --mc-otp-*",
-    templates: [
-      { dir: "masked-forms/MaskedOtpInput", to: "components", subdir: "MaskedOtpInput" }
-    ],
+    templates: [{ dir: "masked-forms/MaskedOtpInput", to: "components", subdir: "MaskedOtpInput" }],
     requires: ["masked-themes", "masked-config", "masked-hooks"],
     dependencies: [STYLED]
   },
@@ -583,9 +579,7 @@ var registry = [
     id: "masked-combobox",
     label: "Masked Combobox",
     description: "Select pesquis\xE1vel (combobox + listbox): busca por relev\xE2ncia, teclado, clearable \u2014 tokens --mc-combobox-*",
-    templates: [
-      { dir: "masked-forms/MaskedCombobox", to: "components", subdir: "MaskedCombobox" }
-    ],
+    templates: [{ dir: "masked-forms/MaskedCombobox", to: "components", subdir: "MaskedCombobox" }],
     requires: ["masked-themes", "masked-config", "masked-hooks", "masked-primitives"],
     dependencies: [STYLED]
   },
@@ -650,7 +644,13 @@ var registry = [
     label: "Masked Buttons",
     description: "default, outline, ghost, soft, link, gradient, neon, split, toggle, switch, checkbox, radio, group",
     templates: [{ dir: "masked-buttons", to: "components" }],
-    requires: ["masked-animations", "masked-themes", "masked-config", "masked-hooks", "masked-primitives"],
+    requires: [
+      "masked-animations",
+      "masked-themes",
+      "masked-config",
+      "masked-hooks",
+      "masked-primitives"
+    ],
     dependencies: [STYLED],
     notes: [THEME_PROVIDER_NOTE, CONFIG_PROVIDER_NOTE]
   },

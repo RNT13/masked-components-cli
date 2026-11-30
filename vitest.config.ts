@@ -25,6 +25,26 @@ export default defineConfig({
         replacement: path.resolve(__dirname, 'templates/masked-animations/MaskedAnimations') + '/'
       },
       {
+        find: /^@\/styles\/animations\//,
+        replacement: path.resolve(__dirname, 'templates/masked-animations/animations') + '/'
+      },
+      {
+        find: /^@\/styles\/MaskedAnimation\//,
+        replacement: path.resolve(__dirname, 'templates/masked-animations/MaskedAnimation') + '/'
+      },
+      {
+        find: /^@\/styles\/MaskedCountUp\//,
+        replacement: path.resolve(__dirname, 'templates/masked-animations/MaskedCountUp') + '/'
+      },
+      {
+        find: /^@\/styles\/registry\//,
+        replacement: path.resolve(__dirname, 'templates/masked-animations/registry') + '/'
+      },
+      {
+        find: /^@\/styles\/provider\//,
+        replacement: path.resolve(__dirname, 'templates/masked-animations/provider') + '/'
+      },
+      {
         find: /^@\/styles\//,
         replacement: path.resolve(__dirname, 'templates/masked-themes') + '/'
       },

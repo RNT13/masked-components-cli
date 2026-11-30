@@ -1,4 +1,4 @@
-import { transitions } from '@/styles/MaskedAnimations/animations/transitions'
+import { transitions } from '@/styles/animations/transitions'
 import { maskedTheme } from '@/styles/MaskedThemes/MaskedThemes'
 import styled, { css } from 'styled-components'
 

@@ -74,7 +74,7 @@ export const registry: ComponentEntry[] = [
       { dir: 'masked-animations', to: 'styles' },
       { dir: 'hooks', to: 'hooks', exclude: ['useAnimationEngine.ts'] }
     ],
-    requires: ['masked-primitives'],
+    requires: ['masked-primitives', 'masked-hooks'],
     dependencies: [STYLED]
   },
   {
@@ -412,9 +412,7 @@ export const registry: ComponentEntry[] = [
     label: 'Masked Popover',
     description:
       'Conteúdo interativo ancorado ao gatilho (click ou hover/hover-card): top/bottom/left/right — tokens --mc-popover-*',
-    templates: [
-      { dir: 'masked-app/MaskedPopover', to: 'components', subdir: 'MaskedPopover' }
-    ],
+    templates: [{ dir: 'masked-app/MaskedPopover', to: 'components', subdir: 'MaskedPopover' }],
     requires: ['masked-themes', 'masked-primitives', 'masked-hooks'],
     dependencies: [STYLED]
   },
@@ -446,9 +444,7 @@ export const registry: ComponentEntry[] = [
     label: 'Masked User Menu',
     description:
       'Menu de usuário: avatar como gatilho + cabeçalho com nome/e-mail — composição sobre DropdownMenu e Avatar',
-    templates: [
-      { dir: 'masked-app/MaskedUserMenu', to: 'components', subdir: 'MaskedUserMenu' }
-    ],
+    templates: [{ dir: 'masked-app/MaskedUserMenu', to: 'components', subdir: 'MaskedUserMenu' }],
     requires: ['masked-dropdown-menu', 'masked-avatar'],
     dependencies: [STYLED]
   },
@@ -470,7 +466,9 @@ export const registry: ComponentEntry[] = [
     id: 'masked-description-list',
     label: 'Masked Description List',
     description: 'dl/dt/dd tipado para detalhes de entidade e metadados',
-    templates: [{ dir: 'masked-app/MaskedDescriptionList', to: 'components', subdir: 'MaskedDescriptionList' }],
+    templates: [
+      { dir: 'masked-app/MaskedDescriptionList', to: 'components', subdir: 'MaskedDescriptionList' }
+    ],
     requires: ['masked-themes'],
     dependencies: [STYLED]
   },
@@ -647,9 +645,7 @@ export const registry: ComponentEntry[] = [
     label: 'Masked OTP Input',
     description:
       'Código OTP/PIN em células: auto-avanço, paste distribuído, modo numérico/masked — tokens --mc-otp-*',
-    templates: [
-      { dir: 'masked-forms/MaskedOtpInput', to: 'components', subdir: 'MaskedOtpInput' }
-    ],
+    templates: [{ dir: 'masked-forms/MaskedOtpInput', to: 'components', subdir: 'MaskedOtpInput' }],
     requires: ['masked-themes', 'masked-config', 'masked-hooks'],
     dependencies: [STYLED]
   },
@@ -658,9 +654,7 @@ export const registry: ComponentEntry[] = [
     label: 'Masked Combobox',
     description:
       'Select pesquisável (combobox + listbox): busca por relevância, teclado, clearable — tokens --mc-combobox-*',
-    templates: [
-      { dir: 'masked-forms/MaskedCombobox', to: 'components', subdir: 'MaskedCombobox' }
-    ],
+    templates: [{ dir: 'masked-forms/MaskedCombobox', to: 'components', subdir: 'MaskedCombobox' }],
     requires: ['masked-themes', 'masked-config', 'masked-hooks', 'masked-primitives'],
     dependencies: [STYLED]
   },
@@ -728,7 +722,13 @@ export const registry: ComponentEntry[] = [
     description:
       'default, outline, ghost, soft, link, gradient, neon, split, toggle, switch, checkbox, radio, group',
     templates: [{ dir: 'masked-buttons', to: 'components' }],
-    requires: ['masked-animations', 'masked-themes', 'masked-config', 'masked-hooks', 'masked-primitives'],
+    requires: [
+      'masked-animations',
+      'masked-themes',
+      'masked-config',
+      'masked-hooks',
+      'masked-primitives'
+    ],
     dependencies: [STYLED],
     notes: [THEME_PROVIDER_NOTE, CONFIG_PROVIDER_NOTE]
   },

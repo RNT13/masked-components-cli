@@ -1,4 +1,4 @@
-import { AnimationName } from './AnimationRegistry'
+import type { AnimationName } from '../registry/AnimationRegistry'
 import { MaskedAnimationPosition } from './MaskedAnimation'
 
 export type AnimationTrigger = 'scroll' | 'hover' | 'mount' | 'controlled' | 'always'

@@ -1,7 +1,7 @@
 'use client'
 
 import { ReactNode, useEffect } from 'react'
-import { registerAnimationProperties } from './registerAnimationProperties'
+import { registerAnimationProperties } from '../registry/registerAnimationProperties'  
 
 /**
  * OPCIONAL. O registro das propriedades CSS agora acontece sozinho quando o
