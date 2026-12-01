@@ -149,7 +149,7 @@ O CLI resolve as dependências internas na ordem correta e instala apenas os pac
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | ------------------- |
 | `masked-utils`                   | Funções puras para moeda, número, data, hora, duração, nomes, cores e erros.                                             | –                                   | –                   |
 | `masked-themes`                  | Tema base, nove temas prontos, `ThemeEngine` e `colorTheme`.                                                             | utils                               | `styled-components` |
-| `masked-animations`              | Animações reveal, contínuas, controladas e one-shot, além de `useInView`.                                                | –                                   | `styled-components` |
+| `masked-animations`              | `MaskedAnimation` (reveal, contínuas, controladas e one-shot), `MaskedCountUp`, `MaskedTypewriter`, `MaskedTextReveal`, `MaskedMarquee`, `MaskedParallax`, `AnimationProvider` e `useInView`. | hooks | `styled-components` |
 | `masked-config`                  | `MaskedConfigProvider` global e opcional para link, imagem, toasts e locale.                                             | –                                   | –                   |
 | `masked-skeleton`                | Placeholders de carregamento com shimmer e pulse.                                                                        | –                                   | `styled-components` |
 | `masked-toaster`                 | Notificações `toast.success/error/info/warning/loading/promise`, sem biblioteca externa.                                 | –                                   | **nenhum**          |
@@ -159,7 +159,7 @@ O CLI resolve as dependências internas na ordem correta e instala apenas os pac
 | `masked-popup`                   | Modal centralizado com overlay e focus-trap.                                                                             | themes (+utils)                     | `styled-components` |
 | `masked-input`                   | Texto, textarea, senha, máscara, moeda, select, hora, arquivo e busca.                                                   | animations, themes, config, utils   | `styled-components` |
 | `masked-input-formik`            | Versões ligadas ao Formik (`useField`) de cada variante do input.                                                        | input                               | `formik`            |
-| `masked-hooks`                   | `useDebounce`, `useLocalStorage`, `useMediaQuery` e `useScrollToTop`.                                                    | –                                   | –                   |
+| `masked-hooks`                   | `useDebounce`, `useLocalStorage`, `useMediaQuery`, `useScrollToTop`, `useInterval`, `useTimeout`, `usePrefersReducedMotion` e `usePrefersColorScheme`. | – | – |
 | `masked-hooks-next` (só Next.js) | `useSafeReturn`: voltar para a rota de origem com segurança.                                                             | –                                   | (usa `next`)        |
 
 ### Outros componentes
