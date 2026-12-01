@@ -1,17 +1,15 @@
 import { css } from 'styled-components'
+import { oneShotAnimations } from './oneShotAnimations'
 import {
   bounce,
   dotsLoop,
   float,
   glowDiagonalLoop,
   horizontalLine,
-  jumpRotate,
   pulse,
   pulseGlow,
-  rocketTrajectory,
   rotateGoldAngle,
   rotateSilverAngle,
-  shakeX,
   shineLoop,
   skeletonPulse,
   skeletonShimmer,
@@ -33,15 +31,13 @@ export const continuousAnimations = {
   continuousFloat: css`
     animation: ${float} 3s ease-in-out infinite;
   `,
-  continuousJumpRotate: css`
-    animation: ${jumpRotate} 0.6s ease-in-out;
-  `,
+  /** @deprecated use `oneShotJumpRotate` — sem `infinite`, é one-shot. Removido na 3.0. */
+  continuousJumpRotate: oneShotAnimations.oneShotJumpRotate,
   continuousHorizontalLine: css`
     animation: ${horizontalLine} 1.2s ease-in-out infinite;
   `,
-  continuousShakeX: css`
-    animation: ${shakeX} 0.4s ease-in-out;
-  `,
+  /** @deprecated use `oneShotShakeX` — sem `infinite`, é one-shot. Removido na 3.0. */
+  continuousShakeX: oneShotAnimations.oneShotShakeX,
 
   continuousSkeleton: css`
     position: relative;
@@ -100,31 +96,8 @@ export const continuousAnimations = {
     }
   `,
 
-  continuousGlow: css`
-    ${overlayBase}
-    &::before {
-      content: '';
-
-      position: absolute;
-      top: -60%;
-      left: -60%;
-      width: 220%;
-      height: 220%;
-      border-radius: inherit;
-
-      background: linear-gradient(
-        120deg,
-        transparent 30%,
-        rgba(255, 255, 255, 0.6),
-        transparent 70%
-      );
-
-      filter: blur(16px);
-      mix-blend-mode: screen;
-
-      animation: ${glowDiagonalLoop} 1.2s ease-out forwards;
-    }
-  `,
+  /** @deprecated use `oneShotGlowSweep` — `forwards` sem `infinite` é one-shot. Removido na 3.0. */
+  continuousGlow: oneShotAnimations.oneShotGlowSweep,
 
   continuousGlowDiagonal: css`
     ${overlayBase}
@@ -390,9 +363,8 @@ export const continuousAnimations = {
     }
   `,
 
-  continuousRocketLaunch: css`
-    animation: ${rocketTrajectory} 4s cubic-bezier(0.22, 1.4, 0.36, 1);
-  `,
+  /** @deprecated use `oneShotRocketLaunch` — sem `infinite`, é one-shot. Removido na 3.0. */
+  continuousRocketLaunch: oneShotAnimations.oneShotRocketLaunch,
 
   continuousDots: css`
     &::after {

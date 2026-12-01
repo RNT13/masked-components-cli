@@ -10,3 +10,13 @@ export { animationRegistry, type AnimationName } from './registry/AnimationRegis
 export { registerAnimationProperties } from './registry/registerAnimationProperties'
 export { MaskedTypewriter } from './MaskedTypewriter/MaskedTypewriter'
 export type { MaskedTypewriterProps } from './MaskedTypewriter/MaskedTypewriter.types'
+export { MaskedTextReveal } from './MaskedTextReveal/MaskedTextReveal'
+export type {
+  MaskedTextRevealProps,
+  TextRevealUnit,
+  TextRevealEffect
+} from './MaskedTextReveal/MaskedTextReveal.types'
+export { MaskedMarquee } from './MaskedMarquee/MaskedMarquee'
+export type { MaskedMarqueeProps } from './MaskedMarquee/MaskedMarquee.types'
+export { MaskedParallax } from './MaskedParallax/MaskedParallax'
+export type { MaskedParallaxProps } from './MaskedParallax/MaskedParallax.types'

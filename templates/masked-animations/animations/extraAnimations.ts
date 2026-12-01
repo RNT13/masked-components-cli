@@ -1,24 +1,15 @@
 import { css, keyframes } from 'styled-components'
 import { transitions } from './transitions'
 
-/* Toda animação nova termina com este bloco: quem prefere menos movimento
-   recebe o estado final quase instantâneo, sem loops. */
-const reduced = css`
-  @media (prefers-reduced-motion: reduce) {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-`
-
+/* O guard de prefers-reduced-motion é injetado globalmente pelo
+   MaskedAnimation (respectReducedMotion) — não duplicar aqui. */
 const reveal = (animation: ReturnType<typeof css>) => css`
   opacity: 1;
   will-change: transform, opacity;
   ${animation}
-  ${reduced}
 `
 const loop = (animation: ReturnType<typeof css>) => css`
   ${animation}
-  ${reduced}
 `
 
 const SOFT = 'cubic-bezier(0.22, 1, 0.36, 1)'
