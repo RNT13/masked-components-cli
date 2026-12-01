@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   Ellipsis,
   MaskedPaginationRoot,

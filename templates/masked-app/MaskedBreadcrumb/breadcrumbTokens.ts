@@ -1,5 +1,5 @@
-import { buildTokenStyle } from '@/styles/surfaceTokens'
-import { resolveSemanticColors } from '@/styles/semanticColors'
+import { buildTokenStyle } from '@/styles/MaskedThemes/surfaceTokens'
+import { resolveSemanticColors } from '@/styles/MaskedThemes/semanticColors'
 import type { DefaultTheme } from 'styled-components'
 
 /** Overrides granulares de tokens --mc-breadcrumb-* (chave = nome sem prefixo). */

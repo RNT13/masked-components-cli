@@ -10,6 +10,7 @@ export interface TemplateMapping {
   dir: string
   to: PathRoot
   subdir?: string
+  include?: string[]
   exclude?: string[]
 }
 
@@ -58,10 +59,8 @@ export const registry: ComponentEntry[] = [
   {
     id: 'masked-themes',
     label: 'Masked Themes',
-    description:
-      'Tema base, temas prontos (light/dark/paleta), registro de colorTheme e ThemeSwitcher',
-    // color.ts agora mora dentro de masked-utils — sem pasta color-utils separada
-    templates: [{ dir: 'masked-themes', to: 'styles' }],
+    description: 'Tema base, temas prontos (light/dark/paleta) e registro de colorTheme',
+    templates: [{ dir: 'masked-themes', to: 'styles', subdir: 'MaskedThemes' }],
     requires: ['masked-utils'],
     dependencies: [STYLED],
     notes: [THEME_PROVIDER_NOTE]
@@ -69,11 +68,8 @@ export const registry: ComponentEntry[] = [
   {
     id: 'masked-animations',
     label: 'Masked Animations',
-    description: 'Animações reveal, contínuas e controladas + useInView',
-    templates: [
-      { dir: 'masked-animations', to: 'styles' },
-      { dir: 'hooks', to: 'hooks', exclude: ['useAnimationEngine.ts'] }
-    ],
+    description: 'Animações reveal, contínuas e controladas',
+    templates: [{ dir: 'masked-animations', to: 'styles', subdir: 'MaskedAnimations' }],
     requires: ['masked-primitives', 'masked-hooks'],
     dependencies: [STYLED]
   },
@@ -761,7 +757,10 @@ export const registry: ComponentEntry[] = [
     id: 'masked-input',
     label: 'Masked Input',
     description: 'texto, textarea, senha, máscara, moeda, select, hora, arquivo, busca',
-    templates: [{ dir: 'masked-input', to: 'components' }],
+    templates: [
+      { dir: 'masked-input', to: 'components' },
+      { dir: 'masked-input/MaskedInput/hooks', to: 'hooks', subdir: 'masked-hooks' }
+    ],
     requires: [
       'masked-animations',
       'masked-themes',
@@ -784,15 +783,15 @@ export const registry: ComponentEntry[] = [
     id: 'masked-hooks',
     label: 'Masked Hooks',
     description:
-      'useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination',
-    templates: [{ dir: 'masked-hooks', to: 'hooks' }]
-    // useInView sai com masked-animations; useSmartSearch sai com masked-input
+      'useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination, useInView',
+    templates: [{ dir: 'masked-hooks', to: 'hooks', subdir: 'masked-hooks' }]
+    // useInView sai com masked-hooks; useSmartSearch sai com masked-input
   },
   {
     id: 'masked-hooks-next',
     label: 'Masked Hooks (Next.js)',
     description: 'useSafeReturn: voltar para a rota de origem com segurança (só Next.js)',
-    templates: [{ dir: 'masked-hooks-next', to: 'hooks' }],
+    templates: [{ dir: 'masked-hooks-next', to: 'hooks', subdir: 'masked-hooks' }],
     frameworks: ['next'],
     externals: ['next']
   }

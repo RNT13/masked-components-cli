@@ -1,9 +1,9 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { MaskedRatingRoot, RatingGlyph, RatingItem, RatingRadio } from './MaskedRating.styles'
 import { RATING_GLYPHS, clampRating, resolveRatingTokens } from './ratingTokens'
 import type { MaskedRatingProps } from './MaskedRating.types'

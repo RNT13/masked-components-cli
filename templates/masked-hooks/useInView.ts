@@ -1,6 +1,6 @@
 'use client'
 
-import { useIntersectionObserver } from '@/hooks/masked-primitives/useIntersectionObserver'
+import { useIntersectionObserver } from '@/hooks/masked-hooks/useIntersectionObserver'
 
 /**
  * useInView — visibilidade simplificada de um elemento.

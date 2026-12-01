@@ -1,6 +1,6 @@
 'use client'
 
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { MaskedGridRoot } from './MaskedGrid.styles'
 import { resolveGridTokens } from './gridTokens'
 import type { MaskedGridProps } from './MaskedGrid.types'

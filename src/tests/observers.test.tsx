@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useIntersectionObserver } from '../../templates/masked-primitives/useIntersectionObserver'
-import { useInView } from '../../templates/hooks/useInView'
+import { useIntersectionObserver } from '../../templates/masked-hooks/useIntersectionObserver'
+import { useInView } from '../../templates/masked-hooks/useInView'  
 import { useResizeObserver } from '../../templates/masked-hooks/useResizeObserver'
 
 type IOCallback = (entries: Array<Partial<IntersectionObserverEntry>>) => void

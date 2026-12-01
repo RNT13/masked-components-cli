@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
-import { listColorThemes } from '../../templates/masked-themes/MaskedThemes/ColorThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
+import { listColorThemes } from '../../templates/masked-themes/ColorThemes'
 import { resolveSemanticColors } from '../../templates/masked-themes/semanticColors'
 import { contrastRatio } from '../../templates/masked-utils/color'
 import { resolveFooterTokens } from '../../templates/masked-page/MaskedFooter/footerTokens'

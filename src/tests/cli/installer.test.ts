@@ -19,31 +19,25 @@ afterEach(() => {
 /** Templates mínimos, com a mesma estrutura de dependência dos reais. */
 function makeTemplates(root: string): string {
   const t = path.join(root, 'templates')
+  // masked-primitives — exigido por masked-animations (requires)
+  fs.outputFileSync(path.join(t, 'masked-primitives/index.ts'), 'export {}\n')
   fs.outputFileSync(
-    path.join(t, 'masked-themes/MaskedThemes/MaskedThemes.ts'),
+    path.join(t, 'masked-themes/MaskedThemes.ts'),
     "import { c } from '@/utils/masked-utils'\nexport const maskedTheme = c\n"
   )
   fs.outputFileSync(
-    path.join(t, 'masked-animations/MaskedAnimations/animations/transitions.ts'),
+    path.join(t, 'masked-animations/animations/transitions.ts'),
     'export const transitions = {}\n'
   )
-  fs.outputFileSync(path.join(t, 'hooks/useInView.ts'), 'export const useInView = 1\n')
+  fs.outputFileSync(path.join(t, 'masked-hooks/useInView.ts'), 'export const useInView = 1\n')
+  // arquivo morto em pasta não mapeada — nunca é instalado
   fs.outputFileSync(
     path.join(t, 'hooks/useAnimationEngine.ts'),
     "import '../animations/nao-existe'\n"
   )
-  fs.ensureDirSync(path.join(t, 'masked-hooks'))
-  fs.writeFileSync(
-    path.join(t, 'masked-hooks/useControllable.ts'),
-    'export const useControllable = 1\n'
-  )
   fs.outputFileSync(
     path.join(t, 'masked-config/MaskedConfigProvider.tsx'),
     'export const MaskedConfigProvider = () => null\n'
-  )
-  fs.outputFileSync(
-    path.join(t, 'masked-primitives/useClickOutside.ts'),
-    'export const useClickOutside = 1\n'
   )
   fs.outputFileSync(
     path.join(t, 'masked-buttons/MaskedButton/Base/BaseButton.styles.ts'),
@@ -128,8 +122,10 @@ describe('instalação ponta a ponta', () => {
     expect(fs.existsSync(path.join(project, 'src/utils/masked-utils/index.ts'))).toBe(true)
 
     // arquivo morto excluído pelo registro
-    expect(fs.existsSync(path.join(project, 'src/hooks/useAnimationEngine.ts'))).toBe(false)
-    expect(fs.existsSync(path.join(project, 'src/hooks/useInView.ts'))).toBe(true)
+    expect(fs.existsSync(path.join(project, 'src/hooks/masked-hooks/useAnimationEngine.ts'))).toBe(
+      false
+    )
+    expect(fs.existsSync(path.join(project, 'src/hooks/masked-hooks/useInView.ts'))).toBe(true)
   })
 
   it('mantém o alias quando o tsconfig já mapeia @/* → src', async () => {

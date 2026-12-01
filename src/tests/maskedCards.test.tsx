@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { ThemeProvider } from 'styled-components'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
 import { MaskedCards } from '../../templates/masked-cards/MaskedCards/MaskedCards'
 import { MaskedCardGroup } from '../../templates/masked-cards/MaskedCards/Group/MaskedCardGroup'
 import type { CardProps } from '../../templates/masked-cards/MaskedCards/MaskedCards.types'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
 import { resolveModalTokens } from '../../templates/masked-app/MaskedModal/modalTokens'
 import { contrastRatio } from '../../templates/masked-utils/color'
 

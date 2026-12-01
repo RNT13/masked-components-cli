@@ -2,7 +2,7 @@
  * SELECT
  * ============================================================ */
 
-import { revealAnimations } from '@/styles/animations/revealAnimations'
+import { revealAnimations } from '@/styles/MaskedAnimations/animations/revealAnimations'
 import styled from 'styled-components'
 
 export const SelectTrigger = styled.button`

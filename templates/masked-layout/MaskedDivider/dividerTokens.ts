@@ -1,6 +1,6 @@
 import { resolveColorTheme } from '@/styles/MaskedThemes/ColorThemes'
 import { resolveSpacing } from '@/utils/masked-utils'
-import { resolveSemanticColors } from '@/styles/semanticColors'
+import { resolveSemanticColors } from '@/styles/MaskedThemes/semanticColors'
 import type { DefaultTheme } from 'styled-components'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
 import type { SpacingKey } from './MaskedDivider.types'

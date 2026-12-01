@@ -1,6 +1,6 @@
 'use client'
 
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '@/hooks/masked-hooks/usePrefersReducedMotion'
 import { MarqueeGroup, MarqueeRoot, MarqueeTrack } from './MaskedMarquee.styles'
 import type { MaskedMarqueeProps } from './MaskedMarquee.types'
 

@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import { useTheme } from 'styled-components'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { resolveButtonTokens } from '../../buttonTokens'
 import { ButtonVariantMap } from '../../MaskedButton.types'
 import { HiddenInput, SwitchContainer, SwitchLabel, SwitchWrapper } from './SwitchButton.styles'

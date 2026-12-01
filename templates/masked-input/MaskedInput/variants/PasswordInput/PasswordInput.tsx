@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { resolveInputTokens } from '../../inputTokens'
 import {
   ErrorDiv,
@@ -13,7 +13,7 @@ import {
 import { InputVariantMap } from '../../MaskedInput.types'
 import { PasswordFieldWrapper, PasswordToggle } from './PasswordInput.styles'
 import { EyeIcon, EyeOffIcon } from '../../icons'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 
 type Props = { variant: 'password' } & InputVariantMap['password']
 

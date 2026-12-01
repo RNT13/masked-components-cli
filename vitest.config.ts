@@ -13,8 +13,8 @@ export default defineConfig({
         replacement: path.resolve(__dirname, 'templates/masked-primitives')
       },
       {
-        find: /^@\/hooks\/useInView$/,
-        replacement: path.resolve(__dirname, 'templates/hooks/useInView.ts')
+        find: /^@\/hooks\/masked-hooks\//,
+        replacement: path.resolve(__dirname, 'templates/masked-hooks') + '/'
       },
       {
         find: /^@\/hooks\//,
@@ -22,7 +22,11 @@ export default defineConfig({
       },
       {
         find: /^@\/styles\/MaskedAnimations\//,
-        replacement: path.resolve(__dirname, 'templates/masked-animations/MaskedAnimations') + '/'
+        replacement: path.resolve(__dirname, 'templates/masked-animations') + '/'
+      },
+      {
+        find: /^@\/styles\/MaskedThemes\//,
+        replacement: path.resolve(__dirname, 'templates/masked-themes') + '/'
       },
       {
         find: /^@\/styles\/animations\//,

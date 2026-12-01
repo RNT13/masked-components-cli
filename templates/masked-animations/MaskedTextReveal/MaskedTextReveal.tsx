@@ -1,8 +1,8 @@
 'use client'
 
 import { useMemo } from 'react'
-import { useInView } from '@/hooks/useInView'
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { useInView } from '@/hooks/masked-hooks/useInView'
+import { usePrefersReducedMotion } from '@/hooks/masked-hooks/usePrefersReducedMotion'
 import { RevealRoot, RevealUnit } from './MaskedTextReveal.styles'
 import type { MaskedTextRevealProps } from './MaskedTextReveal.types'
 

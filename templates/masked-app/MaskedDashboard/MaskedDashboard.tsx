@@ -5,7 +5,7 @@ import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { MaskedPageHeader } from '@/components/ui/MaskedPageHeader/MaskedPageHeader'
 import { MaskedShell } from '@/components/ui/MaskedShell/MaskedShell'
 import { MaskedSidebar } from '@/components/ui/MaskedSidebar/MaskedSidebar'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   DashboardContent,
   DashboardInner,

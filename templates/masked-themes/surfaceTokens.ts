@@ -1,5 +1,5 @@
 import { readableTextOn } from '@/utils/masked-utils'
-import { resolveColorTheme, type ColorThemeName } from './MaskedThemes/ColorThemes'
+import { resolveColorTheme, type ColorThemeName } from './ColorThemes'  
 import { resolveSemanticColors } from './semanticColors'
 import type { DefaultTheme } from 'styled-components'
 

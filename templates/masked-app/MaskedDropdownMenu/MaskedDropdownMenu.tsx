@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { useClickOutside } from '@/hooks/masked-primitives/useClickOutside'
 import {
   MenuItemButton,

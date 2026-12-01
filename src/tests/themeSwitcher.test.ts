@@ -27,7 +27,7 @@ describe('ThemeSwitcher — template sincronizado com o site', () => {
 
   it('reaproveita MaskedThemes (media + config) — sem sistema de tema paralelo', () => {
     expect(source).toMatch(
-      /import\s*\{\s*maskedThemeConfig,\s*media\s*\}\s*from\s*'\.\.\/MaskedThemes\/MaskedThemes'/
+      /import\s*\{\s*maskedThemeConfig,\s*media\s*\}\s*from\s*'\.\.\/MaskedThemes'/
     )
     expect(source).toMatch(/import\s*\{\s*useThemeEngine\s*\}\s*from\s*'\.\/ThemeEngineProvider'/)
     // sem dependência de ícones externos

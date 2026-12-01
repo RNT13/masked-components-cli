@@ -2,8 +2,8 @@ import type { DefaultTheme } from 'styled-components'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'  
 import { readableTextOn } from '@/utils/masked-utils'
 import { resolveColorTheme } from '@/styles/MaskedThemes/ColorThemes'
-import { resolveSemanticColors } from '@/styles/semanticColors'
-import { buildTokenStyle } from '@/styles/surfaceTokens'
+import { resolveSemanticColors } from '@/styles/MaskedThemes/semanticColors'
+import { buildTokenStyle } from '@/styles/MaskedThemes/surfaceTokens'
 import type { AlertTone, AlertVariant } from './MaskedAlert.types'
 
 /** Overrides granulares de tokens --mc-alert-* (chave = nome sem prefixo). */

@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { ThemeContext, type DefaultTheme } from 'styled-components'
-import { maskedTheme } from './MaskedThemes/MaskedThemes'
+import { maskedTheme } from './MaskedThemes'  
 
 /**
  * Tema ativo para componentes da lib, com fallback seguro.

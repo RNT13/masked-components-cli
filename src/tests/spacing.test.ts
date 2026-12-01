@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
 import { resolveSpacing } from '../../templates/masked-utils/spacing'
 
 /** A escala oficial é theme.spacing (MaskedThemes); o util só a recebe por parâmetro. */

@@ -10,11 +10,11 @@ import {
   type ChangeEvent,
   type KeyboardEvent
 } from 'react'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { useClickOutside } from '@/hooks/masked-primitives/useClickOutside'
 import { useEscapeKey } from '@/hooks/masked-primitives/useEscapeKey'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { filterCommands, moveActive } from '@/utils/masked-utils/commandScore'
 import { resolveComboboxTokens } from './comboboxTokens'
 import type { ComboboxOption, MaskedComboboxProps } from './MaskedCombobox.types'

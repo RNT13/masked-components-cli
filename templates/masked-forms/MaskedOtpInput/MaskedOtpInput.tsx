@@ -2,9 +2,9 @@
 
 import { useRef } from 'react'
 import type { ClipboardEvent, KeyboardEvent } from 'react'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { MaskedOtpInputRoot, OtpCell } from './MaskedOtpInput.styles'
 import { resolveOtpTokens, sanitizeOtp } from './otpTokens'
 import type { MaskedOtpInputProps } from './MaskedOtpInput.types'

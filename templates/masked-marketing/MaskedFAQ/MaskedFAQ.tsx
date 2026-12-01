@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { FAQAnswer, FAQDetails, FAQList, FAQSummary } from './MaskedFAQ.styles'
 import { resolveFAQTokens } from './faqTokens'
 import type { MaskedFAQProps } from './MaskedFAQ.types'

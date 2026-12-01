@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'  
 import { contrastRatio } from '../../templates/masked-utils/color'  
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'  
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'  
 import { resolveProgressTokens } from '../../templates/masked-app/MaskedProgress/progressTokens'  
 import { resolveSemanticColors } from '../../templates/masked-themes/semanticColors'  
   

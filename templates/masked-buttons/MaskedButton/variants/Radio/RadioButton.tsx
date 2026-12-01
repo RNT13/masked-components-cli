@@ -1,8 +1,8 @@
 'use client'
 
 import { useId } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
-import { useControllable } from '@/hooks/useControllable'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { resolveButtonTokens } from '../../buttonTokens'
 import { ButtonVariantMap } from '../../MaskedButton.types'
 import { HiddenInput, RadioDot, RadioLabel, RadioWrapper } from './RadioButton.styles'

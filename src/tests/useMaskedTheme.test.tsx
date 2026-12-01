@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ThemeProvider, type DefaultTheme } from 'styled-components'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
 import { useMaskedTheme } from '../../templates/masked-themes/useMaskedTheme'
 import { registry, resolveComponents } from '../registry'
 

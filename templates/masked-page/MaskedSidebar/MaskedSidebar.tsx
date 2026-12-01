@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { MaskedDrawer } from '@/components/ui/MaskedDrawer/MaskedDrawer'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   ItemBadge,
   ItemButton,

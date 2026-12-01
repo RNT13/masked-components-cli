@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
 import {
   resolveColorTheme,
   registerColorTheme,
   unregisterColorTheme,
   listColorThemes
-} from '../../templates/masked-themes/MaskedThemes/ColorThemes'
+} from '../../templates/masked-themes/ColorThemes'
 import { resolveInputTokens } from '../../templates/masked-input/MaskedInput/inputTokens'
 import { resolveButtonTokens } from '../../templates/masked-buttons/MaskedButton/buttonTokens'
 

@@ -20,7 +20,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { ComponentType, CSSProperties, DragEvent } from 'react'
 
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 
 import { ImageIcon } from '../../icons'
 import { ErrorDiv, HelperDiv, InputLabel, MaskedInputContainer } from '../../MaskedInput.styles'

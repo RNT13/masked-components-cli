@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
 import {
   CONTAINER_MAX_WIDTH,
   resolveContainerTokens

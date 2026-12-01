@@ -3,7 +3,7 @@
 import { MaskedAvatar } from '@/components/ui/MaskedAvatar/MaskedAvatar'
 import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   MemberBio,
   MemberBody,

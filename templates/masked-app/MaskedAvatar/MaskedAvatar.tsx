@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { getInitials } from '@/utils/masked-utils'
 import { AvatarImage, AvatarStatusDot, MaskedAvatarRoot, SrOnly } from './MaskedAvatar.styles'
 import { resolveAvatarSize, resolveAvatarTokens } from './avatarTokens'

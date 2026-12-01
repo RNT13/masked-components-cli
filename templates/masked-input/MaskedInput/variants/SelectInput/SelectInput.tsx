@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 
 import {
   ErrorDiv,
@@ -14,7 +14,7 @@ import {
 import { InputVariantMap } from '../../MaskedInput.types'
 import { resolveInputTokens } from '../../inputTokens'
 import { SelectDropdown, SelectOption, SelectTrigger } from './SelectInput.styles'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 
 type Props = { variant: 'select' } & InputVariantMap['select']
 

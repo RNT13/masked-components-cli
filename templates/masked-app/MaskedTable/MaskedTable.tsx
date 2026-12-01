@@ -5,7 +5,7 @@ import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { MaskedEmptyState } from '@/components/ui/MaskedEmptyState/MaskedEmptyState'
 import { MaskedPagination } from '@/components/ui/MaskedPagination/MaskedPagination'
 import { MaskedSkeleton } from '@/components/ui/MaskedSkeleton/MaskedSkeleton'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   BodyCell,
   BodyRow,

@@ -1,4 +1,4 @@
-import { buildTokenStyle, resolveSurface } from '@/styles/surfaceTokens'
+import { buildTokenStyle, resolveSurface } from '@/styles/MaskedThemes/surfaceTokens'
 import type { DefaultTheme } from 'styled-components'
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
 import type { HeroVariant } from './MaskedHero.types'

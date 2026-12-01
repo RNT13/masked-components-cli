@@ -23,9 +23,8 @@ var registry = [
   {
     id: "masked-themes",
     label: "Masked Themes",
-    description: "Tema base, temas prontos (light/dark/paleta), registro de colorTheme e ThemeSwitcher",
-    // color.ts agora mora dentro de masked-utils — sem pasta color-utils separada
-    templates: [{ dir: "masked-themes", to: "styles" }],
+    description: "Tema base, temas prontos (light/dark/paleta) e registro de colorTheme",
+    templates: [{ dir: "masked-themes", to: "styles", subdir: "MaskedThemes" }],
     requires: ["masked-utils"],
     dependencies: [STYLED],
     notes: [THEME_PROVIDER_NOTE]
@@ -33,11 +32,8 @@ var registry = [
   {
     id: "masked-animations",
     label: "Masked Animations",
-    description: "Anima\xE7\xF5es reveal, cont\xEDnuas e controladas + useInView",
-    templates: [
-      { dir: "masked-animations", to: "styles" },
-      { dir: "hooks", to: "hooks", exclude: ["useAnimationEngine.ts"] }
-    ],
+    description: "Anima\xE7\xF5es reveal, cont\xEDnuas e controladas",
+    templates: [{ dir: "masked-animations", to: "styles", subdir: "MaskedAnimations" }],
     requires: ["masked-primitives", "masked-hooks"],
     dependencies: [STYLED]
   },
@@ -683,7 +679,10 @@ var registry = [
     id: "masked-input",
     label: "Masked Input",
     description: "texto, textarea, senha, m\xE1scara, moeda, select, hora, arquivo, busca",
-    templates: [{ dir: "masked-input", to: "components" }],
+    templates: [
+      { dir: "masked-input", to: "components" },
+      { dir: "masked-input/MaskedInput/hooks", to: "hooks", subdir: "masked-hooks" }
+    ],
     requires: [
       "masked-animations",
       "masked-themes",
@@ -705,15 +704,15 @@ var registry = [
   {
     id: "masked-hooks",
     label: "Masked Hooks",
-    description: "useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination",
-    templates: [{ dir: "masked-hooks", to: "hooks" }]
-    // useInView sai com masked-animations; useSmartSearch sai com masked-input
+    description: "useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination, useInView",
+    templates: [{ dir: "masked-hooks", to: "hooks", subdir: "masked-hooks" }]
+    // useInView sai com masked-hooks; useSmartSearch sai com masked-input
   },
   {
     id: "masked-hooks-next",
     label: "Masked Hooks (Next.js)",
     description: "useSafeReturn: voltar para a rota de origem com seguran\xE7a (s\xF3 Next.js)",
-    templates: [{ dir: "masked-hooks-next", to: "hooks" }],
+    templates: [{ dir: "masked-hooks-next", to: "hooks", subdir: "masked-hooks" }],
     frameworks: ["next"],
     externals: ["next"]
   }

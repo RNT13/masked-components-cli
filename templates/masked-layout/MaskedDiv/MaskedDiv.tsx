@@ -1,6 +1,6 @@
 'use client'
 
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { MaskedDivRoot } from './MaskedDiv.styles'
 import { resolveDivTokens } from './divTokens'
 import type { MaskedDivProps } from './MaskedDiv.types'

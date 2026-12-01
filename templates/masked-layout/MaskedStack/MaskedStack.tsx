@@ -1,7 +1,7 @@
 'use client'
 
 import { Children } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { MaskedStackRoot, StackDivider } from './MaskedStack.styles'
 import { resolveStackDirection, resolveStackTokens } from './stackTokens'
 import type { MaskedStackProps, StackDirection } from './MaskedStack.types'

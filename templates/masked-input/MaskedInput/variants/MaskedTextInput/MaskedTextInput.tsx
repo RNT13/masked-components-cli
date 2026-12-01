@@ -1,6 +1,6 @@
 'use client'
 
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { resolveInputTokens } from '../../inputTokens'
 import {
   ErrorDiv,
@@ -10,7 +10,7 @@ import {
   MaskedInputContainer
 } from '../../MaskedInput.styles'
 import { InputVariantMap } from '../../MaskedInput.types'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { ChangeEvent, useId } from 'react'
 
 type Props = { variant: 'masked' } & InputVariantMap['masked']

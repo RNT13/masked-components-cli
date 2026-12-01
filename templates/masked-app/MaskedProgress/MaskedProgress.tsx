@@ -1,7 +1,7 @@
 'use client'
 
 import { useId } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import {
   CircleBar,

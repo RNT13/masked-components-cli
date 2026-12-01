@@ -1,4 +1,4 @@
-import { transitions } from '@/styles/animations/transitions'
+import { transitions } from '@/styles/MaskedAnimations/animations/transitions'
 import { styled } from 'styled-components'
 import { BaseButtonContainer } from '../../Base/BaseButton.styles'
 

@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useInView } from '@/hooks/useInView'
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { useInView } from '@/hooks/masked-hooks/useInView'
+import { usePrefersReducedMotion } from '@/hooks/masked-hooks/usePrefersReducedMotion'
 import { CountUpRoot } from './MaskedCountUp.styles'
 import type { MaskedCountUpProps } from './MaskedCountUp.types'
 

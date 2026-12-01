@@ -1,6 +1,6 @@
 'use client'
 
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { MaskedBadgeRoot } from './MaskedBadge.styles'
 import { resolveBadgeTokens } from './badgeTokens'
 import type { MaskedBadgeProps } from './MaskedBadge.types'

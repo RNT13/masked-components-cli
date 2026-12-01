@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { useHotkey } from '@/hooks/masked-primitives/useHotkey'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { MaskedPopup } from '@/components/ui/MaskedPopup/MaskedPopup'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   Empty,
   GroupLabel,

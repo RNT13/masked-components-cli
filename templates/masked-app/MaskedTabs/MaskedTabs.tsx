@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { useRovingTabIndex } from '@/hooks/masked-primitives/useRovingTabIndex'
 import { MaskedTabsRoot, TabButton, TabList, TabPanel } from './MaskedTabs.styles'

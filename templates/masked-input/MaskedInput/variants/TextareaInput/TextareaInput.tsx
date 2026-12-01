@@ -1,8 +1,8 @@
 'use client'
 
 import { useId } from 'react'
-import { useControllable } from '@/hooks/useControllable'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { resolveInputTokens } from '../../inputTokens'
 import {
   ErrorDiv,

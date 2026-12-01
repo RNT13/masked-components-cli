@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { useClickOutside } from '@/hooks/masked-primitives/useClickOutside'
 import {

@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { useClickOutside } from '@/hooks/masked-primitives/useClickOutside'
 import { useEscapeKey } from '@/hooks/masked-primitives/useEscapeKey'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 import { PopoverPanel, PopoverWrapper } from './MaskedPopover.styles'
 import { resolvePopoverTokens } from './popoverTokens'
 import type { MaskedPopoverProps } from './MaskedPopover.types'

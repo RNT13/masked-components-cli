@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'  
 import { contrastRatio } from '../../templates/masked-utils/color'  
-import { maskedThemeConfig } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'  
+import { maskedThemeConfig } from '../../templates/masked-themes/MaskedThemes'  
   
 const themes = Object.entries(maskedThemeConfig)  
   

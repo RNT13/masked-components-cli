@@ -11,7 +11,7 @@ import {
 import type { SearchInputProps } from '../../MaskedInput.types'
 import { useSmartSearch } from '../../hooks/useSmartSearch'
 import { resolveInputTokens } from '../../inputTokens'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   DateChip,
   DateChipRow,

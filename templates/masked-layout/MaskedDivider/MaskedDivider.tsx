@@ -1,6 +1,6 @@
 'use client'
 
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { DividerLabel, DividerLine, MaskedDividerRoot } from './MaskedDivider.styles'
 import { resolveDividerTokens } from './dividerTokens'
 import type { MaskedDividerProps } from './MaskedDivider.types'

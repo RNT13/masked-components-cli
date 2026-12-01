@@ -1,7 +1,7 @@
 'use client'
 
 import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import {
   FeatureBody,
   FeatureDescription,

@@ -1,4 +1,4 @@
-import { buildTokenStyle } from '@/styles/surfaceTokens'
+import { buildTokenStyle } from '@/styles/MaskedThemes/surfaceTokens'
 
 /** Overrides granulares de tokens --mc-logo-cloud-* (chave = nome sem prefixo). */
 export interface LogoCloudTokenOverrides {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { contrastRatio } from '../../templates/masked-utils/color'
-import { maskedTheme } from '../../templates/masked-themes/MaskedThemes/MaskedThemes'
-import { listColorThemes } from '../../templates/masked-themes/MaskedThemes/ColorThemes'
+import { maskedTheme } from '../../templates/masked-themes/MaskedThemes'
+import { listColorThemes } from '../../templates/masked-themes/ColorThemes'
 import { resolveCardTokens } from '../../templates/masked-cards/MaskedCards/cardTokens'
 import type { CardAppearance } from '../../templates/masked-cards/MaskedCards/MaskedCards.types'
 

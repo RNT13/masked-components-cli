@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { normalizeText } from '@/utils/masked-utils'
-import type { DateFilterKey, SortOption, SortValueType } from '../MaskedInput.types'
+import type { DateFilterKey, SortOption, SortValueType } from '@/components/ui/MaskedInput/MaskedInput.types'
 
 /** Data LOCAL de hoje em "YYYY-MM-DD" (toISOString() usaria UTC e erraria o dia à noite no Brasil). */
 function getLocalToday(now: Date = new Date()): string {

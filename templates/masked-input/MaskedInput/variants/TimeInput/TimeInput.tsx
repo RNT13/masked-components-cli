@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { ClockIcon } from '../../icons'
 import {
   ErrorDiv,
@@ -26,7 +26,7 @@ import {
   TimeTrigger,
   TimeTriggerValue
 } from './TimeInput.styles'
-import { useControllable } from '@/hooks/useControllable'
+import { useControllable } from '@/hooks/masked-hooks/useControllable'
 
 type Props = { variant: 'time' } & InputVariantMap['time']
 

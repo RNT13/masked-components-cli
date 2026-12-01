@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { useFocusTrap } from '@/hooks/masked-primitives/useFocusTrap'
 import { useLockBodyScroll } from '@/hooks/masked-primitives/useLockBodyScroll'

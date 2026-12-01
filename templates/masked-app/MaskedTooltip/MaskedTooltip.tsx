@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
   type ReactElement
 } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { TooltipBubble, TooltipWrapper } from './MaskedTooltip.styles'
 import { resolveTooltipTokens } from './tooltipTokens'
 import type { MaskedTooltipProps } from './MaskedTooltip.types'

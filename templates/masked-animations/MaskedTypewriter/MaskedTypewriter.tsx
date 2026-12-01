@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useInView } from '@/hooks/useInView'
-import { useInterval } from '@/hooks/useInterval'
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { useInView } from '@/hooks/masked-hooks/useInView'
+import { useInterval } from '@/hooks/masked-hooks/useInterval'
+import { usePrefersReducedMotion } from '@/hooks/masked-hooks/usePrefersReducedMotion'
 import { Cursor, TypewriterRoot } from './MaskedTypewriter.styles'
 import type { MaskedTypewriterProps } from './MaskedTypewriter.types'
 

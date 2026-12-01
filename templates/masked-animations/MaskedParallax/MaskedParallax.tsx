@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '@/hooks/masked-hooks/usePrefersReducedMotion'
 import { ParallaxRoot } from './MaskedParallax.styles'
 import type { MaskedParallaxProps } from './MaskedParallax.types'
 

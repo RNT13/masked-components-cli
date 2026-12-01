@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState, type ChangeEvent, type CSSProperties } from 'react'
-import { useMaskedTheme } from '@/styles/useMaskedTheme'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { resolveInputTokens } from '../../inputTokens'
 import { ErrorDiv, HelperDiv, InputLabel, MaskedInputContainer } from '../../MaskedInput.styles'
 import { InputVariantMap } from '../../MaskedInput.types'

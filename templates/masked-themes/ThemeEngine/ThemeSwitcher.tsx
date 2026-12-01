@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import styled from 'styled-components'
-import { maskedThemeConfig, media } from '../MaskedThemes/MaskedThemes'
+import { maskedThemeConfig, media } from '../MaskedThemes'
 import { useThemeEngine } from './ThemeEngineProvider'
 
 const Root = styled.div`
