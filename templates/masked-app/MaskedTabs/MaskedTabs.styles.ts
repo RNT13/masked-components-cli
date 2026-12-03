@@ -19,6 +19,8 @@ export const TabList = styled.div<Pick<MaskedTabsInternalProps, '$variant'>>`
   gap: ${maskedTheme.spacing['2xs']};
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 
   ${({ $variant }) =>
     $variant === 'line' &&

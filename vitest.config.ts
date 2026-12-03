@@ -83,6 +83,10 @@ export default defineConfig({
         replacement: path.resolve(__dirname, 'templates/masked-app/MaskedAvatar') + '/'
       },
       {
+        find: /^@\/components\/ui\/MaskedDropdownMenu\//,
+        replacement: path.resolve(__dirname, 'templates/masked-app/MaskedDropdownMenu') + '/'
+      },
+      {
         find: /^@\/components\/ui\/MaskedSkeleton\/MaskedSkeleton$/,
         replacement: path.resolve(
           __dirname,

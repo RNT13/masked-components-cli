@@ -23,18 +23,18 @@ const DICT = {
 } as const
 
 /**
- * Menu de ações suspenso (padrão WAI-ARIA menu/menuitem).  
+ * Menu de ações suspenso (padrão WAI-ARIA menu/menuitem).
  *
- * Modo 'dropdown' (padrão): `trigger` é o botão que abre o menu.  
- * Modo 'context': `children` é a área sensível e o botão direito  
- * (onContextMenu) abre o menu nas coordenadas do cursor.  
+ * Modo 'dropdown' (padrão): `trigger` é o botão que abre o menu.
+ * Modo 'context': `children` é a área sensível e o botão direito
+ * (onContextMenu) abre o menu nas coordenadas do cursor.
  *
- * Setas ↑/↓ navegam (wrap), Home/End vão às bordas, Enter/Espaço selecionam,  
- * Escape fecha e devolve o foco ao trigger (modo dropdown), clique fora fecha.  
- * Separadores e itens desabilitados são pulados na navegação.  
+ * Setas ↑/↓ navegam (wrap), Home/End vão às bordas, Enter/Espaço selecionam,
+ * Escape fecha e devolve o foco ao trigger (modo dropdown), clique fora fecha.
+ * Separadores e itens desabilitados são pulados na navegação.
  *
- * `label` nomeia o menu para leitores de tela; quando omitido, usa o padrão  
- * localizado do MaskedConfigProvider.  
+ * `label` nomeia o menu para leitores de tela; quando omitido, usa o padrão
+ * localizado do MaskedConfigProvider.
  */
 export function MaskedDropdownMenu({
   mode = 'dropdown',
@@ -145,7 +145,14 @@ export function MaskedDropdownMenu({
 
   const tokenStyle = resolveMenuTokens({ colorTheme, tokens }, theme)
 
-  let itemIndex = -1
+  /* Índice de navegação por posição: separadores recebem -1. */
+  const indexByPosition = items.map((entry, position) =>
+    isSeparator(entry)
+      ? -1
+      : items
+        .slice(0, position)
+        .filter((previousEntry) => !isSeparator(previousEntry)).length
+  )
 
   return (
     <MenuRoot
@@ -189,8 +196,7 @@ export function MaskedDropdownMenu({
             if (isSeparator(entry)) {
               return <MenuSeparatorLine key={`sep-${i}`} role="separator" />
             }
-            itemIndex += 1
-            const idx = itemIndex
+            const idx = indexByPosition[i]
             return (
               <MenuItemButton
                 key={entry.id}

@@ -1,11 +1,6 @@
 import { css, styled, type DefaultTheme } from 'styled-components'
 import { media } from '@/styles/MaskedThemes/MaskedThemes'
-import type {
-  DrawerBreakpoint,
-  DrawerSide,
-  DrawerTransition,
-  ResponsiveSize
-} from './MaskedDrawer.types'
+import type { DrawerBreakpoint, DrawerSide, DrawerTransition, ResponsiveSize } from './MaskedDrawer.types'
 
 /* helpers com fallback: o drawer continua funcionando sem ThemeProvider */
 const surface = (t: DefaultTheme) => t.colors?.surfaceColor ?? '#ffffff'
@@ -30,11 +25,7 @@ const getTransform = (side: DrawerSide, isOpen: boolean) => {
   }
 }
 
-function resolveSize(
-  value: ResponsiveSize | undefined,
-  breakpoint: DrawerBreakpoint,
-  fallback: string
-): string {
+function resolveSize(value: ResponsiveSize | undefined, breakpoint: DrawerBreakpoint, fallback: string): string {
   if (!value) return fallback
   if (typeof value === 'string') return value
 
@@ -49,83 +40,64 @@ function resolveSize(
   return value.desktop ?? fallback
 }
 
-const getPosition = (
-  side: DrawerSide,
-  desktopSize: string,
-  tabletSize: string,
-  mobileSize: string
-) => {
+const getPosition = (side: DrawerSide, desktopSize: string, tabletSize: string, mobileSize: string) => {
   const isHorizontal = side === 'left' || side === 'right'
 
   return css`
-    ${
-      side === 'left' &&
-      css`
-        top: 0;
-        left: 0;
-        height: 100dvh;
-      `
-    }
+    ${side === 'left' &&
+    css`
+      top: 0;
+      left: 0;
+      height: 100dvh;
+    `}
 
-    ${
-      side === 'right' &&
-      css`
-        top: 0;
-        right: 0;
-        height: 100dvh;
-      `
-    }
+    ${side === 'right' &&
+    css`
+      top: 0;
+      right: 0;
+      height: 100dvh;
+    `}
 
-    ${
-      side === 'top' &&
-      css`
-        top: 0;
-        left: 0;
-        width: 100vw;
-      `
-    }
+    ${side === 'top' &&
+    css`
+      top: 0;
+      left: 0;
+      width: 100vw;
+    `}
 
-    ${
-      side === 'bottom' &&
-      css`
-        bottom: 0;
-        left: 0;
-        width: 100vw;
-      `
-    }
+    ${side === 'bottom' &&
+    css`
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+    `}
 
-    ${
-      isHorizontal
-        ? css`
-            width: ${desktopSize};
-          `
-        : css`
-            height: ${desktopSize};
-          `
-    }
+    ${isHorizontal
+      ? css`
+          width: ${desktopSize};
+        `
+      : css`
+          height: ${desktopSize};
+        `}
 
     ${media.tablet} {
-      ${
-        isHorizontal
-          ? css`
-              width: ${tabletSize};
-            `
-          : css`
-              height: ${tabletSize};
-            `
-      }
+      ${isHorizontal
+        ? css`
+            width: ${tabletSize};
+          `
+        : css`
+            height: ${tabletSize};
+          `}
     }
 
     ${media.mobile} {
-      ${
-        isHorizontal
-          ? css`
-              width: ${mobileSize};
-            `
-          : css`
-              height: ${mobileSize};
-            `
-      }
+      ${isHorizontal
+        ? css`
+            width: ${mobileSize};
+          `
+        : css`
+            height: ${mobileSize};
+          `}
     }
   `
 }
@@ -135,8 +107,7 @@ const transitionMap: Record<DrawerTransition, string> = {
 
   bounce: 'transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.15), opacity 0.4s ease',
 
-  premium:
-    'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+  premium: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
 }
 
 export const DrawerPanel = styled.div<{
@@ -165,22 +136,13 @@ export const DrawerPanel = styled.div<{
   box-shadow: 0 0 48px rgba(0, 0, 0, 0.35);
 
   ${({ $side, $size, $fallback }) =>
-    getPosition(
-      $side,
-      resolveSize($size, 'desktop', $fallback),
-      resolveSize($size, 'tablet', $fallback),
-      resolveSize($size, 'mobile', $fallback)
-    )}
+    getPosition($side, resolveSize($size, 'desktop', $fallback), resolveSize($size, 'tablet', $fallback), resolveSize($size, 'mobile', $fallback))}
 
   transform: ${({ $side, $isOpen }) => getTransform($side, $isOpen)};
 
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
 
-  /*
-   * Durante a saída, o painel continua visível mesmo com $isOpen=false.
-   * Só fica hidden quando visible=false e $instant=true.
-   */
-  visibility: ${({ $isOpen, $instant }) => ($isOpen || !$instant ? 'visible' : 'hidden')};
+  visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
 
   pointer-events: ${({ $isOpen }) => ($isOpen ? 'auto' : 'none')};
 
@@ -188,13 +150,14 @@ export const DrawerPanel = styled.div<{
    * Sem transição quando o painel está morto.
    * Isso evita animações incorretas ao alterar o side ou a posição inicial.
    */
-  transition: ${({ $transition, $instant }) => ($instant ? 'none' : transitionMap[$transition])};
+  transition: ${({ $transition, $instant, $isOpen }) =>
+    $instant ? 'none' : `${transitionMap[$transition]}, visibility 0s linear ${$isOpen ? '0s' : '0.55s'}`};
 
   max-width: 100vw;
   max-height: 100dvh;
 
   ${media.reducedMotion} {
-    transition: ${({ $instant }) => ($instant ? 'none' : 'opacity 0.2s ease')};
+    transition: ${({ $instant, $isOpen }) => ($instant ? 'none' : `opacity 0.2s ease, visibility 0s linear ${$isOpen ? '0s' : '0.2s'}`)};
 
     transform: none;
   }
@@ -216,11 +179,13 @@ export const DrawerOverlay = styled.div<{
 
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
 
+  visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
+
   pointer-events: ${({ $isOpen }) => ($isOpen ? 'auto' : 'none')};
 
-  transition: opacity 0.3s ease;
+  transition: ${({ $isOpen }) => `opacity 0.3s ease, visibility 0s linear ${$isOpen ? '0s' : '0.3s'}`};
 
   ${media.reducedMotion} {
-    transition: opacity 0.15s ease;
+    transition: ${({ $isOpen }) => `opacity 0.15s ease, visibility 0s linear ${$isOpen ? '0s' : '0.15s'}`};
   }
 `

@@ -1,4 +1,4 @@
-import type { AnimationName } from '../registry/AnimationRegistry'
+import type { AnimationName } from '../registry/AnimationRegistry'  
 import { MaskedAnimationPosition } from './MaskedAnimation'
 
 export type AnimationTrigger = 'scroll' | 'hover' | 'mount' | 'controlled' | 'always'
@@ -18,12 +18,13 @@ export type MaskedAnimationProps = {
   as?: React.ElementType
 
   /**
-   * Respeita `prefers-reduced-motion` do SO (default: true).  
-   * Quando ativo, animações e transições viram quase instantâneas  
-   * para usuários que pedem menos movimento. Passe `false` apenas  
-   * se a animação for essencial ao significado (ex.: indicador de  
-   * carregamento sem alternativa).  
+   * Renderiza como <span> inline-block — usar em slots de texto
+   * (title/description de MaskedSection/MaskedHero) para não
+   * gerar <div> dentro de <p>/<h1>.
    */
+  inline?: boolean
+
+  /** @default true — aplica o guard de prefers-reduced-motion */
   respectReducedMotion?: boolean
 }
 
