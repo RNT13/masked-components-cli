@@ -3,7 +3,14 @@
  * ============================================================ */
 
 import { maskedTheme } from '@/styles/MaskedThemes/MaskedThemes'
-import styled from 'styled-components'
+import styled, { type DefaultTheme } from 'styled-components'
+
+const accent = (t: DefaultTheme) => t.colors?.accentColor ?? maskedTheme.colors.baseBlue.base
+const accentSoft = (t: DefaultTheme) =>
+  t.colors?.tertiaryColor ?? maskedTheme.colors.baseBlue.light02
+const text = (t: DefaultTheme) => t.colors?.textColor ?? maskedTheme.colors.baseBlue.dark20
+const muted = (t: DefaultTheme) => t.colors?.textMuted ?? maskedTheme.colors.baseBlue.light40
+const border = (t: DefaultTheme) => t.colors?.borderColor ?? maskedTheme.colors.baseBlue.light20
 
 export const PreviewImageDiv = styled.div`
   margin-top: ${maskedTheme.spacing.md};
@@ -14,8 +21,8 @@ export const PreviewImageDiv = styled.div`
   img {
     border-radius: ${maskedTheme.radius.md};
     object-fit: cover;
-    border: 2px solid ${maskedTheme.colors.baseBlue.light20};
-    background: ${maskedTheme.colors.baseBlue.light02};
+    border: 2px solid ${({ theme }) => border(theme)};
+    background: ${({ theme }) => accentSoft(theme)};
   }
 `
 
@@ -33,9 +40,9 @@ export const FileTrigger = styled.button`
   gap: 8px;
 
   border-radius: 16px;
-  border: 2px solid ${maskedTheme.colors.baseBlue.light20};
-  color: ${maskedTheme.colors.baseBlue.light40};
-  background-color: ${maskedTheme.colors.baseBlue.dark20};
+  border: 2px solid ${({ theme }) => border(theme)};
+  color: ${({ theme }) => accent(theme)};
+  background-color: ${({ theme }) => accentSoft(theme)};
   font-size: 0.95rem;
   font-weight: 500;
 
@@ -47,13 +54,13 @@ export const FileTrigger = styled.button`
     color 0.2s ease;
 
   &:hover {
-    border-color: ${maskedTheme.colors.baseBlue.base};
-    background: ${maskedTheme.colors.baseBlue.light};
+    border-color: ${({ theme }) => accent(theme)};
+    background: ${({ theme }) => accentSoft(theme)};
   }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px ${maskedTheme.colors.baseBlue.light20};
+    box-shadow: 0 0 0 3px ${({ theme }) => accent(theme)};
   }
 `
 
@@ -66,9 +73,8 @@ export const FileCard = styled.div<{ $dragOver?: boolean }>`
   gap: ${maskedTheme.spacing.sm};
   padding: ${maskedTheme.spacing.md};
   border-radius: ${maskedTheme.radius.lg};
-  border: 2px dashed
-    ${({ $dragOver }) => ($dragOver ? maskedTheme.colors.baseBlue.base : maskedTheme.colors.baseBlue.light20)};
-  background: ${({ $dragOver }) => ($dragOver ? maskedTheme.colors.baseBlue.light40 : maskedTheme.colors.baseBlue.light02)};
+  border: 2px dashed ${({ $dragOver, theme }) => ($dragOver ? accent(theme) : border(theme))};
+  background: ${({ theme }) => accentSoft(theme)};
   transition: ${maskedTheme.transition.default};
 `
 
@@ -79,11 +85,11 @@ export const FileCardPreviewBox = styled.div<{ $aspect?: 'square' | 'wide' }>`
   max-height: ${({ $aspect }) => ($aspect === 'wide' ? '160px' : '200px')};
   border-radius: ${maskedTheme.radius.md};
   overflow: hidden;
-  background-color: ${maskedTheme.colors.baseBlue.light20};
+  background-color: ${({ theme }) => accentSoft(theme)};
   display: flex;
   align-items: center;
   justify-content: center;
-  color: ${maskedTheme.colors.baseBlue.light40};
+  color: ${({ theme }) => muted(theme)};
   font-size: 2rem;
 
   img {
@@ -107,7 +113,7 @@ export const FileCardFileName = styled.span`
   max-width: 100%;
   font-size: ${maskedTheme.fontSize.sm};
   font-weight: 600;
-  color: ${maskedTheme.colors.baseBlue.dark20};
+  color: ${({ theme }) => text(theme)};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -156,5 +162,5 @@ export const FileRemoveButton = styled.button`
 
 export const FileDropHint = styled.span`
   font-size: 0.75rem;
-  color: ${maskedTheme.colors.baseBlue.light40};
+  color: ${({ theme }) => muted(theme)};
 `
