@@ -4,13 +4,29 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
 import { useRovingTabIndex } from '@/hooks/masked-primitives/useRovingTabIndex'
-import { MaskedTabsRoot, TabButton, TabList, TabPanel } from './MaskedTabs.styles'
+import { useDragScroll } from '@/hooks/masked-primitives/useDragScroll'
+import {
+  MaskedTabsRoot,
+  TabButton,
+  TabList,
+  TabListViewport,
+  TabPanel,
+  TabScrollButton
+} from './MaskedTabs.styles'
 import { resolveTabsTokens } from './tabsTokens'
 import type { MaskedTabsProps } from './MaskedTabs.types'
 
 const DICT = {
-  pt: { nav: 'Navegação por abas' },
-  en: { nav: 'Tab navigation' }
+  pt: {
+    nav: 'Navegação por abas',
+    scrollLeft: 'Mostrar abas anteriores',
+    scrollRight: 'Mostrar próximas abas'
+  },
+  en: {
+    nav: 'Tab navigation',
+    scrollLeft: 'Show previous tabs',
+    scrollRight: 'Show next tabs'
+  }
 } as const
 
 /**
@@ -22,6 +38,10 @@ const DICT = {
  * Tab; setas ←/→ (↑/↓ no 'vertical'), Home e End movem entre abas  
  * habilitadas. `activation="manual"` separa foco de seleção. Os painéis  
  * inativos ficam `hidden`; use `lazy` para não renderizar o conteúdo deles.  
+ *
+ * Overflow: quando as abas excedem a largura, `useDragScroll`  
+ * (masked-primitives) habilita drag-to-scroll e expõe  
+ * `canScrollStart`/`canScrollEnd` para os botões de navegação.  
  *
  * `label` nomeia a tablist para leitores de tela; quando omitido, usa o  
  * padrão localizado do MaskedConfigProvider ('Navegação por abas'/'Tab  
@@ -35,6 +55,8 @@ export function MaskedTabs(props: MaskedTabsProps) {
   const config = useMaskedConfig()
   const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
   const baseId = useId()
+  const tabListId = `${baseId}-list`
+
   const {
     variant = 'line',
     items,
@@ -56,6 +78,9 @@ export function MaskedTabs(props: MaskedTabsProps) {
   const selected = value ?? inner
   const vertical = variant === 'vertical'
   const tokenStyle = resolveTabsTokens({ colorTheme, tokens }, theme)
+
+  const { scrollRef, canScrollStart, canScrollEnd, isDragging, scrollByDirection, onPointerDown } =
+    useDragScroll()
 
   function select(id: string) {
     setInner(id)
@@ -104,40 +129,71 @@ export function MaskedTabs(props: MaskedTabsProps) {
       style={{ ...tokenStyle, ...style }}
       {...rest}
     >
-      <TabList
-        role="tablist"
-        aria-label={label ?? dict.nav}
-        aria-orientation={vertical ? 'vertical' : 'horizontal'}
-        $variant={variant}
-        onKeyDown={roving.onKeyDown}
-      >
-        {items.map((item, index) => {
-          const active = item.id === selected
-          return (
-            <TabButton
-              key={item.id}
-              ref={roving.registerItem(index, item.disabled)}
-              type="button"
-              role="tab"
-              id={tabId(item.id)}
-              aria-selected={active}
-              aria-controls={panelId(item.id)}
-              tabIndex={roving.tabIndexFor(index)}
-              disabled={item.disabled}
-              $variant={variant}
-              $active={active}
-              onClick={() => {
-                suppressIndexChange.current = true
-                roving.setActiveIndex(index, false)
-                select(item.id)
-              }}
-            >
-              {item.icon && <span aria-hidden="true">{item.icon}</span>}
-              {item.label}
-            </TabButton>
-          )
-        })}
-      </TabList>
+      <TabListViewport $variant={variant}>
+        {canScrollStart && (
+          <TabScrollButton
+            type="button"
+            $side="left"
+            aria-label={dict.scrollLeft}
+            aria-controls={tabListId}
+            onClick={() => scrollByDirection(-1)}
+          >
+            <span aria-hidden="true">‹</span>
+          </TabScrollButton>
+        )}
+
+        <TabList
+          ref={scrollRef}
+          id={tabListId}
+          role="tablist"
+          aria-label={label ?? dict.nav}
+          aria-orientation={vertical ? 'vertical' : 'horizontal'}
+          data-dragging={isDragging || undefined}
+          $variant={variant}
+          onKeyDown={roving.onKeyDown}
+          onPointerDown={onPointerDown}
+        >
+          {items.map((item, index) => {
+            const active = item.id === selected
+
+            return (
+              <TabButton
+                key={item.id}
+                ref={roving.registerItem(index, item.disabled)}
+                type="button"
+                role="tab"
+                id={tabId(item.id)}
+                aria-selected={active}
+                aria-controls={panelId(item.id)}
+                tabIndex={roving.tabIndexFor(index)}
+                disabled={item.disabled}
+                $variant={variant}
+                $active={active}
+                onClick={() => {
+                  suppressIndexChange.current = true
+                  roving.setActiveIndex(index, false)
+                  select(item.id)
+                }}
+              >
+                {item.icon && <span aria-hidden="true">{item.icon}</span>}
+                {item.label}
+              </TabButton>
+            )
+          })}
+        </TabList>
+
+        {canScrollEnd && (
+          <TabScrollButton
+            type="button"
+            $side="right"
+            aria-label={dict.scrollRight}
+            aria-controls={tabListId}
+            onClick={() => scrollByDirection(1)}
+          >
+            <span aria-hidden="true">›</span>
+          </TabScrollButton>
+        )}
+      </TabListViewport>
       {items.map((item) => {
         const active = item.id === selected
         return (

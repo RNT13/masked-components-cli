@@ -18,3 +18,4 @@ export {
 } from './useRovingTabIndex'
 export { composeRefs } from './composeRefs'
 export { Portal, type PortalProps } from './Portal'
+export * from './useDragScroll'  
