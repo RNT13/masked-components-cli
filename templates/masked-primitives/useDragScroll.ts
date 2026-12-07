@@ -57,12 +57,15 @@ export function useDragScroll(options: UseDragScrollOptions = {}): UseDragScroll
     const el = scrollRef.current
     if (!el) return
     updateOverflow()
-    const observer = new ResizeObserver(updateOverflow)
-    observer.observe(el)
-    for (const child of Array.from(el.children)) observer.observe(child)
+    let observer: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(updateOverflow)
+      observer.observe(el)
+      for (const child of Array.from(el.children)) observer.observe(child)
+    }
     el.addEventListener('scroll', updateOverflow, { passive: true })
     return () => {
-      observer.disconnect()
+      observer?.disconnect()
       el.removeEventListener('scroll', updateOverflow)
     }
   }, [updateOverflow])
