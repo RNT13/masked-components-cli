@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { MaskedPopover } from '../MaskedPopover/MaskedPopover'
 import type {
   MaskedNotificationCenterProps,
@@ -15,6 +15,7 @@ import {
   NcHeader,
   NcItem,
   NcItemBody,
+  NcItemButton,
   NcItemDescription,
   NcItemIcon,
   NcItemTime,
@@ -25,12 +26,7 @@ import {
 } from './MaskedNotificationCenter.styles'
 
 const DEFAULT_TOKENS: Record<string, string> = {
-  '--mc-nc-bg': 'var(--mc-popover-bg, #ffffff)',
-  '--mc-nc-fg': 'var(--mc-popover-fg, #111111)',
-  '--mc-nc-muted': 'var(--mc-popover-muted, #6b7280)',
-  '--mc-nc-border': 'var(--mc-popover-border, #e5e7eb)',
-  '--mc-nc-accent': 'var(--mc-accent, #2563eb)',
-  '--mc-nc-unread-bg': 'var(--mc-surface-hover, #f3f4f6)'
+  '--mc-nc-accent': 'var(--mc-accent, #2563eb)'
 }
 
 function tokenVars(tokens?: MaskedNotificationCenterProps['tokens']): CSSProperties {
@@ -65,35 +61,81 @@ function BellIcon() {
 }
 
 /**
- * NotificationCenter: sino com badge de não-lidas + painel (Popover) com a  
- * lista de notificações. Composição pura — nenhuma lógica de overlay própria.  
+ * NotificationCenter: sino com badge + painel de notificações.
+ * Estado de "lido" é gerenciado internamente — clicar num item marca como
+ * lido, "mark all" e "clear" funcionam sem callbacks. `onChange` notifica
+ * mudanças para quem quiser persistir.
  *
- * @example  
- * <MaskedNotificationCenter  
- *   notifications={[{ id: '1', title: 'Deploy concluído', unread: true }]}  
- *   onMarkAllRead={markAll}  
- *   markAllReadLabel="Marcar todas como lidas"  
- * />  
+ * @example
+ * <MaskedNotificationCenter
+ *   notifications={[{ id: '1', title: 'Deploy concluído', unread: true }]}
+ * />
  */
 export function MaskedNotificationCenter({
   notifications,
   title = 'Notificações',
   emptyMessage = 'Nenhuma notificação',
-  markAllReadLabel,
+  markAllReadLabel = 'Mark all read',
+  clearLabel = 'Clear',
+  onChange,
   onMarkAllRead,
-  clearLabel,
   onClear,
   maxHeight = '320px',
   trigger,
   badgeMax = 9,
   side = 'bottom',
-  align = 'end',
+  align = 'start',
   disabled = false,
   tokens,
   className,
   style
-}: MaskedNotificationCenterProps) {
-  const unreadCount = useMemo(() => notifications.filter((n) => n.unread).length, [notifications])
+}: MaskedNotificationCenterProps & {
+  onMarkAllRead?: () => void
+  onClear?: () => void
+}) {
+  // Estado interno: ids lidos e removidos. A prop é a fonte inicial;
+  // interações atualizam localmente e notificam via onChange.
+  const [readIds, setReadIds] = useState<Set<string>>(new Set())
+  const [removedIds, setRemovedIds] = useState<Set<string>>(new Set())
+
+  const items = useMemo(
+    () =>
+      notifications
+        .filter((n) => !removedIds.has(n.id))
+        .map((n) => ({ ...n, unread: n.unread && !readIds.has(n.id) })),
+    [notifications, readIds, removedIds]
+  )
+
+  const emit = (next: NotificationItem[]) => onChange?.(next)
+
+  const markRead = (item: NotificationItem) => {
+    const nextRead = new Set(readIds).add(item.id)
+    setReadIds(nextRead)
+    item.onClick?.(item)
+    emit(items.map((i) => (i.id === item.id ? { ...i, unread: false } : i)))
+  }
+
+  const markAllRead = () => {
+    setReadIds(new Set(items.map((i) => i.id)))
+    emit(items.map((i) => ({ ...i, unread: false })))
+  }
+
+  const clearAll = () => {
+    setRemovedIds(new Set(items.map((i) => i.id)))
+    emit([])
+  }
+
+  const handleMarkAllRead = () => {
+    markAllRead()
+    onMarkAllRead?.()
+  }
+
+  const handleClear = () => {
+    clearAll()
+    onClear?.()
+  }
+
+  const unreadCount = items.filter((n) => n.unread).length
   const badge = unreadCount > badgeMax ? `${badgeMax}+` : String(unreadCount)
 
   const defaultTrigger = (
@@ -108,31 +150,33 @@ export function MaskedNotificationCenter({
       <NcHeader>
         <span>{title}</span>
         <NcActions>
-          {markAllReadLabel && onMarkAllRead ? (
-            <NcAction type="button" onClick={onMarkAllRead}>
+          {markAllReadLabel ? (
+            <NcAction type="button" onClick={handleMarkAllRead}>
               {markAllReadLabel}
             </NcAction>
           ) : null}
-          {clearLabel && onClear ? (
-            <NcAction type="button" onClick={onClear}>
+          {clearLabel ? (
+            <NcAction type="button" onClick={handleClear}>
               {clearLabel}
             </NcAction>
           ) : null}
         </NcActions>
       </NcHeader>
-      {notifications.length === 0 ? (
+      {items.length === 0 ? (
         <NcEmpty>{emptyMessage}</NcEmpty>
       ) : (
         <NcList style={{ maxHeight }}>
-          {notifications.map((n: NotificationItem) => (
-            <NcItem key={n.id} $unread={n.unread} $clickable={!!n.onClick} onClick={n.onClick}>
+          {items.map((n) => (
+            <NcItem key={n.id} $unread={n.unread}>
               {n.unread ? <NcDot aria-hidden /> : null}
               {n.icon ? <NcItemIcon aria-hidden>{n.icon}</NcItemIcon> : null}
-              <NcItemBody>
-                <NcItemTitle>{n.title}</NcItemTitle>
-                {n.description ? <NcItemDescription>{n.description}</NcItemDescription> : null}
-              </NcItemBody>
-              {n.time ? <NcItemTime>{n.time}</NcItemTime> : null}
+              <NcItemButton type="button" onClick={() => markRead(n)}>
+                <NcItemBody>
+                  <NcItemTitle $unread={n.unread}>{n.title}</NcItemTitle>
+                  {n.description ? <NcItemDescription>{n.description}</NcItemDescription> : null}
+                </NcItemBody>
+                {n.time ? <NcItemTime>{n.time}</NcItemTime> : null}
+              </NcItemButton>
             </NcItem>
           ))}
         </NcList>

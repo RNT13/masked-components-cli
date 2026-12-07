@@ -20,7 +20,13 @@ export function useInterval(callback: () => void, delay: number | null): void {
 
   useEffect(() => {
     if (delay === null) return
-    const id = setInterval(() => callbackRef.current(), delay)
+    const id = setInterval(() => {
+      // Guard: se o ambiente foi desmontado sem cleanup do React
+      // (ex.: teardown do jsdom com timer pendente), não dispara
+      // setState num componente morto.
+      if (typeof window === 'undefined') return
+      callbackRef.current()
+    }, delay)
     return () => clearInterval(id)
   }, [delay])
 }

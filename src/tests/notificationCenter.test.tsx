@@ -21,21 +21,26 @@ describe('MaskedNotificationCenter', () => {
     expect(screen.getByText('Novo comentário')).toBeTruthy()
   })
 
-  it('onClick da notificação dispara; ações de header funcionam', () => {
+  it('clique marca como lida; ações de header funcionam', () => {
     const onItem = vi.fn()
     const onMarkAll = vi.fn()
     render(
       <MaskedNotificationCenter
-        notifications={[{ id: '1', title: 'X', onClick: onItem }]}
+        notifications={[
+          { id: '1', title: 'X', unread: true, onClick: onItem },
+          { id: '2', title: 'Y', unread: true }
+        ]}
         markAllReadLabel="Marcar lidas"
         onMarkAllRead={onMarkAll}
       />
     )
     fireEvent.click(screen.getByRole('button', { name: 'Notificações' }))
+    expect(screen.getByText('2')).toBeTruthy() // badge com 2 não-lidas
     fireEvent.click(screen.getByText('X'))
     expect(onItem).toHaveBeenCalledTimes(1)
     fireEvent.click(screen.getByText('Marcar lidas'))
-    expect(onMarkAll).toHaveBeenCalledTimes(1)
+    expect(onMarkAll).toHaveBeenCalledTimes(1) // side-effect opcional
+    expect(screen.queryByText('2')).toBeNull() // badge zerou — estado interno funcionou
   })
 
   it('lista vazia mostra emptyMessage e sem badge', () => {
