@@ -8,6 +8,7 @@ export interface ComboboxTokenOverrides {
   accent?: string
   border?: string
   muted?: string
+  bg?: string
 }
 
 export interface ResolveComboboxTokensInput {
@@ -31,7 +32,8 @@ export function resolveComboboxTokens(
     {
       accent: solid ? solid.accent : semantic.accent,
       border: solid ? solid.border : semantic.border,
-      muted: solid ? solid.muted : semantic.muted
+      muted: solid ? solid.muted : semantic.muted,
+      bg: semantic.surface
     },
     input.tokens
   )

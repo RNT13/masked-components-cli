@@ -83,7 +83,7 @@ export const ComboboxClear = styled.button`
 
 export const ComboboxChevron = styled.span<{ $open: boolean }>`
   color: var(--mc-combobox-muted);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   transition: transform 120ms ease;
   transform: ${({ $open }) => ($open ? 'rotate(180deg)' : 'none')};
 `
