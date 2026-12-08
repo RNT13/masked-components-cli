@@ -63,7 +63,7 @@ export function MaskedModal({
 }: MaskedModalProps) {
   const theme = useMaskedTheme()
   const config = useMaskedConfig()
-  const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
+  const dict = DICT[(config?.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
 
   const isAlert = variant === 'alert'
   const resolvedCloseOnOverlay = closeOnOverlay ?? !isAlert

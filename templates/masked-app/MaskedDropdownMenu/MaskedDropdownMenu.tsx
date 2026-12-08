@@ -145,15 +145,6 @@ export function MaskedDropdownMenu({
 
   const tokenStyle = resolveMenuTokens({ colorTheme, tokens }, theme)
 
-  /* Índice de navegação por posição: separadores recebem -1. */
-  const indexByPosition = items.map((entry, position) =>
-    isSeparator(entry)
-      ? -1
-      : items
-        .slice(0, position)
-        .filter((previousEntry) => !isSeparator(previousEntry)).length
-  )
-
   return (
     <MenuRoot
       ref={rootRef}
@@ -196,19 +187,18 @@ export function MaskedDropdownMenu({
             if (isSeparator(entry)) {
               return <MenuSeparatorLine key={`sep-${i}`} role="separator" />
             }
-            const idx = indexByPosition[i]
             return (
               <MenuItemButton
                 key={entry.id}
                 ref={(el) => {
-                  itemRefs.current[idx] = el
+                  itemRefs.current[i] = el
                 }}
                 role="menuitem"
                 tabIndex={-1}
                 disabled={entry.disabled}
                 $danger={entry.danger}
-                data-highlighted={highlighted === idx ? '' : undefined}
-                onMouseEnter={() => !entry.disabled && setHighlighted(idx)}
+                data-highlighted={highlighted === i ? '' : undefined}
+                onMouseEnter={() => !entry.disabled && setHighlighted(i)}
                 onClick={() => {
                   entry.onSelect?.()
                   setOpen(false)

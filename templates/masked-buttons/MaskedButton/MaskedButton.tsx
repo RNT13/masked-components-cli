@@ -70,7 +70,7 @@ export function MaskedButton(props: ButtonProps) {
   const config = useMaskedConfig()
   const resolvedLinkComponent = linkComponent ?? config.linkComponent
 
-  const resolvedVariant = variant ?? $variant
+  const resolvedVariant = variant ?? $variant ?? 'default'
   const resolvedState: ButtonState = disabled ? 'disabled' : (state ?? 'default')
 
   const internal = {
