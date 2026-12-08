@@ -19,6 +19,19 @@
 - `continuousGlow`, `continuousJumpRotate`, `continuousShakeX` e `continuousRocketLaunch`: aliases das versões one-shot equivalentes (nomes antigos continuam funcionando).
 - `controlledColapse` e `revealFadeOutDown`: mantidos como aliases deprecated.
 
+### Fixed
+
+- `MaskedButton`: variant desconhecida ou omitida agora cai na variante padrão, em vez de retornar `null` e deixar o botão invisível.
+- `MaskedDropdownMenu`: navegação por setas agora usa a posição na lista para o índice de highlight, consistente com `navModel`/`itemRefs`.
+- `MaskedNotificationCenter`: estado de leitura gerenciado internamente (clique marca como lida; "mark all"/"clear" funcionam sem callbacks); trigger com chip visível em qualquer tema; itens clicáveis com `<button>` interno; contraste do painel derivado de `currentColor`.
+- `MaskedTabs`: scroll horizontal com botões `‹`/`›`, drag-to-scroll e detecção de overflow extraídos para o novo hook `useDragScroll` em `masked-primitives`; `overflow-y` escondido no `TabList`.
+- `MaskedAnimation`: prop `inline` para uso em slots de texto (`title`/`description` de `MaskedSection`/`MaskedHero`/`MaskedFooter`) sem gerar `<div>` dentro de `<p>`/`<h*>` e causar hydration mismatch.
+- `MaskedDrawer`: `visibility`/`pointer-events` agora são controlados pelo estado aberto.
+- `MaskedCombobox`: popup agora tem `bg` sólido (antes era transparente) e chevron maior.
+- `MaskedInput` (variant `file`): trigger agora usa o accent do tema em vez de `baseBlue` fixo.
+- `MaskedCards` (`FeatureCard`): agora renderiza `children`.
+- `useInterval`: guard de teardown impede disparar callback após o ambiente de teste ser desmontado.
+
 ## Unreleased
 
 ### Added
