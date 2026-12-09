@@ -21,9 +21,12 @@ const disabledStyles = css`
 `
 
 const activeStyles = css`
-  color: var(--mc-btn-fg-active, ${({ theme }) => theme.colors.baseBlue.light20});
-  background-color: var(--mc-btn-bg-active, ${({ theme }) => theme.colors.baseBlue.dark02});
-  border: 2px solid var(--mc-btn-border-active, ${({ theme }) => theme.colors.baseBlue.base});
+  color: var(--mc-btn-soft-fg-hover, var(--mc-btn-fg-active, ${({ theme }) => theme.colors.accentColor}));
+  background-color: var(
+    --mc-btn-soft-bg-active,
+    var(--mc-btn-bg-active, color-mix(in srgb, ${({ theme }) => theme.colors.accentColor} 32%, transparent))
+  );
+  border: 2px solid var(--mc-btn-border-active, ${({ theme }) => theme.colors.accentColor});
 `
 
 const errorStyles = css`
@@ -45,17 +48,21 @@ export const SoftButtonWrapper = styled.div<props>`
 `
 
 export const SoftButtonContainer = styled(BaseButton)<props>`
-  color: var(--mc-btn-fg, ${({ theme }) => theme.colors.baseBlue.light20});
-  background-color: var(--mc-btn-bg, ${({ theme }) => theme.colors.baseBlue.dark02});
-  border: 2px solid transparent;
+  color: var(--mc-btn-soft-fg, var(--mc-btn-fg, ${({ theme }) => theme.colors.accentColor}));
+  background-color: var(--mc-btn-soft-bg, var(--mc-btn-bg, color-mix(in srgb, ${({ theme }) => theme.colors.accentColor} 14%, transparent)));
+  border: 2px solid var(--mc-btn-soft-border, color-mix(in srgb, ${({ theme }) => theme.colors.accentColor} 30%, transparent));
 
   &:hover {
-    background-color: var(--mc-btn-bg-hover, ${({ theme }) => theme.colors.baseBlue.dark08});
-    color: var(--mc-btn-fg-hover, ${({ theme }) => theme.colors.baseBlue.light30});
-    border-color: var(--mc-btn-border-hover, ${({ theme }) => theme.colors.baseBlue.dark08});
+    background-color: var(
+      --mc-btn-soft-bg-hover,
+      var(--mc-btn-bg-hover, color-mix(in srgb, ${({ theme }) => theme.colors.accentColor} 24%, transparent))
+    );
+    color: var(--mc-btn-soft-fg-hover, var(--mc-btn-fg-hover, ${({ theme }) => theme.colors.accentColor}));
+    border-color: var(--mc-btn-soft-border, color-mix(in srgb, ${({ theme }) => theme.colors.accentColor} 45%, transparent));
+    filter: brightness(1.1);
   }
 
   ${({ $isActive }) => $isActive && activeStyles}
-  ${({ $isError }) => $isError && errorStyles}  
+  ${({ $isError }) => $isError && errorStyles}
   ${({ $isDisabled }) => $isDisabled && disabledStyles}
 `

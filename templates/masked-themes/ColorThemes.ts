@@ -1,21 +1,21 @@
-/* =========================================    
-   COLOR THEME REGISTRY (compartilhado)    
-    
-   Um ColorTheme fornece o conjunto de cores de um tema    
-   de cor (ex.: "ruby", "lilac", "light", "dark"). Cada componente    
-   deriva seus tokens --mc-<componente>-* a partir desses    
-   valores — o registro é único, a derivação é por componente.    
-    
-   Dois tipos de tema na MESMA prop colorTheme:    
-   - gerados da paleta: qualquer chave de BaseColors (ex.: "baseRose", "baseLilac")    
-   - presets manuais: registrados via registerColorTheme (ex.: "light", "dark")    
+/* =========================================
+   COLOR THEME REGISTRY (compartilhado)
+
+   Um ColorTheme fornece o conjunto de cores de um tema
+   de cor (ex.: "ruby", "lilac", "light", "dark"). Cada componente
+   deriva seus tokens --mc-<componente>-* a partir desses
+   valores — o registro é único, a derivação é por componente.
+
+   Dois tipos de tema na MESMA prop colorTheme:
+   - gerados da paleta: qualquer chave de BaseColors (ex.: "baseRose", "baseLilac")
+   - presets manuais: registrados via registerColorTheme (ex.: "light", "dark")
 ========================================= */
 import { DefaultTheme } from 'styled-components'
-import { BaseColors, ColorVariants } from './types/MaskedTheme.types'  
+import { BaseColors, ColorVariants } from './types/MaskedTheme.types'
 
 /**
- * Valores de cor que um colorTheme expõe para os componentes.  
- * Campos opcionais: componentes caem nos defaults quando ausentes.  
+ * Valores de cor que um colorTheme expõe para os componentes.
+ * Campos opcionais: componentes caem nos defaults quando ausentes.
  */
 export interface ColorThemeValues {
   /** Cor principal (fundo/acento). */
@@ -23,10 +23,14 @@ export interface ColorThemeValues {
   /** Variações claras/escuras da cor principal. */
   light08?: string
   light20?: string
+  light30?: string
   light40?: string
   light50?: string
   dark08?: string
   dark20?: string
+  dark30?: string
+  dark40?: string
+  dark50?: string
   /** Texto sobre a cor principal (quando o tema define). */
   onBase?: string
   /** Brilho/glow para efeitos (ring, neon, shadow de active). */
@@ -49,16 +53,16 @@ const COLOR_THEME_ALIASES: Record<string, PaletteColorName> = {
 const registry = new Map<string, ColorThemeValues>()
 
 /**
- * Registra um preset de colorTheme (valores escritos à mão).  
- * Use para temas próprios ou presets como "light"/"dark".  
+ * Registra um preset de colorTheme (valores escritos à mão).
+ * Use para temas próprios ou presets como "light"/"dark".
  *
- * @example  
- * registerColorTheme('my-brand', {  
- *   base: '#7c3aed',  
- *   light40: '#c4b5fd',  
- *   dark20: '#4c1d95',  
- *   glow: 'rgba(124, 58, 237, 0.5)',  
- * })  
+ * @example
+ * registerColorTheme('my-brand', {
+ *   base: '#7c3aed',
+ *   light40: '#c4b5fd',
+ *   dark20: '#4c1d95',
+ *   glow: 'rgba(124, 58, 237, 0.5)',
+ * })
  */
 export function registerColorTheme(name: string, values: ColorThemeValues): void {
   registry.set(name, values)
@@ -73,23 +77,20 @@ export function listColorThemes(): string[] {
 }
 
 /**
- * Resolve um colorTheme para seus valores de cor.  
+ * Resolve um colorTheme para seus valores de cor.
  *
- * Ordem de resolução:  
- * 1. preset registrado (registerColorTheme) — inclui "light"/"dark"  
- * 2. alias curto ("ruby" -> baseRose, "lilac" -> baseLilac)  
- * 3. chave da paleta do tema ativo (ex.: "baseBlue", "baseLilac")  
- * 4. undefined -> componente usa seu tema default  
+ * Ordem de resolução:
+ * 1. preset registrado (registerColorTheme) — inclui "light"/"dark"
+ * 2. alias curto ("ruby" -> baseRose, "lilac" -> baseLilac)
+ * 3. chave da paleta do tema ativo (ex.: "baseBlue", "baseLilac")
+ * 4. undefined -> componente usa seu tema default
  *
- * @example resolveColorTheme('lilac', theme)   // valores de baseLilac  
- * @example resolveColorTheme('ruby', theme)    // valores de baseRose  
- * @example resolveColorTheme('light', theme)   // preset manual  
- * @example resolveColorTheme(undefined, theme) // undefined  
+ * @example resolveColorTheme('lilac', theme)   // valores de baseLilac
+ * @example resolveColorTheme('ruby', theme)    // valores de baseRose
+ * @example resolveColorTheme('light', theme)   // preset manual
+ * @example resolveColorTheme(undefined, theme) // undefined
  */
-export function resolveColorTheme(
-  colorTheme: ColorThemeName | undefined,
-  theme: DefaultTheme
-): ColorThemeValues | undefined {
+export function resolveColorTheme(colorTheme: ColorThemeName | undefined, theme: DefaultTheme): ColorThemeValues | undefined {
   if (!colorTheme) return undefined
 
   const preset = registry.get(colorTheme)
@@ -119,9 +120,9 @@ export function resolveColorTheme(
 /* ---------- presets embutidos ---------- */
 
 /**
- * Preset "light": superfície branca para uso sobre fundos escuros  
- * (valores equivalentes ao ex-$theme="light" do Zandry; refinados  
- * por componente no PASSO 4 quando cada variante for materializada).  
+ * Preset "light": superfície branca para uso sobre fundos escuros
+ * (valores equivalentes ao ex-$theme="light" do Zandry; refinados
+ * por componente no PASSO 4 quando cada variante for materializada).
  */
 registerColorTheme('light', {
   base: '#ffffff',
@@ -132,7 +133,7 @@ registerColorTheme('light', {
 })
 
 /**
- * Preset "dark": superfície escura para uso sobre fundos claros.  
+ * Preset "dark": superfície escura para uso sobre fundos claros.
  */
 registerColorTheme('dark', {
   base: '#1a1d26',
