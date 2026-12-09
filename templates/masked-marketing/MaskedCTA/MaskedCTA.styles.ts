@@ -13,7 +13,7 @@ export const MaskedCTARoot = styled.section`
   }
 `
 
-export const CTABox = styled.div<MaskedCTAInternalProps>`
+export const CTABox = styled.div<Pick<MaskedCTAInternalProps, '$variant'>>`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -72,16 +72,56 @@ export const CTADescription = styled.p`
   line-height: ${maskedTheme.lineHeight.relaxed};
 `
 
-export const CTAActions = styled.div`
+const alignMap: Record<string, string> = {
+  start: 'flex-start',
+  center: 'center',
+  end: 'flex-end',
+  stretch: 'stretch'
+}
+
+export const CTAActions = styled.div<Pick<MaskedCTAInternalProps, '$actionsLayout' | '$actionsAlign'>>`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: ${({ $actionsAlign }) => alignMap[$actionsAlign]};
   gap: ${maskedTheme.spacing.sm};
+
+  ${({ $actionsAlign }) =>
+    $actionsAlign === 'stretch' &&
+    css`
+      width: 100%;
+
+      & > * {
+        flex: 1 1 auto;
+      }
+    `}
+
+  ${({ $actionsLayout }) =>
+    $actionsLayout === 'column' &&
+    css`
+      flex-direction: column;
+      align-items: center;
+    `}
+
+  ${({ $actionsLayout }) =>
+    $actionsLayout === 'grid' &&
+    css`
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      width: 100%;
+      max-width: 40rem;
+    `}
 
   ${media.mobile} {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
+
+    ${({ $actionsLayout }) =>
+      $actionsLayout === 'grid' &&
+      css`
+        display: grid;
+        grid-template-columns: 1fr;
+      `}
   }
 `

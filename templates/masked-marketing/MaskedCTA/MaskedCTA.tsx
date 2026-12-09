@@ -28,6 +28,8 @@ export function MaskedCTA(props: MaskedCTAProps) {
     headingLevel = 2,
     description,
     actions,
+    actionsLayout = 'row',
+    actionsAlign = 'center',
     colorTheme,
     tokens,
     className,
@@ -44,7 +46,11 @@ export function MaskedCTA(props: MaskedCTAProps) {
           <CTATitle as={`h${headingLevel}` as 'h2'}>{title}</CTATitle>
           {description && <CTADescription>{description}</CTADescription>}
         </CTAText>
-        {actions && <CTAActions>{actions}</CTAActions>}
+        {actions && (
+          <CTAActions $actionsLayout={actionsLayout} $actionsAlign={actionsAlign}>
+            {actions}
+          </CTAActions>
+        )}
       </CTABox>
     </MaskedCTARoot>
   )

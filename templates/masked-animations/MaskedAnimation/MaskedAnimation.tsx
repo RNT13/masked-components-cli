@@ -202,7 +202,7 @@ export function MaskedAnimation({
   const scroll = useScrollTrigger(threshold, once)
   const animationCSS = animationRegistry[animation as keyof typeof animationRegistry]
 
-  const resolvedStaggerSelector =
+  const resolvedSelector =
     staggerSelector ?? STAGGER_TARGETS[staggerTarget ?? 'children']
 
   let active = false
@@ -244,7 +244,7 @@ export function MaskedAnimation({
       $isOn={active}
       $isControlled={isStateAnimation}
       $stagger={stagger}
-      $staggerSelector={resolvedStaggerSelector}
+      $staggerSelector={resolvedSelector}
       $staggerMax={staggerMax}
       $respectReducedMotion={respectReducedMotion}
     >
