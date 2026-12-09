@@ -86,21 +86,29 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
     onChange: onOpenChange
   })
   const [query, setQuery] = useState('')
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(() => Math.max(0, firstEnabled(items)))
+  const [previousOpen, setPreviousOpen] = useState(open)
   const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
   const tokenStyle = resolveCommandPaletteTokens({ colorTheme, tokens }, theme)
 
-  const groups = useMemo(() => groupCommands(filterCommands(items, query)), [items, query])
-  const flat = useMemo(() => groups.flatMap((g) => g.items), [groups])
-  const optionId = (index: number) => `${listId}-option-${index}`
-
-  /* abrir: busca limpa e primeiro item habilitado ativo */
-  useEffect(() => {
+  if (open !== previousOpen) {
+    setPreviousOpen(open)
     if (open) {
       setQuery('')
       setActive(Math.max(0, firstEnabled(items)))
     }
-  }, [open])
+  }
+
+  const groups = useMemo(() => groupCommands(filterCommands(items, query)), [items, query])
+  const flat = useMemo(() => groups.flatMap((g) => g.items), [groups])
+  const groupOffsets = useMemo(
+    () =>
+      groups.map((_, index) =>
+        groups.slice(0, index).reduce((offset, group) => offset + group.items.length, 0)
+      ),
+    [groups]
+  )
+  const optionId = (index: number) => `${listId}-option-${index}`
 
   /* atalho global Ctrl/⌘ + tecla */
   useHotkey(hotkey === false ? null : `mod+${hotkey}`, () => setOpen(!open))
@@ -140,7 +148,6 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
   }
 
   const activeItem = flat[active]
-  let counter = -1
 
   return (
     <MaskedPopup
@@ -178,9 +185,8 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
           <div id={listId} role="listbox" aria-label={dict.input}>
             {groups.map((group, groupIndex) => {
               const titleId = `${listId}-group-${groupIndex}`
-              const options = group.items.map((item) => {
-                counter += 1
-                const index = counter
+              const options = group.items.map((item, itemIndex) => {
+                const index = groupOffsets[groupIndex] + itemIndex
                 return (
                   <Option
                     key={item.id}

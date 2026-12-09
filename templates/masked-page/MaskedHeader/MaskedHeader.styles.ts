@@ -29,7 +29,7 @@ export const HeaderBar = styled.div<Pick<MaskedHeaderInternalProps, '$contained'
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: ${maskedTheme.spacing.lg};
+  gap: ${maskedTheme.spacing.md};
   min-height: var(--mc-header-height, 64px);
   width: 100%;
   padding-inline: ${maskedTheme.spacing.lg};
@@ -37,7 +37,7 @@ export const HeaderBar = styled.div<Pick<MaskedHeaderInternalProps, '$contained'
   ${({ $contained }) =>
     $contained &&
     css`
-      max-width: 1120px;
+      max-width: var(--mc-header-max-width, 1120px);
       margin-inline: auto;
     `}
 
@@ -54,24 +54,70 @@ export const HeaderBrand = styled.div`
 `
 
 /** Navegação e ações do desktop: somem abaixo do breakpoint do menu. */
-export const HeaderNav = styled.nav<Pick<MaskedHeaderInternalProps, '$breakpoint'>>`
+export const HeaderNav = styled.nav<Pick<MaskedHeaderInternalProps, '$breakpoint' | '$navAlign'>>`
   display: flex;
-  flex: 1;
+  flex: none;
   align-items: center;
   gap: ${maskedTheme.spacing.md};
-  min-width: 0;
+
+  ${({ $navAlign }) =>
+    $navAlign === 'center' &&
+    css`
+      margin-inline: auto;
+    `}
 
   ${({ $breakpoint }) => media[$breakpoint]} {
     display: none;
   }
 `
 
+/** Empurra busca + actions para a direita e absorve o espaço livre. */
+export const HeaderSpacer = styled.div`
+  flex: 1;
+  min-width: 0;
+`
+
+/** Slot de busca inline (entre nav e actions). */
+export const HeaderSearch = styled.div<Pick<MaskedHeaderInternalProps, '$breakpoint'>>`
+  flex: 0 1 var(--mc-header-search-width, 16rem);
+  min-width: 9rem;
+
+  ${({ $breakpoint }) => media[$breakpoint]} {
+    display: none;
+  }
+`
+
+/** Segunda linha da barra, quando searchRow=true. */
+export const HeaderSearchRow = styled.div<Pick<MaskedHeaderInternalProps, '$breakpoint' | '$contained'>>`
+  box-sizing: border-box;
+  width: 100%;
+  padding: ${maskedTheme.spacing.sm} ${maskedTheme.spacing.lg} ${maskedTheme.spacing.md};
+  border-top: 1px solid var(--mc-header-border-color, ${maskedTheme.colors.baseGray.light40});
+
+  ${({ $contained }) =>
+    $contained &&
+    css`
+      > * {
+        max-width: var(--mc-header-max-width, 1120px);
+        margin-inline: auto;
+      }
+    `}
+
+  ${({ $breakpoint }) => media[$breakpoint]} {
+    display: none;
+  }
+`
+
+/** Busca dentro do painel mobile. */
+export const MenuSearch = styled.div`
+  margin-bottom: ${maskedTheme.spacing.sm};
+`
+
 export const HeaderActions = styled.div<Pick<MaskedHeaderInternalProps, '$breakpoint'>>`
   display: flex;
-  align-items: center;
   flex: none;
+  align-items: center;
   gap: ${maskedTheme.spacing.sm};
-  margin-inline-start: auto;
 
   ${({ $breakpoint }) => media[$breakpoint]} {
     display: none;
@@ -91,19 +137,17 @@ export const NavList = styled.ul<{ $vertical?: boolean }>`
 export const NavLinkItem = styled.a<{ $active?: boolean; $menu?: boolean }>`
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: ${maskedTheme.spacing.xs} ${maskedTheme.spacing.md};
+  min-height: 35px;
+  padding: ${maskedTheme.spacing['2xs']} ${maskedTheme.spacing.md};
   border-radius: ${maskedTheme.radius.sm};
   color: ${({ $menu }) => ($menu ? 'var(--mc-header-menu-fg, inherit)' : 'inherit')};
-  font-size: ${maskedTheme.fontSize.md};
-  font-weight: ${({ $active }) =>
-    $active ? maskedTheme.fontWeight.semibold : maskedTheme.fontWeight.medium};
+  font-size: ${maskedTheme.fontSize.sm};
+  font-weight: ${({ $active }) => ($active ? maskedTheme.fontWeight.semibold : maskedTheme.fontWeight.medium)};
   text-decoration: none;
-  background: ${({ $active }) =>
-    $active ? 'color-mix(in srgb, currentColor 14%, transparent)' : 'transparent'};
+  background: ${({ $active }) => ($active ? 'color-mix(in srgb, currentColor 14%, transparent)' : 'transparent')};
 
   &:hover {
-    background: color-mix(in srgb, currentColor 10%, transparent);
+    background: color-mix(in srgb, currentColor 20%, transparent);
   }
 
   &:focus-visible {
@@ -170,7 +214,7 @@ export const MenuPanel = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: ${maskedTheme.spacing.lg};
+  gap: ${maskedTheme.spacing.sm};
   height: 100%;
   padding: ${maskedTheme.spacing.md};
   color: var(--mc-header-menu-fg, inherit);

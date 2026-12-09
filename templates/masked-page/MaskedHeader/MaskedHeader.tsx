@@ -9,12 +9,16 @@ import {
   HeaderBar,
   HeaderBrand,
   HeaderNav,
+  HeaderSearch,
+  HeaderSearchRow,
+  HeaderSpacer,
   MaskedHeaderRoot,
   MenuActions,
   MenuButton,
   MenuCloseButton,
   MenuPanel,
   MenuPanelTop,
+  MenuSearch,
   NavLinkItem,
   NavList
 } from './MaskedHeader.styles'
@@ -68,6 +72,10 @@ export function MaskedHeader(props: MaskedHeaderProps) {
     brand,
     links,
     actions,
+    search,
+    searchRow = false,
+    mobileActions,
+    navAlign = 'start',
     menuBreakpoint = 'tablet',
     navLabel,
     contained = true,
@@ -112,10 +120,14 @@ export function MaskedHeader(props: MaskedHeaderProps) {
         {brand && <HeaderBrand>{brand}</HeaderBrand>}
 
         {hasLinks && (
-          <HeaderNav $breakpoint={menuBreakpoint} aria-label={label}>
+          <HeaderNav $breakpoint={menuBreakpoint} $navAlign={navAlign} aria-label={label}>
             <NavList>{renderLinks(false)}</NavList>
           </HeaderNav>
         )}
+
+        <HeaderSpacer aria-hidden />
+
+        {search && !searchRow && <HeaderSearch $breakpoint={menuBreakpoint}>{search}</HeaderSearch>}
 
         {actions && <HeaderActions $breakpoint={menuBreakpoint}>{actions}</HeaderActions>}
 
@@ -132,6 +144,12 @@ export function MaskedHeader(props: MaskedHeaderProps) {
           </MenuButton>
         )}
       </HeaderBar>
+
+      {search && searchRow && (
+        <HeaderSearchRow $breakpoint={menuBreakpoint} $contained={contained}>
+          {search}
+        </HeaderSearchRow>
+      )}
 
       {hasMenu && (
         <MaskedDrawer
@@ -153,12 +171,13 @@ export function MaskedHeader(props: MaskedHeaderProps) {
                 <MenuIcon open />
               </MenuCloseButton>
             </MenuPanelTop>
+            {search && <MenuSearch>{search}</MenuSearch>}
             {hasLinks && (
               <nav aria-label={label}>
                 <NavList $vertical>{renderLinks(true)}</NavList>
               </nav>
             )}
-            {actions && <MenuActions>{actions}</MenuActions>}
+            {(mobileActions ?? actions) && <MenuActions>{mobileActions ?? actions}</MenuActions>}
           </MenuPanel>
         </MaskedDrawer>
       )}

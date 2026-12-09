@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components'
 import { maskedTheme, media } from '@/styles/MaskedThemes/MaskedThemes'
-import type { MaskedShellInternalProps } from './MaskedShell.types'
+import type { MaskedShellInternalProps, ShellHeaderSlotProps } from './MaskedShell.types'
 
 /**
  * Estrutura da página por grid areas. O mobile empilha tudo em uma coluna;
@@ -66,9 +66,17 @@ export const MaskedShellRoot = styled.div<MaskedShellInternalProps>`
     `}
 `
 
-export const ShellHeaderSlot = styled.div`
+export const ShellHeaderSlot = styled.div<ShellHeaderSlotProps>`
   grid-area: header;
   min-width: 0;
+
+  ${({ $stickyHeader }) =>
+    $stickyHeader &&
+    css`
+      position: sticky;
+      top: 0;
+      z-index: ${maskedTheme.zIndex.sticky};
+    `}
 `
 
 export const ShellSidebarSlot = styled.div<MaskedShellInternalProps>`

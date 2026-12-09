@@ -15,6 +15,8 @@ export type HeaderLink = {
   active?: boolean
 }
 
+export type HeaderNavAlign = 'start' | 'center'
+
 /** Props próprias do MaskedHeader (API pública). */
 export type MaskedHeaderBaseProps = {
   /** Elemento renderizado (polimorfismo). Default 'header'. */
@@ -38,6 +40,14 @@ export type MaskedHeaderBaseProps = {
   tokens?: HeaderTokenOverrides
   className?: string
   style?: CSSProperties
+  /** Slot dedicado de busca. Desktop: entre nav e actions; mobile: dentro do menu. */
+  search?: ReactNode
+  /** Renderiza a busca numa segunda linha full-width abaixo da barra. Default false. */
+  searchRow?: boolean
+  /** Ações exibidas apenas dentro do menu mobile (substitui `actions` no painel). */
+  mobileActions?: ReactNode
+  /** Alinhamento da navegação desktop. Default 'start'. */
+  navAlign?: HeaderNavAlign
 }
 
 /** Props transient internas (styled-components) — nunca API pública. */
@@ -45,7 +55,7 @@ export type MaskedHeaderInternalProps = {
   $variant: HeaderVariant
   $breakpoint: HeaderMenuBreakpoint
   $contained: boolean
+  $navAlign: HeaderNavAlign
 }
 
-export type MaskedHeaderProps = MaskedHeaderBaseProps &
-  Omit<HTMLAttributes<HTMLElement>, keyof MaskedHeaderBaseProps | 'style' | 'children'>
+export type MaskedHeaderProps = MaskedHeaderBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof MaskedHeaderBaseProps | 'style' | 'children'>

@@ -18,6 +18,13 @@ export type MaskedShellBaseProps = {
   variant?: ShellVariant
   /** Slot do topo (normalmente <MaskedHeader />). */
   header?: ReactNode
+  /**
+   * Fixa o slot do header no topo durante o scroll.
+   * Útil quando o header interno não é sticky por conta própria
+   * (ou para garantir o sticky independente do filho).
+   * Default: false.
+   */
+  stickyHeader?: boolean
   /** Slot lateral (normalmente <MaskedSidebar />; no variant 'split', o painel visual). */
   sidebar?: ReactNode
   /** Slot do rodapé (normalmente <MaskedFooter />). */
@@ -41,5 +48,9 @@ export type MaskedShellInternalProps = {
   $variant: ShellVariant
 }
 
-export type MaskedShellProps = MaskedShellBaseProps &
-  Omit<HTMLAttributes<HTMLElement>, keyof MaskedShellBaseProps | 'style'>
+/** Props transient do slot de header. */
+export type ShellHeaderSlotProps = {
+  $stickyHeader: boolean
+}
+
+export type MaskedShellProps = MaskedShellBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof MaskedShellBaseProps | 'style'>
