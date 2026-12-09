@@ -136,7 +136,7 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
           }
 
           return (
-            <li key={item.id}>
+            <li key={item.id} data-mc-item>
               {item.href && !item.disabled ? (
                 <ItemLink as={config.linkComponent} href={item.href} {...common}>
                   {content}

@@ -220,6 +220,7 @@ export function SelectInput(props: Props) {
                 }}
                 role="option"
                 aria-selected={option.value === current}
+                data-mc-item
                 data-active={index === activeIndex}
                 onMouseEnter={() => setActiveIndex(index)}
                 /* evita perder o foco do trigger antes do clique */

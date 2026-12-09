@@ -97,7 +97,7 @@ export function MaskedHeader(props: MaskedHeaderProps) {
 
   const renderLinks = (menu: boolean) =>
     links?.map((link: HeaderLink) => (
-      <li key={`${link.href}-${link.label}`}>
+      <li key={`${link.href}-${link.label}`} data-mc-item>
         <NavLinkItem
           as={config.linkComponent}
           href={link.href}

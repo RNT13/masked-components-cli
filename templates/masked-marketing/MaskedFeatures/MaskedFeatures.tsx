@@ -55,7 +55,7 @@ export function MaskedFeatures(props: MaskedFeaturesProps) {
         style={tokenStyle}
       >
         {items.map((item) => (
-          <FeatureItemEl key={item.id ?? item.title} $variant={variant}>
+          <FeatureItemEl key={item.id ?? item.title} $variant={variant} data-mc-item>
             {item.icon && <FeatureIcon aria-hidden="true">{item.icon}</FeatureIcon>}
             <FeatureBody>
               <FeatureTitle as={`h${level}` as 'h3'}>{item.title}</FeatureTitle>

@@ -94,6 +94,7 @@ export function MaskedRating(props: MaskedRatingProps) {
               $variant={variant}
               $size={size}
               $filled={filled}
+              data-mc-item
               aria-hidden="true"
             >
               {glyphOf(n, filled)}
@@ -121,6 +122,7 @@ export function MaskedRating(props: MaskedRatingProps) {
             $variant={variant}
             $size={size}
             $interactive
+            data-mc-item
             onMouseEnter={() => setHover(n)}
           >
             <RatingRadio

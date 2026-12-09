@@ -211,6 +211,7 @@ export function MaskedCombobox({
                   key={item.id}
                   id={`${listboxId}-opt-${i}`}
                   role="option"
+                  data-mc-item
                   aria-selected={isSelected}
                   aria-disabled={item.disabled || undefined}
                   $size={size}

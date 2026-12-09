@@ -197,6 +197,7 @@ export function MaskedDropdownMenu({
                 tabIndex={-1}
                 disabled={entry.disabled}
                 $danger={entry.danger}
+                data-mc-item
                 data-highlighted={highlighted === i ? '' : undefined}
                 onMouseEnter={() => !entry.disabled && setHighlighted(i)}
                 onClick={() => {

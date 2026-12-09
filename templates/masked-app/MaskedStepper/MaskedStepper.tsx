@@ -116,6 +116,7 @@ export function MaskedStepper(props: MaskedStepperProps) {
               <StepItemEl
                 key={step.id ?? step.label}
                 $variant={variant}
+                data-mc-item
                 aria-current={status === 'current' ? 'step' : undefined}
               >
                 {clickable ? (

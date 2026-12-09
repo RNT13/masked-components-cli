@@ -86,7 +86,7 @@ export function MaskedAccordion(props: MaskedAccordionProps) {
         const triggerId = `${baseId}-trigger-${item.id}`
         const panelId = `${baseId}-panel-${item.id}`
         return (
-          <AccordionItemEl key={item.id} $variant={variant}>
+          <AccordionItemEl key={item.id} $variant={variant} data-mc-item>
             <AccordionHeading as={`h${headingLevel}` as 'h3'}>
               <AccordionTrigger
                 ref={(node) => {

@@ -190,6 +190,7 @@ export function MaskedSelect({
               key={opt.value}
               id={`${listboxId}-opt-${i}`}
               role="option"
+              data-mc-item
               aria-selected={opt.value === selected}
               aria-disabled={opt.disabled || undefined}
               $size={size}

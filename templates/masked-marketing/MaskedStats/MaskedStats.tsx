@@ -56,7 +56,7 @@ export function MaskedStats(props: MaskedStatsProps) {
     >
       <StatsList $variant={variant} style={tokenStyle}>
         {items.map((item) => (
-          <StatItemEl key={item.id ?? item.label} $variant={variant}>
+          <StatItemEl key={item.id ?? item.label} $variant={variant} data-mc-item>
             <StatLabel>{item.label}</StatLabel>
             <StatValue>
               {item.value}

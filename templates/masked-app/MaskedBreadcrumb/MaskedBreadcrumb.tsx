@@ -59,7 +59,7 @@ export function MaskedBreadcrumb(props: MaskedBreadcrumbProps) {
           const last = position === entries.length - 1
           return (
             <Fragment key={entry.kind === 'item' ? entry.index : 'ellipsis'}>
-              <BreadcrumbItemEl>
+              <BreadcrumbItemEl data-mc-item>
                 {entry.kind === 'ellipsis' ? (
                   <span aria-hidden="true">…</span>
                 ) : last || !entry.item.href ? (

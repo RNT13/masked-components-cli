@@ -58,7 +58,7 @@ export function MaskedTestimonials(props: MaskedTestimonialsProps) {
       <TestimonialsScroller $variant={variant} style={tokenStyle} {...scrollable}>
         <TestimonialsList $variant={variant}>
           {items.map((item) => (
-            <TestimonialItemEl key={item.id ?? item.author}>
+            <TestimonialItemEl key={item.id ?? item.author} data-mc-item>
               <TestimonialFigure>
                 <TestimonialQuote>{item.quote}</TestimonialQuote>
                 <TestimonialCaption>

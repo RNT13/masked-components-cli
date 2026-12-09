@@ -59,7 +59,7 @@ export function MaskedFooter(props: MaskedFooterProps) {
   const renderLinks = (column: FooterColumnData, inline = false) => (
     <FooterList $inline={inline}>
       {column.links.map((link) => (
-        <li key={`${link.href}-${link.label}`}>
+        <li key={`${link.href}-${link.label}`} data-mc-item>
           <FooterLinkItem as={config.linkComponent} href={link.href}>
             {link.label}
           </FooterLinkItem>

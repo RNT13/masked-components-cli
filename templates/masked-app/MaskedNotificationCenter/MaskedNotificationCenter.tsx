@@ -167,7 +167,7 @@ export function MaskedNotificationCenter({
       ) : (
         <NcList style={{ maxHeight }}>
           {items.map((n) => (
-            <NcItem key={n.id} $unread={n.unread}>
+            <NcItem key={n.id} $unread={n.unread} data-mc-item>
               {n.unread ? <NcDot aria-hidden /> : null}
               {n.icon ? <NcItemIcon aria-hidden>{n.icon}</NcItemIcon> : null}
               <NcItemButton type="button" onClick={() => markRead(n)}>

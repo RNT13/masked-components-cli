@@ -216,6 +216,7 @@ function Segmented(props: SegmentedProps) {
             tabIndex={i === index ? 0 : -1}
             disabled={opt.buttonProps?.disabled}
             $selected={selected}
+            data-mc-item
             onClick={() => select(opt.value)}
           >
             {opt.buttonProps?.leftIcon}

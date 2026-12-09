@@ -53,7 +53,7 @@ export function MaskedTeam(props: MaskedTeamProps) {
     >
       <TeamList $variant={variant} style={tokenStyle}>
         {members.map((member) => (
-          <MemberItem key={member.id ?? member.name} $variant={variant}>
+          <MemberItem key={member.id ?? member.name} $variant={variant} data-mc-item>
             <span aria-hidden="true">
               <MaskedAvatar
                 name={member.name}

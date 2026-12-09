@@ -136,7 +136,9 @@ export function MaskedPagination(props: MaskedPaginationProps) {
         ) : (
           getPageRange(page, total, siblingCount).map((item) =>
             typeof item === 'number' ? (
-              <li key={item}>{control(item, item, dict.page(item), { current: item === page })}</li>
+              <li key={item} data-mc-item>
+                {control(item, item, dict.page(item), { current: item === page })}
+              </li>
             ) : (
               <li key={item}>
                 <Ellipsis aria-hidden="true">…</Ellipsis>

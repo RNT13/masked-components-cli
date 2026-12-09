@@ -192,6 +192,7 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
                     key={item.id}
                     id={optionId(index)}
                     role="option"
+                    data-mc-item
                     aria-selected={index === active}
                     aria-disabled={item.disabled || undefined}
                     $variant={variant}

@@ -38,7 +38,7 @@ export function MaskedDescriptionList({
       style={{ ...(tokens as React.CSSProperties), ...style }}
     >
       {items.map((item, i) => (
-        <DlItem key={`${baseId}-${i}`} $layout={layout} $termWidth={termWidth}>
+        <DlItem key={`${baseId}-${i}`} $layout={layout} $termWidth={termWidth} data-mc-item>
           <DlTerm>{item.term}</DlTerm>
           <DlDescription>{item.description}</DlDescription>
         </DlItem>

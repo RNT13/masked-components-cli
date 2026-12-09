@@ -331,6 +331,7 @@ export function MaskedTable<T extends object>(props: MaskedTableProps<T>) {
                   $variant={variant}
                   $clickable={Boolean(onRowClick)}
                   $selected={isSelected}
+                  data-mc-item
                   tabIndex={onRowClick ? 0 : undefined}
                   onClick={onRowClick ? () => onRowClick(row, index) : undefined}
                   onKeyDown={onRowClick ? (event) => onRowKeyDown(event, row, index) : undefined}

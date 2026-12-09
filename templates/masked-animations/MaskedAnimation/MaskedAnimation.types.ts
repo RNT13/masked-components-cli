@@ -1,7 +1,28 @@
-import type { AnimationName } from '../registry/AnimationRegistry'  
-import { MaskedAnimationPosition } from './MaskedAnimation'
+import { AnimationName } from '../registry/AnimationRegistry'
+import type { MaskedAnimationPosition } from './MaskedAnimation'
 
 export type AnimationTrigger = 'scroll' | 'hover' | 'mount' | 'controlled' | 'always'
+
+/**
+ * Alvos semânticos para o stagger — não exigem conhecer o DOM interno
+ * dos componentes. `staggerSelector` (custom) sobrescreve este mapa.
+ */
+export type MaskedAnimationStaggerTarget =
+  | 'children' // > * — grids, stacks, divs (default)
+  | 'list' // li — listas e navs
+  | 'tabs' // [role="tab"] — MaskedTabs
+  | 'rows' // [role="row"], tr — MaskedTable
+  | 'options' // [role="option"], [role="menuitem"] — menus e selects
+  | 'items' // [data-mc-item] — marcação explícita da lib (universal)
+
+export const STAGGER_TARGETS: Record<MaskedAnimationStaggerTarget, string> = {
+  children: '> *',
+  list: 'li',
+  tabs: '[role="tab"]',
+  rows: '[role="row"], tr',
+  options: '[role="option"], [role="menuitem"]',
+  items: '[data-mc-item]'
+}
 
 export type MaskedAnimationProps = {
   children: React.ReactNode
@@ -24,12 +45,41 @@ export type MaskedAnimationProps = {
    */
   inline?: boolean
 
-  /** @default true — aplica o guard de prefers-reduced-motion */
+  /**
+   * Intervalo (em segundos) entre a animação de cada alvo.
+   * Quando definido, a variante é aplicada aos elementos que
+   * combinam com `staggerTarget`/`staggerSelector`, em cascata,
+   * em vez de animar o container inteiro.
+   */
+  stagger?: number
+
+  /**
+   * Alvo semântico do stagger. Default: 'children' (> *).
+   * Use 'items' ([data-mc-item]) para componentes da lib que
+   * marcam seus elementos repetíveis — MaskedTabs, MaskedFeatures,
+   * MaskedTable, menus.
+   */
+  staggerTarget?: MaskedAnimationStaggerTarget
+
+  /**
+   * Seletor CSS customizado para o stagger (uso avançado).
+   * Sobrescreve `staggerTarget`.
+   */
+  staggerSelector?: string
+
+  /**
+   * Quantidade máxima de regras nth-child geradas para o stagger.
+   * Default: 24. Aumente se a lista animada tiver mais itens.
+   */
+  staggerMax?: number
+
+  /**
+   * Injeta um guard global de prefers-reduced-motion que cobre
+   * animations e transitions do elemento e dos alvos do stagger.
+   * Default: true.
+   */
   respectReducedMotion?: boolean
 }
 
-/* ----- Aliases depreciados (remover na 3.0) ----- */
-/** @deprecated use `MaskedAnimationProps` */
+/** @deprecated use MaskedAnimationProps */
 export type MAnimationProps = MaskedAnimationProps
-/** @deprecated use `AnimationTrigger` */
-export type TriggerType = AnimationTrigger
