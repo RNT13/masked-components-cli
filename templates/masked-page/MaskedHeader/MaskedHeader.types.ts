@@ -8,6 +8,9 @@ export type HeaderVariant = 'static' | 'sticky' | 'transparent' | 'blur'
 /** Abaixo desta largura (breakpoint do tema) a navegação vira menu mobile. Default 'tablet'. */
 export type HeaderMenuBreakpoint = 'mobile' | 'tablet' | 'desktop'
 
+/** Largura do conteúdo do header. Default 'default' (theme.grid.maxWidth). */
+export type HeaderWidth = 'narrow' | 'default' | 'wide' | 'full'
+
 export type HeaderLink = {
   label: string
   href: string
@@ -32,7 +35,16 @@ export type MaskedHeaderBaseProps = {
   menuBreakpoint?: HeaderMenuBreakpoint
   /** Rótulo acessível da navegação. Default por locale ("Principal"/"Main"). */
   navLabel?: string
-  /** Limita o conteúdo a uma largura de página, centralizado. Default true. */
+  /**
+   * Largura do conteúdo, alinhada ao MaskedContainer:
+   * 'narrow' (maxWidthMd) | 'default' (maxWidth) | 'wide' (maxWidthXl) | 'full' (100%).
+   * Default 'default'.
+   */
+  width?: HeaderWidth
+  /**
+   * @deprecated Use `width`. `contained={false}` equivale a `width="full"`;
+   * `contained={true}` equivale a `width="default"`. Mantido por back-compat.
+   */
   contained?: boolean
   /** Paleta registrada ou chave da paleta; pinta o fundo (e o menu mobile) com texto por contraste. */
   colorTheme?: ColorThemeName
@@ -54,7 +66,9 @@ export type MaskedHeaderBaseProps = {
 export type MaskedHeaderInternalProps = {
   $variant: HeaderVariant
   $breakpoint: HeaderMenuBreakpoint
+  /** @deprecated usar $width */
   $contained: boolean
+  $width: HeaderWidth
   $navAlign: HeaderNavAlign
 }
 

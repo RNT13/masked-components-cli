@@ -23,7 +23,7 @@ import {
   NavList
 } from './MaskedHeader.styles'
 import { resolveHeaderTokens } from './headerTokens'
-import type { HeaderLink, MaskedHeaderProps } from './MaskedHeader.types'
+import type { HeaderLink, HeaderWidth, MaskedHeaderProps } from './MaskedHeader.types'
 
 const DICT = {
   pt: { nav: 'Principal', open: 'Abrir menu', close: 'Fechar menu' },
@@ -79,6 +79,7 @@ export function MaskedHeader(props: MaskedHeaderProps) {
     menuBreakpoint = 'tablet',
     navLabel,
     contained = true,
+    width,
     colorTheme,
     tokens,
     className,
@@ -89,6 +90,8 @@ export function MaskedHeader(props: MaskedHeaderProps) {
   const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
   const label = navLabel ?? dict.nav
   const tokenStyle = resolveHeaderTokens({ variant, colorTheme, tokens }, theme)
+  // Back-compat: `contained` is only used when `width` was not provided.
+  const resolvedWidth: HeaderWidth = width ?? (contained === false ? 'full' : 'default')
   const hasLinks = Boolean(links?.length)
   const hasMenu = hasLinks || Boolean(actions)
 
@@ -116,7 +119,7 @@ export function MaskedHeader(props: MaskedHeaderProps) {
       style={{ ...tokenStyle, ...style }}
       {...rest}
     >
-      <HeaderBar $contained={contained}>
+      <HeaderBar $width={resolvedWidth} $contained={resolvedWidth !== 'full'}>
         {brand && <HeaderBrand>{brand}</HeaderBrand>}
 
         {hasLinks && (
@@ -146,7 +149,11 @@ export function MaskedHeader(props: MaskedHeaderProps) {
       </HeaderBar>
 
       {search && searchRow && (
-        <HeaderSearchRow $breakpoint={menuBreakpoint} $contained={contained}>
+        <HeaderSearchRow
+          $breakpoint={menuBreakpoint}
+          $width={resolvedWidth}
+          $contained={resolvedWidth !== 'full'}
+        >
           {search}
         </HeaderSearchRow>
       )}

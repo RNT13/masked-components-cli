@@ -13,6 +13,10 @@ export interface HeaderTokenOverrides {
   /** Cor do texto dos links no menu mobile (painel do Drawer). */
   menuFg?: string
   height?: string
+  /** Largura máxima do conteúdo quando width != 'full'. */
+  maxWidth?: string
+  /** Respiro lateral do conteúdo (alinhar ao container da página). */
+  gutter?: string
 }
 
 export interface ResolveHeaderTokensInput {
@@ -23,7 +27,7 @@ export interface ResolveHeaderTokensInput {
 
 /** "menuFg" -> "menu-fg": o CSS lê --mc-header-menu-fg. */
 function toKebab(key: string): string {
-  return key.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)
+  return key.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
 }
 
 /**
@@ -36,10 +40,7 @@ function toKebab(key: string): string {
  * `menuFg` (texto do menu mobile, que vive no painel do Drawer) acompanha o
  * colorTheme; sem ele, usa o texto do tema. Precedência: tokens > colorTheme > tema.
  */
-export function resolveHeaderTokens(
-  input: ResolveHeaderTokensInput,
-  theme: DefaultTheme
-): Record<string, string> {
+export function resolveHeaderTokens(input: ResolveHeaderTokensInput, theme: DefaultTheme): Record<string, string> {
   const colors = resolveColorTheme(input.colorTheme, theme)
   const semantic = resolveSemanticColors(theme)
 

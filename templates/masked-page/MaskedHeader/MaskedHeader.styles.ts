@@ -1,6 +1,13 @@
 import styled, { css } from 'styled-components'
 import { maskedTheme, media } from '@/styles/MaskedThemes/MaskedThemes'
 import type { MaskedHeaderInternalProps } from './MaskedHeader.types'
+import type { HeaderWidth } from './MaskedHeader.types'
+
+const widthMap: Record<Exclude<HeaderWidth, 'full'>, string> = {
+  narrow: maskedTheme.grid.maxWidthMd,
+  default: maskedTheme.grid.maxWidth,
+  wide: maskedTheme.grid.maxWidthXl
+}
 
 export const MaskedHeaderRoot = styled.header<Pick<MaskedHeaderInternalProps, '$variant'>>`
   box-sizing: border-box;
@@ -25,24 +32,26 @@ export const MaskedHeaderRoot = styled.header<Pick<MaskedHeaderInternalProps, '$
     `}
 `
 
-export const HeaderBar = styled.div<Pick<MaskedHeaderInternalProps, '$contained'>>`
+export const HeaderBar = styled.div<Pick<MaskedHeaderInternalProps, '$contained'> & { $width?: HeaderWidth }>`
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: ${maskedTheme.spacing.md};
   min-height: var(--mc-header-height, 64px);
   width: 100%;
-  padding-inline: ${maskedTheme.spacing.lg};
+  padding-inline: var(--mc-header-gutter, ${maskedTheme.spacing.lg});
 
-  ${({ $contained }) =>
-    $contained &&
-    css`
-      max-width: var(--mc-header-max-width, 1120px);
+  ${({ $width, $contained }) => {
+    const width = $width ?? ($contained ? 'default' : 'full')
+    if (width === 'full') return ''
+    return css`
+      max-width: calc(var(--mc-header-max-width, ${widthMap[width]}) + 2 * var(--mc-header-gutter, ${maskedTheme.spacing.lg}));
       margin-inline: auto;
-    `}
+    `
+  }}
 
   ${media.mobile} {
-    padding-inline: ${maskedTheme.spacing.md};
+    padding-inline: var(--mc-header-gutter, ${maskedTheme.spacing.md});
   }
 `
 
@@ -88,23 +97,27 @@ export const HeaderSearch = styled.div<Pick<MaskedHeaderInternalProps, '$breakpo
 `
 
 /** Segunda linha da barra, quando searchRow=true. */
-export const HeaderSearchRow = styled.div<Pick<MaskedHeaderInternalProps, '$breakpoint' | '$contained'>>`
+export const HeaderSearchRow = styled.div<Pick<MaskedHeaderInternalProps, '$breakpoint' | '$contained'> & { $width?: HeaderWidth }>`
   box-sizing: border-box;
   width: 100%;
-  padding: ${maskedTheme.spacing.sm} ${maskedTheme.spacing.lg} ${maskedTheme.spacing.md};
+  padding: ${maskedTheme.spacing.sm} var(--mc-header-gutter, ${maskedTheme.spacing.lg}) ${maskedTheme.spacing.md};
   border-top: 1px solid var(--mc-header-border-color, ${maskedTheme.colors.baseGray.light40});
 
-  ${({ $contained }) =>
-    $contained &&
-    css`
-      > * {
-        max-width: var(--mc-header-max-width, 1120px);
-        margin-inline: auto;
-      }
-    `}
+  ${({ $width, $contained }) => {
+    const width = $width ?? ($contained ? 'default' : 'full')
+    if (width === 'full') return ''
+    return css`
+      max-width: calc(var(--mc-header-max-width, ${widthMap[width]}) + 2 * var(--mc-header-gutter, ${maskedTheme.spacing.lg}));
+      margin-inline: auto;
+    `
+  }}
 
   ${({ $breakpoint }) => media[$breakpoint]} {
     display: none;
+  }
+
+  ${media.mobile} {
+    padding-inline: var(--mc-header-gutter, ${maskedTheme.spacing.md});
   }
 `
 
