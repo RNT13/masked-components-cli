@@ -4,7 +4,7 @@ import { useInView } from '@/hooks/masked-hooks/useInView'
 import styled, { RuleSet, css } from 'styled-components'
 import { animationRegistry } from '../registry/AnimationRegistry'
 import {
-  STAGGER_TARGETS,
+  ANIMATION_TARGETS,
   type MAnimationProps
 } from './MaskedAnimation.types'
 
@@ -89,7 +89,7 @@ type ContainerProps = {
   $respectReducedMotion?: boolean
   $inline?: boolean
   $stagger?: number
-  $staggerSelector?: string
+  $targetSelector?: string | null
   $staggerMax?: number
 }
 
@@ -110,11 +110,11 @@ const Container = styled.div<ContainerProps>`
       pointer-events: none;
     `}
 
-  ${({ $hidden, $stagger, $staggerSelector = '> *' }) =>
+  ${({ $hidden, $targetSelector }) =>
     $hidden &&
-    ($stagger !== undefined
+    ($targetSelector
       ? css`
-          & ${$staggerSelector} {
+          & ${$targetSelector} {
             opacity: 0;
             pointer-events: none;
           }
@@ -134,24 +134,42 @@ const Container = styled.div<ContainerProps>`
       }
     `}
 
-  ${({ $animationCSS, $stagger, $staggerSelector = '> *', $staggerMax = 24, $delay = 0 }) =>
-    $animationCSS &&
-    ($stagger !== undefined
-      ? css`
-          & ${$staggerSelector} {
+  ${({
+      $animationCSS,
+      $stagger,
+      $targetSelector,
+      $staggerMax = 24,
+      $delay = 0
+    }) => {
+    if (!$animationCSS) return undefined
+
+    if ($stagger !== undefined && $targetSelector) {
+      return css`
+          & ${$targetSelector} {
             ${$animationCSS}
             animation-fill-mode: backwards;
           }
           ${Array.from(
         { length: $staggerMax },
         (_, i) => css`
-              & ${$staggerSelector}:nth-child(${i + 1}) {
+              & ${$targetSelector}:nth-child(${i + 1}) {
                 animation-delay: ${$delay + i * $stagger}s;
               }
             `
       )}
         `
-      : $animationCSS)}
+    }
+
+    if ($targetSelector) {
+      return css`
+          & ${$targetSelector} {
+            ${$animationCSS}
+          }
+        `
+    }
+
+    return $animationCSS
+  }}
 
   ${({ $delay, $stagger }) =>
     $delay !== undefined &&
@@ -164,7 +182,7 @@ const Container = styled.div<ContainerProps>`
   /* Guard global: cobre TODAS as variantes (reveal, continuous, one-shot
      e controlled/transitions) num único ponto. Quem prefere menos
      movimento recebe o estado final quase instantâneo, sem loops. */
-  ${({ $respectReducedMotion, $staggerSelector = '> *' }) =>
+  ${({ $respectReducedMotion, $targetSelector = '> *' }) =>
     $respectReducedMotion &&
     css`
       @media (prefers-reduced-motion: reduce) {
@@ -172,7 +190,7 @@ const Container = styled.div<ContainerProps>`
         &::before,
         &::after,
         & > *,
-        & ${$staggerSelector} {
+        & ${$targetSelector} {
           animation-duration: 0.01ms !important;
           animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
@@ -193,17 +211,27 @@ export function MaskedAnimation({
   width,
   as,
   inline = false,
+  target = 'self',
+  selector,
   stagger,
-  staggerTarget,
-  staggerSelector,
   staggerMax,
   respectReducedMotion = true
 }: MAnimationProps) {
   const scroll = useScrollTrigger(threshold, once)
   const animationCSS = animationRegistry[animation as keyof typeof animationRegistry]
 
-  const resolvedSelector =
-    staggerSelector ?? STAGGER_TARGETS[staggerTarget ?? 'children']
+  const resolvedTarget = selector ?? ANIMATION_TARGETS[target]
+
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    stagger !== undefined &&
+    resolvedTarget === null
+  ) {
+    console.warn(
+      '[MaskedAnimation] `stagger` has no effect with target="self" — ' +
+      'pick a target like "children", "items" or "layerN".'
+    )
+  }
 
   let active = false
   let ref: React.Ref<HTMLDivElement> | undefined
@@ -244,7 +272,7 @@ export function MaskedAnimation({
       $isOn={active}
       $isControlled={isStateAnimation}
       $stagger={stagger}
-      $staggerSelector={resolvedSelector}
+      $targetSelector={resolvedTarget}
       $staggerMax={staggerMax}
       $respectReducedMotion={respectReducedMotion}
     >

@@ -1,6 +1,62 @@
-import styled, { css } from 'styled-components'
+import styled, { css, keyframes } from 'styled-components'
 import { maskedTheme, media } from '@/styles/MaskedThemes/MaskedThemes'
-import type { MaskedSidebarInternalProps } from './MaskedSidebar.types'
+import type { MaskedSidebarInternalProps, SidebarItemAnimation, SidebarListInternalProps } from './MaskedSidebar.types'
+
+const itemFade = keyframes`
+  from { opacity: 0; }
+  to   { opacity: 1; }
+`
+
+const itemGlideRight = keyframes`
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+`
+
+const itemGlideUp = keyframes`
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+`
+
+const itemScaleIn = keyframes`
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+`
+
+const ITEM_ANIMATIONS: Record<Exclude<SidebarItemAnimation, 'none'>, ReturnType<typeof keyframes>> = {
+  fade: itemFade,
+  glideRight: itemGlideRight,
+  glideUp: itemGlideUp,
+  scaleIn: itemScaleIn
+}
+
+const STAGGER_MAX = 24
+
+const itemStaggerStyles = css<SidebarListInternalProps>`
+  ${({ $itemAnimation, $itemStagger }) =>
+    $itemAnimation !== 'none' &&
+    css`
+      > li[data-mc-item] {
+        opacity: 0;
+        animation: ${ITEM_ANIMATIONS[$itemAnimation]} 0.3s ease-out forwards;
+      }
+
+      ${Array.from(
+        { length: STAGGER_MAX },
+        (_, i) => `
+          > li[data-mc-item]:nth-child(${i + 1}) {
+            animation-delay: ${($itemStagger * (i + 1)).toFixed(3)}s;
+          }
+        `
+      ).join('')}
+
+      @media (prefers-reduced-motion: reduce) {
+        > li[data-mc-item] {
+          opacity: 1;
+          animation: none;
+        }
+      }
+    `}
+`
 
 export const MaskedSidebarRoot = styled.aside<MaskedSidebarInternalProps>`
   box-sizing: border-box;
@@ -82,13 +138,15 @@ export const SidebarNav = styled.nav`
   gap: var(--mc-sidebar-group-gap, ${maskedTheme.spacing.xl});
 `
 
-export const SidebarList = styled.ul`
+export const SidebarList = styled.ul<SidebarListInternalProps>`
   display: flex;
   flex-direction: column;
   gap: ${maskedTheme.spacing['2xs']};
   margin: 0;
   padding: 0;
   list-style: none;
+
+  ${itemStaggerStyles}
 `
 
 export const GroupTitle = styled.span`

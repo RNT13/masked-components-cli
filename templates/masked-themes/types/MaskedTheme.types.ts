@@ -226,6 +226,24 @@ declare module 'styled-components' {
       loose: string
     }
 
+    /**
+     * Famílias tipográficas. Cada token resolve para uma CSS var
+     * (--mc-font-*) com fallback — o usuário sobrescreve a var no
+     * :root ou via colorTheme sem tocar no objeto de tema.
+     *
+     *   font-family: ${({ theme }) => theme.fonts.mono};
+     */
+    fonts: {
+      /** Texto de UI e corpo. */
+      sans: string
+      /** Títulos e destaques (default: mesma stack do sans). */
+      display: string
+      /** Código, comandos e ids técnicos. */
+      mono: string
+      /** Serifada, para prosa editorial. */
+      serif: string
+    }
+
     grid: {
       adaptive: string
       adaptiveSm: string

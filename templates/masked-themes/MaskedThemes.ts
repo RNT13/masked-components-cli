@@ -1,6 +1,6 @@
 // templates/masked-themes/MaskedThemes.ts
 import { DefaultTheme } from 'styled-components'
-import { ThemeGradient } from './types/MaskedTheme.types'  
+import { ThemeGradient } from './types/MaskedTheme.types'
 import { colorHSLVariants } from '@/utils/masked-utils'
 
 /* =========================================
@@ -818,6 +818,13 @@ const structure = {
     normal: '1.5',
     relaxed: '1.625',
     loose: '2'
+  },
+
+  fonts: {
+    sans: "var(--mc-font-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif)",
+    display: "var(--mc-font-display, var(--mc-font-sans, 'Inter', system-ui, sans-serif))",
+    mono: "var(--mc-font-mono, 'JetBrains Mono', 'Fira Code', ui-monospace, 'Cascadia Code', monospace)",
+    serif: "var(--mc-font-serif, 'Source Serif 4', Georgia, 'Times New Roman', serif)"
   },
 
   grid: {

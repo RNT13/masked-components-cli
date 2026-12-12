@@ -1,5 +1,11 @@
 import { keyframes } from 'styled-components'
 
+// Side-effect: garante @property --gold-angle/--silver-angle registradas
+// sempre que estes keyframes forem usados — inclusive via deep imports
+// (ex.: import direto de continuousAnimations, sem passar pelo index).
+// Idempotente e no-op no servidor.
+import '../registry/registerAnimationProperties'
+
 /* ===========================================================  
    CONTÍNUOS / LOOP  
 =========================================================== */
@@ -357,20 +363,20 @@ export const flipInY = keyframes`
 =========================================================== */
 
 /**
- * @deprecated use `dotsLoop`.  
- * Alias de compatibilidade do nome antigo do Zandry.  
+ * @deprecated use `dotsLoop`.
+ * Alias de compatibilidade do nome antigo do Zandry.
  */
 export const dots = dotsLoop
 
 /**
- * @deprecated use `shineLoop`.  
- * O `shimmer` antigo do Zandry (translateX -100% → 100%) foi  
- * substituído pelo `shineLoop` (mesma trajetória, com fade de opacidade).  
+ * @deprecated use `shineLoop`.
+ * O `shimmer` antigo do Zandry (translateX -100% → 100%) foi
+ * substituído pelo `shineLoop` (mesma trajetória, com fade de opacidade).
  */
 export const shimmer = shineLoop
 
 /**
- * @deprecated use `fadeInDown`.  
- * O nome antigo era enganoso: a animação é de entrada (fade-in de cima).  
+ * @deprecated use `fadeInDown`.
+ * O nome antigo era enganoso: a animação é de entrada (fade-in de cima).
  */
 export const fadeOutDown = fadeInDown
