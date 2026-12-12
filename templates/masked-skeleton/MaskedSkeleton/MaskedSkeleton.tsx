@@ -48,6 +48,7 @@ const SkeletonBox = styled.div<SkeletonBoxProps>`
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  border: 1px solid ${({ theme }) => theme.colors.borderColor ?? 'rgba(0,0,0,0.12)'};
 
   width: ${({ $width }) =>
     typeof $width === 'number' ? `${$width}px` : ($width ?? '100%')};

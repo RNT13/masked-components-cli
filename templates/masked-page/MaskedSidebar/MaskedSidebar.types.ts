@@ -2,8 +2,18 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'reac
 import type { ColorThemeName } from '@/styles/MaskedThemes/ColorThemes'
 import type { SidebarTokenOverrides } from './sidebarTokens'
 
-/** Aparência/posicionamento da sidebar. Default 'fixed'. */
-export type SidebarVariant = 'fixed' | 'inline' | 'floating' | 'minimal'
+/**
+ * Aparência/posicionamento da sidebar. Default 'fixed'.
+ *
+ * - `fixed`:    sticky full-height, fundo surface + borda direita.
+ * - `inline`:   estática (flui no layout), fundo surface + borda direita.
+ * - `floating`: sticky card flutuante — radius, shadow e margem.
+ * - `minimal`:  estática e transparente, sem fundo nem borda.
+ * - `solid`:    sticky full-height, fundo surface sem borda.
+ * - `glass`:    sticky full-height, translúcida com backdrop-blur.
+ * - `rail`:     sticky full-height, sempre recolhida (só ícones, 72px).
+ */
+export type SidebarVariant = 'fixed' | 'inline' | 'floating' | 'minimal' | 'solid' | 'glass' | 'rail'
 
 export type SidebarItem = {
   /** Identificador estável (usado em activeId/onActiveChange). */
@@ -18,26 +28,41 @@ export type SidebarItem = {
   disabled?: boolean
 }
 
+/** Seção com título agrupando itens. */
+export type SidebarGroup = {
+  title: ReactNode
+  items: SidebarItem[]
+}
+
 /** Props próprias do MaskedSidebar (API pública). */
 export type MaskedSidebarBaseProps = {
   /** Elemento renderizado (polimorfismo). Default 'aside'. */
   as?: ElementType
   variant?: SidebarVariant
-  items: SidebarItem[]
+  /** Itens flat. Ignorado se `groups` for definido. */
+  items?: SidebarItem[]
+  /** Itens agrupados com título de seção (desktop e drawer mobile). */
+  groups?: SidebarGroup[]
   /** Item ativo (controlado). Sem ele, a sidebar guarda o ativo internamente. */
   activeId?: string
   defaultActiveId?: string
   onActiveChange?: (id: string) => void
-  /** Estado recolhido (controlado). */
+  /** Estado recolhido (controlado). Ignorado no variant `rail`. */
   collapsed?: boolean
   defaultCollapsed?: boolean
   onCollapsedChange?: (collapsed: boolean) => void
-  /** Mostra o botão de recolher/expandir. Default true. */
+  /** Mostra o botão de recolher/expandir. Default true. Sem efeito em `rail`. */
   collapsible?: boolean
   /** Largura expandida (CSS). Default '260px'. */
   width?: string
   /** Largura recolhida (CSS). Default '72px'. */
   collapsedWidth?: string
+  /**
+   * Offset do topo para variantes sticky (`fixed`, `solid`, `glass`,
+   * `rail`, `floating`). Use a altura do seu header — ex.: '64px'.
+   * Default 0.
+   */
+  topOffset?: string
   /** Slot no topo (logo, seletor de workspace). */
   header?: ReactNode
   /** Slot no rodapé (perfil, ajuda). */
@@ -67,5 +92,4 @@ export type MaskedSidebarInternalProps = {
   $hideOnMobile: boolean
 }
 
-export type MaskedSidebarProps = MaskedSidebarBaseProps &
-  Omit<HTMLAttributes<HTMLElement>, keyof MaskedSidebarBaseProps | 'style' | 'children'>
+export type MaskedSidebarProps = MaskedSidebarBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof MaskedSidebarBaseProps | 'style' | 'children'>

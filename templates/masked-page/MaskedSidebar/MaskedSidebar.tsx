@@ -10,6 +10,7 @@ import {
   ItemIcon,
   ItemLabel,
   ItemLink,
+  GroupTitle,
   MaskedSidebarRoot,
   SidebarDrawerPanel,
   SidebarList,
@@ -18,7 +19,7 @@ import {
   ToggleButton
 } from './MaskedSidebar.styles'
 import { resolveSidebarTokens } from './sidebarTokens'
-import type { MaskedSidebarProps, SidebarItem } from './MaskedSidebar.types'
+import type { MaskedSidebarProps, SidebarGroup, SidebarItem } from './MaskedSidebar.types'
 
 const DICT = {
   pt: { nav: 'Navegação lateral', collapse: 'Recolher menu', expand: 'Expandir menu' },
@@ -44,19 +45,22 @@ function Chevron() {
 }
 
 /**
- * Navegação lateral com itens, colapso e modo mobile (Drawer).
+ * Navegação lateral com itens, grupos, colapso e modo mobile (Drawer).
+ *
+ * Variantes: `fixed` (sticky + borda), `inline` (estática), `floating`
+ * (card), `minimal` (transparente), `solid` (sticky sem borda), `glass`
+ * (sticky translúcida) e `rail` (sempre recolhida, só ícones). Use `groups`
+ * para separar itens em seções ou `items` para uma lista única.
  *
  * Estado: `activeId` e `collapsed` funcionam controlados ou não
- * (`defaultActiveId`/`defaultCollapsed`). Recolhida, os rótulos continuam
- * acessíveis a leitores de tela e o `title` mostra o nome no hover.
- * Passe `mobileOpen` para esconder a sidebar abaixo do tablet e abri-la num
- * MaskedDrawer. O item ativo recebe aria-current="page".
- *
- * Nota: seleção e colapso são implementações mínimas deste componente —
- * ponto de unificação futura com useSelectable/useExpandable.
+ * (`defaultActiveId`/`defaultCollapsed`). `rail` ignora `collapsed` e
+ * esconde o toggle. Passe `mobileOpen` para abrir num MaskedDrawer
+ * abaixo do tablet. O item ativo recebe aria-current="page".
  *
  * @example
- * <MaskedSidebar items={[{ id: 'home', label: 'Início', href: '/' }]} activeId="home" />
+ * <MaskedSidebar variant="floating" items={items} activeId="home" />
+ * <MaskedSidebar variant="rail" items={items} collapsible={false} />
+ * <MaskedSidebar groups={[{ title: 'Docs', items }]} mobileOpen={open} />
  */
 export function MaskedSidebar(props: MaskedSidebarProps) {
   const theme = useMaskedTheme()
@@ -65,6 +69,7 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
     as,
     variant = 'fixed',
     items,
+    groups,
     activeId,
     defaultActiveId,
     onActiveChange,
@@ -74,6 +79,7 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
     collapsible = true,
     width,
     collapsedWidth,
+    topOffset,
     header,
     footer,
     mobileOpen,
@@ -90,15 +96,19 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
   const [innerCollapsed, setInnerCollapsed] = useState(defaultCollapsed)
 
   const currentActive = activeId ?? innerActive
-  const isCollapsed = collapsed ?? innerCollapsed
+  const isCollapsed = variant === 'rail' ? true : (collapsed ?? innerCollapsed)
+  const showToggle = collapsible && variant !== 'rail'
 
   const dict = DICT[(config.locale ?? 'pt-BR').toLowerCase().startsWith('en') ? 'en' : 'pt']
   const label = navLabel ?? dict.nav
   const tokenStyle = resolveSidebarTokens(
-    { variant, colorTheme, width, collapsedWidth, tokens },
+    { variant, colorTheme, width, collapsedWidth, topOffset, tokens },
     theme
   )
   const hasMobile = mobileOpen !== undefined
+
+  // `groups` tem precedência sobre `items`; itens podem ser omitidos quando há grupos.
+  const sections: SidebarGroup[] = groups ?? [{ title: undefined, items: items ?? [] }]
 
   function select(item: SidebarItem) {
     if (item.disabled) return
@@ -117,39 +127,44 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
   /** Lista de itens; `compact` = recolhida (só no aside, nunca no drawer). */
   const renderItems = (compact: boolean): ReactNode => (
     <SidebarNav aria-label={label}>
-      <SidebarList>
-        {items.map((item) => {
-          const active = item.id === currentActive
-          const content = (
-            <>
-              {item.icon && <ItemIcon aria-hidden="true">{item.icon}</ItemIcon>}
-              <ItemLabel $hidden={compact && Boolean(item.icon)}>{item.label}</ItemLabel>
-              {item.badge && !compact && <ItemBadge>{item.badge}</ItemBadge>}
-            </>
-          )
-          const common = {
-            $active: active,
-            $collapsed: compact,
-            title: compact ? item.label : undefined,
-            'aria-current': active ? ('page' as const) : undefined,
-            onClick: () => select(item)
-          }
+      {sections.map((section, sectionIndex) => (
+        <div key={sectionIndex} data-mc-group>
+          {section.title != null && !compact && <GroupTitle>{section.title}</GroupTitle>}
+          <SidebarList>
+            {section.items.map((item) => {
+              const active = item.id === currentActive
+              const content = (
+                <>
+                  {item.icon && <ItemIcon aria-hidden="true">{item.icon}</ItemIcon>}
+                  <ItemLabel $hidden={compact && Boolean(item.icon)}>{item.label}</ItemLabel>
+                  {item.badge && !compact && <ItemBadge>{item.badge}</ItemBadge>}
+                </>
+              )
+              const common = {
+                $active: active,
+                $collapsed: compact,
+                title: compact ? item.label : undefined,
+                'aria-current': active ? ('page' as const) : undefined,
+                onClick: () => select(item)
+              }
 
-          return (
-            <li key={item.id} data-mc-item>
-              {item.href && !item.disabled ? (
-                <ItemLink as={config.linkComponent} href={item.href} {...common}>
-                  {content}
-                </ItemLink>
-              ) : (
-                <ItemButton type="button" disabled={item.disabled} {...common}>
-                  {content}
-                </ItemButton>
-              )}
-            </li>
-          )
-        })}
-      </SidebarList>
+              return (
+                <li key={item.id} data-mc-item>
+                  {item.href && !item.disabled ? (
+                    <ItemLink as={config.linkComponent} href={item.href} {...common}>
+                      {content}
+                    </ItemLink>
+                  ) : (
+                    <ItemButton type="button" disabled={item.disabled} {...common}>
+                      {content}
+                    </ItemButton>
+                  )}
+                </li>
+              )
+            })}
+          </SidebarList>
+        </div>
+      ))}
     </SidebarNav>
   )
 
@@ -164,10 +179,10 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
         style={{ ...tokenStyle, ...style }}
         {...rest}
       >
-        {(header || collapsible) && (
+        {(header || showToggle) && (
           <SidebarTop>
             {!isCollapsed && header}
-            {collapsible && (
+            {showToggle && (
               <ToggleButton
                 type="button"
                 $collapsed={isCollapsed}

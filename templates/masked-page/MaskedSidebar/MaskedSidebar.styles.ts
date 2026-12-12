@@ -9,8 +9,7 @@ export const MaskedSidebarRoot = styled.aside<MaskedSidebarInternalProps>`
   flex: none;
   gap: ${maskedTheme.spacing.md};
   min-width: 0;
-  width: ${({ $collapsed }) =>
-    $collapsed ? 'var(--mc-sidebar-collapsed-width, 72px)' : 'var(--mc-sidebar-width, 260px)'};
+  width: ${({ $collapsed }) => ($collapsed ? 'var(--mc-sidebar-collapsed-width, 72px)' : 'var(--mc-sidebar-width, 260px)')};
   padding: ${maskedTheme.spacing.md};
   color: var(--mc-sidebar-fg, inherit);
   background: var(--mc-sidebar-bg, transparent);
@@ -24,20 +23,34 @@ export const MaskedSidebarRoot = styled.aside<MaskedSidebarInternalProps>`
   }
 
   ${({ $variant }) =>
-    $variant === 'fixed' &&
+    ($variant === 'fixed' || $variant === 'solid' || $variant === 'glass' || $variant === 'rail') &&
     css`
       position: sticky;
-      top: 0;
-      height: 100dvh;
+      top: var(--mc-sidebar-top-offset, 0px);
+      height: calc(100dvh - var(--mc-sidebar-top-offset, 0px));
+    `}
+
+  ${({ $variant }) =>
+    $variant === 'solid' &&
+    css`
+      border-right: 0;
+    `}
+
+  ${({ $variant }) =>
+    $variant === 'glass' &&
+    css`
+      background: color-mix(in srgb, var(--mc-sidebar-bg, transparent) calc(var(--mc-sidebar-bg-opacity, 0.7) * 100%), transparent);
+      backdrop-filter: blur(var(--mc-sidebar-blur, 12px));
+      -webkit-backdrop-filter: blur(var(--mc-sidebar-blur, 12px));
     `}
 
   ${({ $variant }) =>
     $variant === 'floating' &&
     css`
       position: sticky;
-      top: ${maskedTheme.spacing.md};
+      top: calc(var(--mc-sidebar-top-offset, 0px) + ${maskedTheme.spacing.md});
       align-self: flex-start;
-      max-height: calc(100dvh - 2 * ${maskedTheme.spacing.md});
+      max-height: calc(100dvh - var(--mc-sidebar-top-offset, 0px) - 2 * ${maskedTheme.spacing.md});
       margin: ${maskedTheme.spacing.md};
       border: 1px solid var(--mc-sidebar-border, transparent);
       border-radius: ${maskedTheme.radius.lg};
@@ -64,6 +77,9 @@ export const SidebarTop = styled.div`
 export const SidebarNav = styled.nav`
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mc-sidebar-group-gap, ${maskedTheme.spacing.xl});
 `
 
 export const SidebarList = styled.ul`
@@ -73,6 +89,17 @@ export const SidebarList = styled.ul`
   margin: 0;
   padding: 0;
   list-style: none;
+`
+
+export const GroupTitle = styled.span`
+  display: block;
+  padding: 0 var(--mc-sidebar-item-px, 0.75rem);
+  margin-bottom: ${maskedTheme.spacing.xs};
+  color: var(--mc-sidebar-muted, ${({ theme }) => theme.colors.textMuted});
+  font-size: ${({ theme }) => theme.fontSize['2xs']};
+  font-weight: ${({ theme }) => theme.fontWeight.semibold};
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 `
 
 /** Estilo comum de item (link ou botão): alvo de toque 44px, foco visível. */
@@ -86,13 +113,11 @@ const itemStyles = css<{ $active?: boolean; $collapsed?: boolean }>`
   padding: ${maskedTheme.spacing.xs} ${maskedTheme.spacing.sm};
   border: 0;
   border-radius: ${maskedTheme.radius.sm};
-  background: ${({ $active }) =>
-    $active ? 'color-mix(in srgb, currentColor 14%, transparent)' : 'transparent'};
+  background: ${({ $active }) => ($active ? 'color-mix(in srgb, currentColor 14%, transparent)' : 'transparent')};
   color: inherit;
   font: inherit;
   font-size: ${maskedTheme.fontSize.md};
-  font-weight: ${({ $active }) =>
-    $active ? maskedTheme.fontWeight.semibold : maskedTheme.fontWeight.medium};
+  font-weight: ${({ $active }) => ($active ? maskedTheme.fontWeight.semibold : maskedTheme.fontWeight.medium)};
   text-align: start;
   text-decoration: none;
   cursor: pointer;

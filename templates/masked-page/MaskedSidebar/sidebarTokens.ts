@@ -12,6 +12,14 @@ export interface SidebarTokenOverrides {
   border?: string
   width?: string
   collapsedWidth?: string
+  /** Intensidade do blur do variant `glass` (ex.: '12px'). */
+  blur?: string
+  /** Opacidade do fundo do `glass`/`solid` (0–1). */
+  bgOpacity?: string
+  /** Espaço entre grupos (prop `groups`). */
+  groupGap?: string
+  /** Distância do topo para variantes sticky (ex.: altura do header). */
+  topOffset?: string
 }
 
 export interface ResolveSidebarTokensInput {
@@ -19,24 +27,23 @@ export interface ResolveSidebarTokensInput {
   colorTheme?: ColorThemeName
   width?: string
   collapsedWidth?: string
+  /** Offset do topo para variantes sticky — ex.: '64px' quando há header fixo. */
+  topOffset?: string
   tokens?: SidebarTokenOverrides
 }
 
 /** "collapsedWidth" -> "collapsed-width": o CSS lê --mc-sidebar-collapsed-width. */
 function toKebab(key: string): string {
-  return key.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)
+  return key.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
 }
 
 /**
  * Deriva tokens --mc-sidebar-*. Superfície/texto/borda do tema ou, com
  * colorTheme, base + texto por contraste WCAG. `minimal` não pinta fundo
- * nem borda (herda do pai). Larguras vêm das props (defaults no CSS).
+ * nem borda (herda do pai). Larguras e offset vêm das props.
  * Precedência: tokens > props > colorTheme > tema.
  */
-export function resolveSidebarTokens(
-  input: ResolveSidebarTokensInput,
-  theme: DefaultTheme
-): Record<string, string> {
+export function resolveSidebarTokens(input: ResolveSidebarTokensInput, theme: DefaultTheme): Record<string, string> {
   const colors = resolveColorTheme(input.colorTheme, theme)
   const semantic = resolveSemanticColors(theme)
 
@@ -48,13 +55,10 @@ export function resolveSidebarTokens(
   const merged: Record<string, string | undefined> = {
     bg: minimal ? undefined : surface,
     fg: minimal && !colors ? undefined : surfaceFg,
-    border: minimal
-      ? undefined
-      : colors
-        ? `color-mix(in srgb, ${surfaceFg} 20%, transparent)`
-        : semantic.border,
+    border: minimal ? undefined : colors ? `color-mix(in srgb, ${surfaceFg} 20%, transparent)` : semantic.border,
     width: input.width,
     collapsedWidth: input.collapsedWidth,
+    topOffset: input.topOffset,
     ...input.tokens
   }
 
